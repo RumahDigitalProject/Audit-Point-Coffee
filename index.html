@@ -101,8 +101,14 @@ th{background:#f3f6f3;color:#526357}
 .float-step-btn.active{background:var(--green2);color:#fff;border-color:var(--green2)}
 
 .result-floating-bar{position:sticky;top:8px;z-index:600;background:rgba(255,255,255,.97);border:1px solid #cad9ce;border-radius:11px;padding:10px 14px;margin-bottom:14px;box-shadow:0 10px 26px rgba(18,38,28,.13);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.result-float-label{font-size:12px;font-weight:bold;color:var(--green)}
-.result-float-btns{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+.result-float-label{font-size:12px;font-weight:bold;color:var(--green);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.recheck-status-pill{font-size:10.5px;font-weight:bold;background:#edf4ee;color:#265b38;border:1px solid #c5dccb;padding:3px 8px;border-radius:999px}
+.result-float-btns{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-left:auto}
+.btn-recheck{background:#fff8ea;color:#7a4e0c;border:1.5px solid #deb56b;padding:8px 12px;border-radius:8px;font-size:11.5px;font-weight:800;cursor:pointer;transition:all .15s}
+.btn-recheck:hover:not(:disabled){background:#ffefc9;border-color:#c9963a}
+.btn-recheck.is-active-next{background:#f6d38b;color:#2d1d05;border-color:#b88324;box-shadow:0 0 0 2px rgba(215,185,142,.4)}
+.btn-recheck.is-done{background:#e7f4ec;color:#1e6538;border-color:#9ed0b0}
+.btn-recheck:disabled{opacity:.42;cursor:not-allowed;background:#f3f5f4;color:#7c8981;border-color:#d8e0da;box-shadow:none}
 .btn-float-save{background:var(--green2);color:#fff;border:0;padding:9px 15px;border-radius:8px;font-size:12px;font-weight:bold;cursor:pointer}
 .btn-float-cancel{background:#fae9e7;color:#a63029;border:1px solid #e7bab5;padding:9px 15px;border-radius:8px;font-size:12px;font-weight:bold;cursor:pointer}
 
@@ -450,8 +456,14 @@ th{background:#f3f6f3;color:#526357}
 
  <div id="auditResult" class="hidden">
   <div class="result-floating-bar no-print">
-   <div class="result-float-label">📋 Hasil Audit Selesai</div>
+   <div class="result-float-label">
+    <span>📋 Hasil Audit Selesai</span>
+    <span id="recheckStatusBadge" class="recheck-status-pill">Siap Cek 1</span>
+   </div>
    <div class="result-float-btns">
+    <button type="button" id="btnRecheck1" class="btn-recheck" onclick="startRecheck(1)">🔍 Cek 1</button>
+    <button type="button" id="btnRecheck2" class="btn-recheck" onclick="startRecheck(2)">🔍 Cek 2</button>
+    <button type="button" id="btnRecheck3" class="btn-recheck" onclick="startRecheck(3)">🔍 Cek 3</button>
     <button type="button" class="btn-float-save" onclick="saveAuditResult()">💾 Simpan Audit</button>
     <button type="button" class="btn-float-cancel" onclick="cancelCompletedAuditResult()">✕ Batalkan Audit</button>
    </div>
@@ -1169,7 +1181,7 @@ function menuRecommendationHTML(report){
  return `<div class="menu-reco-box"><h4>🍹 Fokus Menu Bahan Baku Minus (Non-Kopi &amp; Non-Susu)</h4><div class="menu-name-only-list">${names.map(n=>`<span class="menu-name-chip">• ${esc(n)}</span>`).join("")}</div></div>`;
 }
 
-// AUDIT MANDIRI
+// AUDIT MANDIRI & ALUR CEK 1 -> CEK 2 -> CEK 3
 function onAuditModeChange(){
  const ok = $("auditLocation")?.value === "SO_BAHAN_BAKU";
  if($("auditModeNote")) $("auditModeNote").textContent = ok ? "Mencakup bahan baku Gudang dan Booth." : "Pilihan ini masih dalam proses dan belum bisa di-SO.";
@@ -1186,6 +1198,7 @@ function startAudit(){
  audit = {
   lokasi:"SO_BAHAN_BAKU", tanggal:$("auditDate")?.value||today(), auditor:person, mulaiPada:new Date().toISOString(),
   status:"computer_raw", combinedZone:"GUDANG", balanced:false, appliedKeys:[], compareLogs:[], saved:false,
+  recheckStage:0, activeRecheck:0, recheckHistory:[],
   items:masterPLU.map(makeBlankAuditItem)
  };
  saveAudit(); renderAudit();
@@ -1199,8 +1212,77 @@ function resetAuditToInitial(){
  onAuditModeChange(); renderAudit(); window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function cancelAudit(){ if(audit && !isCompleted(audit) && confirm("Yakin ingin membatalkan audit yang sedang berlangsung?")) resetAuditToInitial(); }
-function cancelCompletedAuditResult(){ if(audit && confirm("Yakin mau batal? Hasil audit ini tidak akan disimpan dan halaman akan kembali ke setelan awal.")) resetAuditToInitial(); }
+function cancelAudit(){
+ if(!audit || isCompleted(audit)) return;
+ if((audit.activeRecheck || 0) > 0){
+  if(!confirm(`Batalkan sesi Cek ${audit.activeRecheck} dan kembali ke Hasil Audit? Perubahan yang sudah kamu ketik tetap tersimpan.`)) return;
+  audit.activeRecheck = 0;
+  audit.status = "completed";
+  saveAudit();
+  renderAudit();
+  window.scrollTo({top:0,behavior:"smooth"});
+  return;
+ }
+ if(confirm("Yakin ingin membatalkan audit yang sedang berlangsung?")) resetAuditToInitial();
+}
+
+function cancelCompletedAuditResult(){
+ if(audit && confirm("Yakin mau batal? Hasil audit ini tidak akan disimpan dan halaman akan kembali ke setelan awal.")) resetAuditToInitial();
+}
+
+function getNextAvailableRecheck(obj){
+ const stage = Number(obj?.recheckStage || 0);
+ if(stage < 1) return 1;
+ if(stage < 2) return 2;
+ if(stage < 3) return 3;
+ return null;
+}
+
+function startRecheck(stepNum){
+ if(!audit || !isCompleted(audit)) return;
+ const nextStep = getNextAvailableRecheck(audit);
+ if(stepNum !== nextStep){
+  if(stepNum < nextStep) return alert(`Cek ${stepNum} sudah digunakan. Silakan lanjutkan sesuai urutan.`);
+  return alert(`Selesaikan Cek ${nextStep} terlebih dahulu sebelum membuka Cek ${stepNum}.`);
+ }
+ syncActiveAuditWithMaster();
+ audit.activeRecheck = stepNum;
+ audit.status = "computer_raw";
+ audit.combinedZone = "GUDANG";
+ audit.saved = false;
+ physicalSearch = "";
+ physicalFilter = "ALL";
+ saveAudit();
+ renderAudit();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderRecheckControls(){
+ if(!audit || !isCompleted(audit)) return;
+ const stage = Number(audit.recheckStage || 0);
+ const nextStep = getNextAvailableRecheck(audit);
+ for(let n=1; n<=3; n++){
+  const btn = $("btnRecheck"+n);
+  if(!btn) continue;
+  btn.classList.remove("is-active-next","is-done");
+  btn.disabled = (n !== nextStep);
+  if(n <= stage){
+   btn.classList.add("is-done");
+   btn.textContent = `✓ Cek ${n} Selesai`;
+  } else if(n === nextStep){
+   btn.classList.add("is-active-next");
+   btn.textContent = `🔍 Cek ${n}`;
+  } else {
+   btn.textContent = `🔒 Cek ${n}`;
+  }
+ }
+ const badge = $("recheckStatusBadge");
+ if(badge){
+  if(stage === 0) badge.textContent = "Siap Cek 1 (Jika Masih Ragu)";
+  else if(stage < 3) badge.textContent = `Cek ${stage} Selesai · Siap Cek ${stage+1} / Simpan`;
+  else badge.textContent = "Cek 1–3 Selesai · Siap Kroscek & Simpan";
+ }
+}
 
 function setStage(s){
  if(!audit || isCompleted(audit)) return;
@@ -1270,7 +1352,8 @@ function renderAudit(){
  updateFloatingBarVisibility();
  if(!audit) return;
  if(isCompleted(audit)) return renderCurrentResult();
- if($("auditInfo")) $("auditInfo").innerHTML = `<div><b>Mode Audit:</b> ${esc(locationLabel(audit.lokasi))}</div><div><b>Auditor:</b> ${esc(audit.auditor)}</div><div><b>Jam Mulai:</b> ${esc(timeText(audit.mulaiPada))}</div>`;
+ const recheckTag = (audit.activeRecheck||0) > 0 ? ` · <span class="tag bal-tag">Mode Cek ${audit.activeRecheck}</span>` : "";
+ if($("auditInfo")) $("auditInfo").innerHTML = `<div><b>Mode Audit:</b> ${esc(locationLabel(audit.lokasi))}${recheckTag}</div><div><b>Auditor:</b> ${esc(audit.auditor)}</div><div><b>Jam Mulai:</b> ${esc(timeText(audit.mulaiPada))}</div>`;
  renderFloatingBarContent();
  if(audit.status==="computer_raw") renderComputer("RAW");
  else if(audit.status==="computer_konversi") renderComputer("KONVERSI");
@@ -1494,6 +1577,7 @@ function fillRemainingZeros(){
 
 function finishAudit(){
  if(!audit||isCompleted(audit)) return;
+ syncActiveAuditWithMaster();
  audit.items.forEach(x=>{
   const m = masterPLU.find(k=>(x.id!=null&&k.id!=null&&String(k.id)===String(x.id))||k.plu===x.plu);
   if(m){ x.plu=m.plu; x.nama=m.nama; x.kategori=m.kategori; x.satuan=m.satuan; x.berat=(m.berat!=null&&m.berat!=="")?Number(m.berat):null; if(x.kategori==="KONVERSI"){ if(m.isiBersih!=null&&Number(m.isiBersih)>0)x.isiBersih=Number(m.isiBersih); if(m.rawLink)x.rawLink=m.rawLink; } }
@@ -1511,6 +1595,13 @@ function finishAudit(){
   x.hasilStatusAsli=x.selisihAsli>0?"PLUS":x.selisihAsli<0?"MINUS":"SESUAI";
   Object.assign(x,{penyeimbangRAW:0,kompairKeterangan:"",selisih:x.selisihAsli,hasilStatus:x.hasilStatusAsli});
  });
+ const doneRecheck = Number(audit.activeRecheck || 0);
+ if(doneRecheck >= 1 && doneRecheck <= 3){
+  audit.recheckStage = Math.max(Number(audit.recheckStage || 0), doneRecheck);
+  audit.recheckHistory = Array.isArray(audit.recheckHistory) ? audit.recheckHistory : [];
+  audit.recheckHistory.push({step:doneRecheck, selesaiPada:new Date().toISOString()});
+ }
+ audit.activeRecheck = 0;
  Object.assign(audit,{balanced:false,appliedKeys:[],compareLogs:[],status:"completed",selesaiPada:new Date().toISOString(),saved:false});
  selectedCompareKeys.clear(); resultCatTab="BOTH";
  saveAudit(); renderAudit(); window.scrollTo({top:0,behavior:"smooth"});
@@ -1706,7 +1797,9 @@ function specialMinusPanelHTML(report){
 // RENDER HASIL & RIWAYAT
 function resultTopHeaderHTML(r){
  const items = r.items||[];
- return `<div class="res-header-center"><h2 class="res-main-title">${esc(locationLabel(r.lokasi))}</h2><div class="res-meta-inline"><span><b>Auditor:</b> ${esc(r.auditor)}</span><span><b>Tgl:</b> ${esc(r.tanggal||"-")}</span><span><b>Durasi:</b> ${esc(formatDuration(r.mulaiPada,r.selesaiPada))}</span></div><div class="res-counts-inline"><span class="res-count-pill">PLU Diaudit: <b>${items.length}</b></span><span class="res-count-pill">Minus: <b class="minus">${items.filter(x=>x.selisih<0).length}</b></span><span class="res-count-pill">Plus: <b class="plus">${items.filter(x=>x.selisih>0).length}</b></span></div></div>`;
+ const stage = Number(r.recheckStage || 0);
+ const recheckInfo = stage > 0 ? `<span><b>Cek Terpakai:</b> Cek 1–${stage}</span>` : "";
+ return `<div class="res-header-center"><h2 class="res-main-title">${esc(locationLabel(r.lokasi))}</h2><div class="res-meta-inline"><span><b>Auditor:</b> ${esc(r.auditor)}</span><span><b>Tgl:</b> ${esc(r.tanggal||"-")}</span><span><b>Durasi:</b> ${esc(formatDuration(r.mulaiPada,r.selesaiPada))}</span>${recheckInfo}</div><div class="res-counts-inline"><span class="res-count-pill">PLU Diaudit: <b>${items.length}</b></span><span class="res-count-pill">Minus: <b class="minus">${items.filter(x=>x.selisih<0).length}</b></span><span class="res-count-pill">Plus: <b class="plus">${items.filter(x=>x.selisih>0).length}</b></span></div></div>`;
 }
 
 function locationSplitHTML(r){
@@ -1788,6 +1881,7 @@ function renderResultsInto(items, ids, order, statusFilter, isDone){
 
 function renderCurrentResult(){
  if(!audit) return;
+ renderRecheckControls();
  if($("resultTopSummary")) $("resultTopSummary").innerHTML = resultTopHeaderHTML(audit);
  if($("locationSplitPanel")) $("locationSplitPanel").innerHTML = locationSplitHTML(audit);
  if($("scenario5AlertPanel")) $("scenario5AlertPanel").innerHTML = scenario5AlertHTML(audit);
@@ -1817,7 +1911,10 @@ function saveAuditResult(){
 function renderHistory(){
  const list = $("historyList"); if(!list) return;
  if(!auditHistory.length){ list.innerHTML='<div class="empty">Belum ada riwayat.</div>'; return; }
- list.innerHTML = auditHistory.map((h,i)=>`<div class="history-card"><div><strong>${esc(h.auditor)} — ${esc(h.tanggal)} <span class="tag loc-tag">${esc(locationLabel(h.lokasi))}</span></strong><p>${(h.items||[]).length} PLU · ${(h.items||[]).filter(x=>x.selisih>0).length} Plus · ${(h.items||[]).filter(x=>x.selisih<0).length} Minus</p></div><div class="actions" style="margin:0"><button class="btn edit" onclick="openHistory(${i})">Lihat</button><button class="btn blue" onclick="openHistory(${i});setTimeout(()=>exportPDF(true),120)">PDF</button><button class="btn delete" onclick="deleteHistory(${i})">Hapus</button></div></div>`).join("");
+ list.innerHTML = auditHistory.map((h,i)=>{
+  const rc = Number(h.recheckStage||0) > 0 ? ` · Cek 1–${Number(h.recheckStage)}` : "";
+  return `<div class="history-card"><div><strong>${esc(h.auditor)} — ${esc(h.tanggal)} <span class="tag loc-tag">${esc(locationLabel(h.lokasi))}</span></strong><p>${(h.items||[]).length} PLU · ${(h.items||[]).filter(x=>x.selisih>0).length} Plus · ${(h.items||[]).filter(x=>x.selisih<0).length} Minus${esc(rc)}</p></div><div class="actions" style="margin:0"><button class="btn edit" onclick="openHistory(${i})">Lihat</button><button class="btn blue" onclick="openHistory(${i});setTimeout(()=>exportPDF(true),120)">PDF</button><button class="btn delete" onclick="deleteHistory(${i})">Hapus</button></div></div>`;
+ }).join("");
 }
 
 function openHistory(i){
