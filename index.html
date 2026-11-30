@@ -34,8 +34,8 @@ main{flex:1;min-width:0;padding:26px}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 .field{display:flex;flex-direction:column;gap:6px;min-width:0}
 .field label{font-size:11px;font-weight:bold;color:#44564b}
-input,select{width:100%;min-width:0;padding:10px 11px;border:1px solid #dce3dd;border-radius:7px;background:#fff;outline-color:#537e60;font-size:14px;color:var(--text)}
-input:focus,select:focus{border-color:#244b36;box-shadow:0 0 0 2px #244b3618}
+input,select,textarea{width:100%;min-width:0;padding:10px 11px;border:1px solid #dce3dd;border-radius:7px;background:#fff;outline-color:#537e60;font-size:14px;color:var(--text);font-family:Arial,sans-serif}
+input:focus,select:focus,textarea:focus{border-color:#244b36;box-shadow:0 0 0 2px #244b3618}
 small,.muted{color:#89948b;font-size:11px}
 .full{grid-column:1/-1}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
@@ -55,7 +55,7 @@ small,.muted{color:#89948b;font-size:11px}
 .stat h2{margin:0;font-size:25px;overflow-wrap:anywhere}
 .hidden{display:none!important}
 .tag{display:inline-block;padding:3px 8px;border-radius:20px;font-size:10px;font-weight:bold;white-space:nowrap}
-.raw{background:#e6f2e8;color:#26713b}.konversi{background:#e7effb;color:#315e9b}.loc-tag{background:#f5efe3;color:#7b581e}.bal-tag{background:#e5f2ee;color:#1d634d}
+.raw{background:#e6f2e8;color:#26713b}.konversi{background:#e7effb;color:#315e9b}.loc-tag{background:#f5efe3;color:#7b581e}.bal-tag{background:#e5f2ee;color:#1d634d}.edit-quota-tag{background:#eef3fc;color:#265288;border:1px solid #c9daf5}
 .plus{color:#21834b;font-weight:bold}.minus{color:#c13c36;font-weight:bold}.same{color:#587263;font-weight:bold}
 .notice{background:#edf4ee;color:#31563c;border-radius:9px;padding:12px;font-size:12px;line-height:1.55;margin-bottom:15px}
 .notice.warn{background:#fff3df;color:#865711}
@@ -82,6 +82,19 @@ th{background:#f3f6f3;color:#526357}
 .modal-footer{padding:14px 22px;border-top:1px solid #edf1ee;background:#fafcfb;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 .unfilled-list-box{max-height:220px;overflow-y:auto;border:1px solid #e5ece6;border-radius:9px;padding:10px;background:#fafcfb;display:grid;gap:6px;margin-top:10px}
 .unfilled-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 9px;background:#fff;border:1px solid #edf2ed;border-radius:6px;font-size:11.5px}
+
+/* MODAL CATATAN RAW MINUS BESAR */
+.raw-note-list{display:grid;gap:10px;margin-top:12px}
+.raw-note-card{border:1px solid #e8c7c3;border-left:4px solid var(--red);background:#fff9f8;border-radius:10px;padding:12px}
+.raw-note-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.raw-note-title{font-size:13px;font-weight:bold;color:var(--green)}
+.raw-note-input{font-size:12.5px;min-height:60px;resize:vertical;background:#fff}
+
+/* TAMPILAN CATATAN RAW MINUS BESAR PADA HASIL & RIWAYAT */
+.raw-notes-box{background:#fff8f7;border:1px solid #e9c5c0;border-radius:10px;padding:14px;margin-top:14px}
+.raw-notes-box h4{margin:0 0 8px;font-size:14.5px;color:#9b241e}
+.raw-note-display-item{background:#fff;border:1px solid #f0d2ce;border-left:4px solid var(--red);border-radius:8px;padding:9px 11px;margin-top:7px;font-size:11.5px;line-height:1.5}
+.raw-note-text{margin-top:4px;color:#263a2e;background:#fcf6f5;padding:6px 9px;border-radius:6px;border:1px dashed #e7c2bd}
 
 /* WORKSPACE & FLOATING BARS */
 .audit-top-bar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
@@ -464,7 +477,7 @@ th{background:#f3f6f3;color:#526357}
     <button type="button" id="btnRecheck1" class="btn-recheck" onclick="startRecheck(1)">🔍 Cek 1</button>
     <button type="button" id="btnRecheck2" class="btn-recheck" onclick="startRecheck(2)">🔍 Cek 2</button>
     <button type="button" id="btnRecheck3" class="btn-recheck" onclick="startRecheck(3)">🔍 Cek 3</button>
-    <button type="button" class="btn-float-save" onclick="saveAuditResult()">💾 Simpan Audit</button>
+    <button type="button" class="btn-float-save" onclick="openSaveAuditNotesModal()">💾 Simpan Audit</button>
     <button type="button" class="btn-float-cancel" onclick="cancelCompletedAuditResult()">✕ Batalkan Audit</button>
    </div>
   </div>
@@ -480,6 +493,7 @@ th{background:#f3f6f3;color:#526357}
    <div id="menuRecommendationPanel"></div>
    <div id="comparePanel"></div>
    <div id="specialMinusPanel"></div>
+   <div id="resultRawNotesPanel"></div>
   </section>
 
   <section class="panel">
@@ -524,7 +538,7 @@ th{background:#f3f6f3;color:#526357}
 
 <!-- HISTORY -->
 <div id="pageHistory" class="hidden">
- <div class="page-title"><h2>Riwayat Audit</h2><p>Daftar hasil audit tersimpan &amp; cetak laporan PDF</p></div>
+ <div class="page-title"><h2>Riwayat Audit</h2><p>Daftar hasil audit tersimpan, edit data database (maks. 2x), &amp; cetak laporan PDF</p></div>
  <section class="panel">
   <div class="actions" style="margin-top:0;margin-bottom:15px">
    <button class="btn blue" onclick="exportAllHistory()">Export Daftar Riwayat CSV</button>
@@ -533,8 +547,9 @@ th{background:#f3f6f3;color:#526357}
  </section>
  <section id="historyDetail" class="hidden">
   <div class="panel">
-   <div class="actions no-print" style="margin-top:0;margin-bottom:12px">
+   <div class="actions no-print" style="margin-top:0;margin-bottom:12px" id="historyDetailActions">
     <button class="btn cancel" onclick="closeHistoryDetail()">← Kembali ke Riwayat</button>
+    <button class="btn edit" id="historyDetailEditBtn" onclick="editHistoryAuditFromDetail()">✏️ Edit Audit</button>
     <button class="btn blue" onclick="exportPDF(true)">⬇ Download / Cetak PDF Lengkap</button>
    </div>
    <div class="print-heading">
@@ -547,6 +562,7 @@ th{background:#f3f6f3;color:#526357}
    <div id="historyMenuRecommendation"></div>
    <div id="historyComparePanel"></div>
    <div id="historySpecialMinusPanel"></div>
+   <div id="historyRawNotesPanel"></div>
 
    <div class="res-controls-bar no-print" style="margin-top:14px">
     <div class="res-cat-tabs">
@@ -671,6 +687,26 @@ th{background:#f3f6f3;color:#526357}
  </div>
 </div>
 
+<!-- MODAL CATATAN BARANG RAW MINUS BESAR SEBELUM SIMPAN DATABASE -->
+<div id="rawMinusNotesModal" class="modal-overlay hidden" onclick="if(event.target===this) closeModal('rawMinusNotesModal')">
+ <div class="modal-card">
+  <div class="modal-header">
+   <h3>📝 Catatan Barang RAW Minus Besar</h3>
+   <button type="button" class="modal-close" onclick="closeModal('rawMinusNotesModal')">✕</button>
+  </div>
+  <div class="modal-body">
+   <div class="notice" style="margin-bottom:10px">
+    <b>Opsional (Tidak Wajib):</b> Boleh dikosongkan atau diisi keterangan khusus per item RAW minus besar (misalnya: masih dititipkan / TAT di toko lain, dalam perjalanan, dll.) sebelum disimpan ke database.
+   </div>
+   <div id="rawMinusNotesList" class="raw-note-list"></div>
+  </div>
+  <div class="modal-footer">
+   <button type="button" class="btn cancel" onclick="closeModal('rawMinusNotesModal')">Kembali</button>
+   <button type="button" class="btn save" id="confirmSaveAuditDbBtn" onclick="confirmSaveAuditToDatabase()">💾 Simpan ke Database</button>
+  </div>
+ </div>
+</div>
+
 <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-database-compat.js"></script>
 <script>
@@ -678,6 +714,8 @@ const $ = id => document.getElementById(id);
 const today = () => new Date().toLocaleDateString("en-CA");
 const closeModal = id => $(id)?.classList.add("hidden");
 const openModal = id => $(id)?.classList.remove("hidden");
+const MAX_HISTORY_EDITS = 2;
+const LARGE_RAW_MINUS_THRESHOLD = 10;
 
 let masterPLU = JSON.parse(localStorage.getItem("masterPLU") || "[]");
 let menuRecipes = JSON.parse(localStorage.getItem("poinMenuRecipes") || "[]");
@@ -686,7 +724,7 @@ let auditHistory = JSON.parse(localStorage.getItem("poinAuditHistory") || "[]");
 let editId = null, editRecipeId = null, recipeFilterVarian = "ALL", historyViewing = null;
 let physicalSearch = "", physicalFilter = "ALL", selectedCompareKeys = new Set();
 let isRemoteApplying = false, resultCatTab = "BOTH", historyCatTab = "BOTH";
-let draftRecipeRows = [], modalRecipeRows = [];
+let draftRecipeRows = [], modalRecipeRows = [], draftRawMinusNotes = {};
 
 // FIREBASE REALTIME
 firebase.initializeApp({
@@ -788,6 +826,8 @@ function locationLabel(loc){
  return "SO Bahan Baku (All Kabinet)";
 }
 
+const getRemainingHistoryEdits = h => Math.max(0, MAX_HISTORY_EDITS - Number(h?.editCount || 0));
+
 function showPage(page){
  ["master","recipes","audit","history"].forEach(p=>{
   $("page"+p[0].toUpperCase()+p.slice(1))?.classList.toggle("hidden",p!==page);
@@ -820,7 +860,7 @@ function makeBlankAuditItem(m){
   komputer:null,gudangRaw:null,boothRaw:null,fisikKotor:null,modeFisik:"",
   qtySegel:null,isiSegel:null,jumlahTerbuka:null,fisikKotorTerbuka:null,
   fisikBersihAsli:null,selisihAsli:null,hasilStatusAsli:null,
-  fisikBersih:null,selisih:null,hasilStatus:null,penyeimbangRAW:0
+  fisikBersih:null,selisih:null,hasilStatus:null,penyeimbangRAW:0,catatanMinusRAW:""
  };
 }
 
@@ -1199,13 +1239,14 @@ function startAudit(){
   lokasi:"SO_BAHAN_BAKU", tanggal:$("auditDate")?.value||today(), auditor:person, mulaiPada:new Date().toISOString(),
   status:"computer_raw", combinedZone:"GUDANG", balanced:false, appliedKeys:[], compareLogs:[], saved:false,
   recheckStage:0, activeRecheck:0, recheckHistory:[],
+  editingHistoryId:null, editingHistoryEditCount:0,
   items:masterPLU.map(makeBlankAuditItem)
  };
  saveAudit(); renderAudit();
 }
 
 function resetAuditToInitial(){
- audit=null; saveAudit(); selectedCompareKeys.clear(); resultCatTab="BOTH";
+ audit=null; saveAudit(); selectedCompareKeys.clear(); resultCatTab="BOTH"; draftRawMinusNotes={};
  if($("auditPerson")) $("auditPerson").value="";
  if($("auditDate")) $("auditDate").value=today();
  if($("auditLocation")) $("auditLocation").value="SO_BAHAN_BAKU";
@@ -1221,6 +1262,10 @@ function cancelAudit(){
   saveAudit();
   renderAudit();
   window.scrollTo({top:0,behavior:"smooth"});
+  return;
+ }
+ if(audit.editingHistoryId != null){
+  if(confirm("Batalkan pengeditan data audit dari database? Perubahan pada sesi edit ini tidak akan disimpan ke database.")) resetAuditToInitial();
   return;
  }
  if(confirm("Yakin ingin membatalkan audit yang sedang berlangsung?")) resetAuditToInitial();
@@ -1278,9 +1323,10 @@ function renderRecheckControls(){
  }
  const badge = $("recheckStatusBadge");
  if(badge){
-  if(stage === 0) badge.textContent = "Siap Cek 1 (Jika Masih Ragu)";
-  else if(stage < 3) badge.textContent = `Cek ${stage} Selesai · Siap Cek ${stage+1} / Simpan`;
-  else badge.textContent = "Cek 1–3 Selesai · Siap Kroscek & Simpan";
+  const editTag = audit.editingHistoryId != null ? ` · Edit ke-${Number(audit.editingHistoryEditCount||0)}` : "";
+  if(stage === 0) badge.textContent = `Siap Cek 1 (Jika Masih Ragu)${editTag}`;
+  else if(stage < 3) badge.textContent = `Cek ${stage} Selesai · Siap Cek ${stage+1} / Simpan${editTag}`;
+  else badge.textContent = `Cek 1–3 Selesai · Siap Kroscek & Simpan${editTag}`;
  }
 }
 
@@ -1353,7 +1399,8 @@ function renderAudit(){
  if(!audit) return;
  if(isCompleted(audit)) return renderCurrentResult();
  const recheckTag = (audit.activeRecheck||0) > 0 ? ` · <span class="tag bal-tag">Mode Cek ${audit.activeRecheck}</span>` : "";
- if($("auditInfo")) $("auditInfo").innerHTML = `<div><b>Mode Audit:</b> ${esc(locationLabel(audit.lokasi))}${recheckTag}</div><div><b>Auditor:</b> ${esc(audit.auditor)}</div><div><b>Jam Mulai:</b> ${esc(timeText(audit.mulaiPada))}</div>`;
+ const editDbTag = audit.editingHistoryId != null ? ` · <span class="tag edit-quota-tag">Edit Database ke-${Number(audit.editingHistoryEditCount||0)}/${MAX_HISTORY_EDITS}</span>` : "";
+ if($("auditInfo")) $("auditInfo").innerHTML = `<div><b>Mode Audit:</b> ${esc(locationLabel(audit.lokasi))}${recheckTag}${editDbTag}</div><div><b>Auditor:</b> ${esc(audit.auditor)}</div><div><b>Jam Mulai:</b> ${esc(timeText(audit.mulaiPada))}</div>`;
  renderFloatingBarContent();
  if(audit.status==="computer_raw") renderComputer("RAW");
  else if(audit.status==="computer_konversi") renderComputer("KONVERSI");
@@ -1794,12 +1841,148 @@ function specialMinusPanelHTML(report){
  return `<div class="special-minus-box"><h4>📝 Catatan Khusus Item Minus &amp; Sisa Minus Konversi (${specialMinusNotes.length})</h4>${specialMinusNotes.map((n,i)=>`<div class="special-minus-item"><div class="special-minus-head"><b>${i+1}. ${esc(n.title)}</b><span class="minus-reason-tag ${(n.kind==="AFTER_COMP_CONV_MINUS"||n.kind==="AFTER_COMP_RAW_MINUS")?'after-comp':''}">${esc(n.badgeText)}</span></div><div>${esc(n.detail)}</div></div>`).join("")}</div>`;
 }
 
+// CATATAN BARANG RAW MINUS BESAR (POP-UP SAAT SIMPAN AUDIT)
+function getLargeMinusRawItems(report){
+ return (report?.items || []).filter(x => x.kategori === "RAW" && Number(x.selisih) <= -LARGE_RAW_MINUS_THRESHOLD);
+}
+
+function openSaveAuditNotesModal(){
+ if(!audit||!isCompleted(audit)) return;
+ recalculateReport(audit);
+ const largeMinusRaws = getLargeMinusRawItems(audit);
+ if(!largeMinusRaws.length){
+  if(!confirm("Simpan data hasil audit ini ke Riwayat Audit?")) return;
+  finalizeAndSaveAuditToDatabase({});
+  return;
+ }
+ draftRawMinusNotes = {};
+ largeMinusRaws.forEach(x=>{
+  draftRawMinusNotes[String(x.id)] = String(x.catatanMinusRAW || "");
+ });
+ $("rawMinusNotesList").innerHTML = largeMinusRaws.map((x,i)=>`
+  <div class="raw-note-card">
+   <div class="raw-note-top">
+    <div class="raw-note-title">${i+1}. [${esc(x.plu)}] ${esc(x.nama)}</div>
+    <span class="res-mini-badge minus">Minus ${fmt(Math.abs(Number(x.selisih)))} ${esc(x.satuan)}</span>
+   </div>
+   <div class="muted" style="margin-bottom:6px">Komputer: <b>${fmt(x.komputer)}</b> · Fisik Akhir: <b>${fmt(x.fisikBersih)}</b> · Selisih: <b class="minus">${fmtSigned(x.selisih)}</b></div>
+   <textarea class="raw-note-input" placeholder="Opsional: tulis keterangan khusus, misal masih dititipkan / TAT di toko lain..." oninput="draftRawMinusNotes['${esc(String(x.id))}']=this.value">${esc(draftRawMinusNotes[String(x.id)]||"")}</textarea>
+  </div>`).join("");
+ openModal("rawMinusNotesModal");
+}
+
+function confirmSaveAuditToDatabase(){
+ if(!audit||!isCompleted(audit)) return;
+ closeModal("rawMinusNotesModal");
+ finalizeAndSaveAuditToDatabase(draftRawMinusNotes);
+}
+
+function finalizeAndSaveAuditToDatabase(notesMap){
+ recalculateReport(audit);
+ audit.items.forEach(x=>{
+  if(x.kategori === "RAW" && Number(x.selisih) <= -LARGE_RAW_MINUS_THRESHOLD){
+   x.catatanMinusRAW = String((notesMap && notesMap[String(x.id)]) ?? x.catatanMinusRAW ?? "").trim();
+  } else {
+   x.catatanMinusRAW = "";
+  }
+ });
+ const copy = JSON.parse(JSON.stringify(audit));
+ copy.saved = true;
+
+ if(copy.editingHistoryId != null){
+  const targetHistId = String(copy.editingHistoryId);
+  const existingIdx = auditHistory.findIndex(h => String(h.historyId) === targetHistId);
+  const prevEditCount = existingIdx >= 0 ? Number(auditHistory[existingIdx].editCount || 0) : Number(copy.editingHistoryEditCount || 0);
+  copy.historyId = existingIdx >= 0 ? auditHistory[existingIdx].historyId : Number(copy.editingHistoryId);
+  copy.editCount = Math.min(MAX_HISTORY_EDITS, prevEditCount + 1);
+  copy.terakhirDieditPada = new Date().toISOString();
+  delete copy.editingHistoryId;
+  delete copy.editingHistoryEditCount;
+  if(existingIdx >= 0){
+   auditHistory[existingIdx] = copy;
+  } else {
+   auditHistory.unshift(copy);
+  }
+  auditHistory.sort((a,b)=>Number(b.historyId||0)-Number(a.historyId||0));
+  saveHistory();
+  alert(`Data audit berhasil diperbarui ke database! (Pemakaian edit: ${copy.editCount}/${MAX_HISTORY_EDITS})`);
+ } else {
+  copy.historyId = Date.now();
+  copy.editCount = 0;
+  delete copy.editingHistoryId;
+  delete copy.editingHistoryEditCount;
+  auditHistory.unshift(copy);
+  saveHistory();
+  alert("Data hasil audit berhasil disimpan ke database! Halaman audit dikembalikan ke setelan awal.");
+ }
+ resetAuditToInitial();
+}
+
+function rawMinusNotesDisplayHTML(report){
+ const items = (report?.items || []).filter(x => x.kategori === "RAW" && String(x.catatanMinusRAW || "").trim() !== "");
+ if(!items.length) return "";
+ return `<div class="raw-notes-box"><h4>🗒️ Catatan Keterangan Barang RAW Minus Besar (${items.length})</h4>${items.map((x,i)=>`<div class="raw-note-display-item"><div class="special-minus-head"><b>${i+1}. [${esc(x.plu)}] ${esc(x.nama)}</b><span class="res-mini-badge minus">Minus ${fmt(Math.abs(Number(x.selisih)))} ${esc(x.satuan)}</span></div><div class="raw-note-text">${esc(x.catatanMinusRAW)}</div></div>`).join("")}</div>`;
+}
+
+// EDIT DATA AUDIT DI DATABASE (MAKSIMAL 2X KESEMPATAN)
+function editHistoryAuditById(histId){
+ const doc = auditHistory.find(h => String(h.historyId) === String(histId));
+ if(!doc) return alert("Data riwayat audit tidak ditemukan.");
+ const remaining = getRemainingHistoryEdits(doc);
+ if(remaining <= 0) return alert(`Kesempatan edit data audit ini sudah habis (maksimal ${MAX_HISTORY_EDITS}x edit).`);
+ if(audit && !isCompleted(audit) && !confirm("Ada audit aktif yang belum selesai. Mulai edit data riwayat ini dari awal pengisian?")) return;
+
+ const nextEditNumber = Number(doc.editCount || 0) + 1;
+ const cloned = JSON.parse(JSON.stringify(doc));
+ cloned.status = "computer_raw";
+ cloned.combinedZone = "GUDANG";
+ cloned.balanced = false;
+ cloned.appliedKeys = [];
+ cloned.compareLogs = [];
+ cloned.saved = false;
+ cloned.recheckStage = 0;
+ cloned.activeRecheck = 0;
+ cloned.recheckHistory = [];
+ cloned.editingHistoryId = doc.historyId;
+ cloned.editingHistoryEditCount = nextEditNumber;
+ cloned.items = (cloned.items || []).map(it => ({
+  ...it,
+  komputer: it.komputer ?? null,
+  gudangRaw: it.gudangRaw ?? null,
+  boothRaw: it.boothRaw ?? null,
+  qtySegel: it.qtySegel ?? null,
+  isiSegel: it.isiSegel ?? null,
+  jumlahTerbuka: it.jumlahTerbuka ?? null,
+  fisikKotorTerbuka: it.fisikKotorTerbuka ?? null,
+  penyeimbangRAW: 0,
+  kompairKeterangan: "",
+  catatanMinusRAW: it.catatanMinusRAW || ""
+ }));
+
+ audit = cloned;
+ physicalSearch = "";
+ physicalFilter = "ALL";
+ selectedCompareKeys.clear();
+ resultCatTab = "BOTH";
+ closeHistoryDetail();
+ saveAudit();
+ showPage("audit");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function editHistoryAuditFromDetail(){
+ if(!historyViewing?.historyId) return;
+ editHistoryAuditById(historyViewing.historyId);
+}
+
 // RENDER HASIL & RIWAYAT
 function resultTopHeaderHTML(r){
  const items = r.items||[];
  const stage = Number(r.recheckStage || 0);
+ const editCount = Number(r.editCount || 0);
  const recheckInfo = stage > 0 ? `<span><b>Cek Terpakai:</b> Cek 1–${stage}</span>` : "";
- return `<div class="res-header-center"><h2 class="res-main-title">${esc(locationLabel(r.lokasi))}</h2><div class="res-meta-inline"><span><b>Auditor:</b> ${esc(r.auditor)}</span><span><b>Tgl:</b> ${esc(r.tanggal||"-")}</span><span><b>Durasi:</b> ${esc(formatDuration(r.mulaiPada,r.selesaiPada))}</span>${recheckInfo}</div><div class="res-counts-inline"><span class="res-count-pill">PLU Diaudit: <b>${items.length}</b></span><span class="res-count-pill">Minus: <b class="minus">${items.filter(x=>x.selisih<0).length}</b></span><span class="res-count-pill">Plus: <b class="plus">${items.filter(x=>x.selisih>0).length}</b></span></div></div>`;
+ const editInfo = editCount > 0 ? `<span><b>Diedit:</b> ${editCount}/${MAX_HISTORY_EDITS}x</span>` : "";
+ return `<div class="res-header-center"><h2 class="res-main-title">${esc(locationLabel(r.lokasi))}</h2><div class="res-meta-inline"><span><b>Auditor:</b> ${esc(r.auditor)}</span><span><b>Tgl:</b> ${esc(r.tanggal||"-")}</span><span><b>Durasi:</b> ${esc(formatDuration(r.mulaiPada,r.selesaiPada))}</span>${recheckInfo}${editInfo}</div><div class="res-counts-inline"><span class="res-count-pill">PLU Diaudit: <b>${items.length}</b></span><span class="res-count-pill">Minus: <b class="minus">${items.filter(x=>x.selisih<0).length}</b></span><span class="res-count-pill">Plus: <b class="plus">${items.filter(x=>x.selisih>0).length}</b></span></div></div>`;
 }
 
 function locationSplitHTML(r){
@@ -1826,10 +2009,12 @@ function resultCard(x){
  const bal = Number(x.penyeimbangRAW)||0;
  const fAwal = (x.fisikBersihAsli!=null)?Number(x.fisikBersihAsli):(Number(x.fisikBersih)||0);
  const fAkhir = bal!==0 ? Math.round((fAwal+bal)*1000)/1000 : (Number(x.fisikBersih)||0);
+ const note = String(x.catatanMinusRAW||"").trim();
  return `<div class="res-mini-card ${x.selisih>0?"is-plus":x.selisih<0?"is-minus":""}">
   <div class="res-mini-top"><div><div class="res-mini-name">${esc(x.nama)}</div><div class="res-mini-plu">PLU ${esc(x.plu)} · ${esc(x.satuan)}</div></div><span class="res-mini-badge ${cls}">${x.selisih>0?"+":""}${fmt(x.selisih)}</span></div>
   <div class="res-mini-metrics"><div><span>Komputer</span><strong>${fmt(x.komputer)}</strong></div><div><span>${bal!==0?"Fisik Akhir":"Fisik"}</span><strong>${fmt(fAkhir)}</strong></div><div><span>Status</span><strong class="${cls}">${x.hasilStatus}</strong></div></div>
   ${bal!==0?`<div class="bal-note">⚖️ Kompair: <b>${fmtSigned(bal)}</b> (Awal: ${fmt(fAwal)} | Sel: ${fmtSigned(x.selisihAsli??x.selisih)})</div>`:""}
+  ${note?`<div class="bal-note" style="background:#fff4f3;border-color:#ebbcb7;color:#8a201a">🗒️ ${esc(note)}</div>`:""}
  </div>`;
 }
 
@@ -1888,6 +2073,7 @@ function renderCurrentResult(){
  if($("menuRecommendationPanel")) $("menuRecommendationPanel").innerHTML = menuRecommendationHTML(audit);
  if($("comparePanel")) $("comparePanel").innerHTML = comparePanelHTML(audit);
  if($("specialMinusPanel")) $("specialMinusPanel").innerHTML = specialMinusPanelHTML(audit);
+ if($("resultRawNotesPanel")) $("resultRawNotesPanel").innerHTML = rawMinusNotesDisplayHTML(audit);
  const rLen=audit.items.filter(x=>x.kategori==="RAW").length, cLen=audit.items.filter(x=>x.kategori==="KONVERSI").length;
  if($("rawCount")) $("rawCount").textContent = rLen+" PLU";
  if($("konversiCount")) $("konversiCount").textContent = cLen+" PLU";
@@ -1897,23 +2083,14 @@ function renderCurrentResult(){
  renderResultsInto(audit.items,{aligned:"resultAlignedContainer",raw:"rawResults",conv:"konversiResults",rawSum:"rawSummary",convSum:"konversiSummary"},$("sortOrder")?.value||"minus",$("resultStatusFilter")?.value||"ALL",isCompleted(audit));
 }
 
-function saveAuditResult(){
- if(!audit||!isCompleted(audit)) return;
- if(!confirm("Simpan data hasil audit ini ke Riwayat Audit?")) return;
- recalculateReport(audit);
- const copy = JSON.parse(JSON.stringify(audit));
- copy.saved=true; copy.historyId=Date.now();
- auditHistory.unshift(copy); saveHistory();
- alert("Data hasil audit berhasil disimpan! Halaman audit dikembalikan ke setelan awal.");
- resetAuditToInitial();
-}
-
 function renderHistory(){
  const list = $("historyList"); if(!list) return;
  if(!auditHistory.length){ list.innerHTML='<div class="empty">Belum ada riwayat.</div>'; return; }
  list.innerHTML = auditHistory.map((h,i)=>{
   const rc = Number(h.recheckStage||0) > 0 ? ` · Cek 1–${Number(h.recheckStage)}` : "";
-  return `<div class="history-card"><div><strong>${esc(h.auditor)} — ${esc(h.tanggal)} <span class="tag loc-tag">${esc(locationLabel(h.lokasi))}</span></strong><p>${(h.items||[]).length} PLU · ${(h.items||[]).filter(x=>x.selisih>0).length} Plus · ${(h.items||[]).filter(x=>x.selisih<0).length} Minus${esc(rc)}</p></div><div class="actions" style="margin:0"><button class="btn edit" onclick="openHistory(${i})">Lihat</button><button class="btn blue" onclick="openHistory(${i});setTimeout(()=>exportPDF(true),120)">PDF</button><button class="btn delete" onclick="deleteHistory(${i})">Hapus</button></div></div>`;
+  const remEdit = getRemainingHistoryEdits(h);
+  const editBadge = `<span class="tag edit-quota-tag">Sisa Edit: ${remEdit}/${MAX_HISTORY_EDITS}</span>`;
+  return `<div class="history-card"><div><strong>${esc(h.auditor)} — ${esc(h.tanggal)} <span class="tag loc-tag">${esc(locationLabel(h.lokasi))}</span> ${editBadge}</strong><p>${(h.items||[]).length} PLU · ${(h.items||[]).filter(x=>x.selisih>0).length} Plus · ${(h.items||[]).filter(x=>x.selisih<0).length} Minus${esc(rc)}</p></div><div class="actions" style="margin:0"><button class="btn edit" onclick="openHistory(${i})">Lihat</button><button class="btn warn-btn" ${remEdit<=0?'disabled':''} onclick="editHistoryAuditById('${esc(String(h.historyId))}')">✏️ Edit (${remEdit}x)</button><button class="btn blue" onclick="openHistory(${i});setTimeout(()=>exportPDF(true),120)">PDF</button><button class="btn delete" onclick="deleteHistory(${i})">Hapus</button></div></div>`;
  }).join("");
 }
 
@@ -1921,12 +2098,19 @@ function openHistory(i){
  historyViewing = JSON.parse(JSON.stringify(auditHistory[i]));
  historyCatTab = "BOTH";
  $("historyDetail")?.classList.remove("hidden");
+ const remEdit = getRemainingHistoryEdits(historyViewing);
+ const editBtn = $("historyDetailEditBtn");
+ if(editBtn){
+  editBtn.disabled = remEdit <= 0;
+  editBtn.textContent = remEdit > 0 ? `✏️ Edit Audit (Sisa ${remEdit}/${MAX_HISTORY_EDITS}x)` : `🔒 Edit Habis (${MAX_HISTORY_EDITS}/${MAX_HISTORY_EDITS}x)`;
+ }
  if($("historyResultInfo")) $("historyResultInfo").innerHTML = resultTopHeaderHTML(historyViewing);
  if($("historyLocationSplit")) $("historyLocationSplit").innerHTML = locationSplitHTML(historyViewing);
  if($("historyScenario5Alert")) $("historyScenario5Alert").innerHTML = scenario5AlertHTML(historyViewing);
  if($("historyMenuRecommendation")) $("historyMenuRecommendation").innerHTML = menuRecommendationHTML(historyViewing);
  if($("historyComparePanel")) $("historyComparePanel").innerHTML = comparePanelHTML(historyViewing);
  if($("historySpecialMinusPanel")) $("historySpecialMinusPanel").innerHTML = specialMinusPanelHTML(historyViewing);
+ if($("historyRawNotesPanel")) $("historyRawNotesPanel").innerHTML = rawMinusNotesDisplayHTML(historyViewing);
  renderHistoryDetail();
  $("historyDetail")?.scrollIntoView({behavior:"smooth"});
 }
@@ -1961,12 +2145,12 @@ function exportPDF(fromHistory=false){
 
 function exportAllHistory(){
  if(!auditHistory.length) return alert("Belum ada riwayat.");
- const rows = [["Tanggal","Auditor","PLU","Nama","Kategori","Satuan","Komputer","Fisik Awal","Penyesuaian Kompair","Fisik Akhir","Selisih","Status","Kompair"]];
+ const rows = [["Tanggal","Auditor","PLU","Nama","Kategori","Satuan","Komputer","Fisik Awal","Penyesuaian Kompair","Fisik Akhir","Selisih","Status","Kompair","Catatan RAW Minus Besar"]];
  auditHistory.forEach(h=>(h.items||[]).forEach(x=>{
   const fAwal=(x.fisikBersihAsli!=null)?Number(x.fisikBersihAsli):(Number(x.fisikBersih)||0);
   const pen=Number(x.penyeimbangRAW)||0;
   const fAkhir=pen!==0?Math.round((fAwal+pen)*1000)/1000:(Number(x.fisikBersih)||0);
-  rows.push([h.tanggal,h.auditor,x.plu,x.nama,x.kategori,x.satuan,x.komputer,fAwal,pen,fAkhir,x.selisih,x.hasilStatus,x.kompairKeterangan||""]);
+  rows.push([h.tanggal,h.auditor,x.plu,x.nama,x.kategori,x.satuan,x.komputer,fAwal,pen,fAkhir,x.selisih,x.hasilStatus,x.kompairKeterangan||"",x.catatanMinusRAW||""]);
  }));
  const blob = new Blob(["\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n")],{type:"text/csv;charset=utf-8;"});
  const url=URL.createObjectURL(blob), a=document.createElement("a"); a.href=url; a.download="Riwayat-Audit.csv"; a.click(); URL.revokeObjectURL(url);
