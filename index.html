@@ -96,6 +96,13 @@ th{background:#f3f6f3;color:#526357}
 .raw-note-display-item{background:#fff;border:1px solid #f0d2ce;border-left:4px solid var(--red);border-radius:8px;padding:9px 11px;margin-top:7px;font-size:11.5px;line-height:1.5}
 .raw-note-text{margin-top:4px;color:#263a2e;background:#fcf6f5;padding:6px 9px;border-radius:6px;border:1px dashed #e7c2bd}
 
+/* NOTIF PENEMPATAN KE BOOTH & PENANDA (X) SETELAH KOMPAIR */
+.booth-place-box{background:#eef6ff;border:1.5px solid #9cc2ef;border-radius:10px;padding:14px;margin-top:14px}
+.booth-place-box h4{margin:0 0 6px;font-size:14.5px;color:#174782}
+.booth-place-card{background:#fff;border:1px solid #c9dff8;border-left:4.5px solid var(--blue);border-radius:8px;padding:10px 12px;margin-top:8px;font-size:11.5px;line-height:1.55}
+.booth-place-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;background:#e3effd;color:#1d4f8a;border:1px solid #b4d0f3}
+.conv-unit-mark{display:inline-block;padding:1px 6px;border-radius:5px;font-size:10px;font-weight:800;background:#e3effd;color:#174782;border:1px solid #9cc2ef;margin-left:4px;vertical-align:middle}
+
 /* WORKSPACE & FLOATING BARS */
 .audit-top-bar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 .audit-meta-compact{font-size:12.5px;line-height:1.65}
@@ -170,7 +177,7 @@ th{background:#f3f6f3;color:#526357}
 .comp-input-row{display:flex;gap:8px}
 .comp-input-row input{font-size:15px;font-weight:bold;padding:10px 12px;flex:1}
 .minus-toggle-btn{flex-shrink:0;padding:0 13px;border-radius:7px;border:1px solid #d5c1be;background:#fdf2f1;color:#9e2a25;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
-.minus-toggle-btn.is-minus{background:#b73535;color:#fff;border-color:#b73535}
+.minus-toggle-btn.is-minus{background:#b73535;color:#fff;border-color:var(--red)}
 
 .audit-list{display:grid;gap:10px}
 .paired-card{border:1px solid #dce3dd;border-radius:10px;padding:13px;background:#fff}
@@ -489,6 +496,7 @@ th{background:#f3f6f3;color:#526357}
    </div>
    <div id="resultTopSummary"></div>
    <div id="locationSplitPanel"></div>
+   <div id="boothPlacementPanel"></div>
    <div id="scenario5AlertPanel"></div>
    <div id="menuRecommendationPanel"></div>
    <div id="comparePanel"></div>
@@ -558,6 +566,7 @@ th{background:#f3f6f3;color:#526357}
    </div>
    <div id="historyResultInfo"></div>
    <div id="historyLocationSplit"></div>
+   <div id="historyBoothPlacement"></div>
    <div id="historyScenario5Alert"></div>
    <div id="historyMenuRecommendation"></div>
    <div id="historyComparePanel"></div>
@@ -1654,7 +1663,7 @@ function finishAudit(){
  saveAudit(); renderAudit(); window.scrollTo({top:0,behavior:"smooth"});
 }
 
-// SMART KOMPAIR + SKENARIO 5 (HANYA NOTIFIKASI INFO, BUKAN KOMPAIR)
+// SMART KOMPAIR + SKENARIO 5 + EVALUASI PASCA-KOMPAIR PENANDA (X) & PENEMPATAN BOOTH
 function resolvePairRatio(conv, isDone){
  const d = Number(conv?.isiBersih);
  if(Number.isFinite(d)&&d>0) return d;
@@ -1668,6 +1677,55 @@ function findLinkedRaws(conv, rawItems, isDone){
  if(matched.length) return matched;
  const ck = normKey(conv?.nama);
  return ck ? rawItems.filter(r=>{ const rk=normKey(r.nama); return rk&&(rk===ck||rk.includes(ck)||ck.includes(rk)); }) : [];
+}
+
+function evaluatePostKompairBoothPlacement(report){
+ const items = report?.items || [];
+ const rawItems = items.filter(x=>x.kategori==="RAW");
+ const convItems = items.filter(x=>x.kategori==="KONVERSI");
+ const isDone = isCompleted(report);
+ const convBadgeMap = new Map(); // conv.id -> unitCount (int >= 1)
+ const alerts = [];
+
+ convItems.forEach(conv=>{
+  const ratio = resolvePairRatio(conv, isDone);
+  if(!ratio || ratio <= 0) return;
+  const finalConvDiff = Number(conv.selisih) || 0;
+  if(finalConvDiff <= 0) return;
+
+  const linkedRaws = findLinkedRaws(conv, rawItems, isDone);
+  if(!linkedRaws.length) return;
+
+  // Hitung jumlah kemasan/unit utuh dari nilai plus konversi setelah kompair,
+  // dengan menjaga agar sisa plus konversi tidak mepet/habis ke 0 terhadap stok komputer
+  let unitCount = Math.floor((finalConvDiff + 1e-9) / ratio);
+  if(unitCount <= 0) return;
+  const remainingAfterUnit = Math.round((finalConvDiff - unitCount * ratio) * 1000) / 1000;
+  if(remainingAfterUnit <= 0){
+   unitCount -= 1;
+  }
+  if(unitCount <= 0) return;
+
+  const usedForUnits = Math.round(unitCount * ratio * 1000) / 1000;
+  const keepBuffer = Math.round((finalConvDiff - usedForUnits) * 1000) / 1000;
+  const rawNames = linkedRaws.map(r=>`${r.nama} (PLU ${r.plu}, Akhir: ${fmtSigned(Number(r.selisih)||0)})`).join(", ");
+
+  convBadgeMap.set(conv.id, unitCount);
+  alerts.push({
+   convId: conv.id,
+   convPlu: conv.plu,
+   convName: conv.nama,
+   convSatuan: conv.satuan,
+   unitCount,
+   ratio,
+   finalConvDiff,
+   usedForUnits,
+   keepBuffer,
+   rawNames
+  });
+ });
+
+ return { convBadgeMap, alerts };
 }
 
 function evaluateSmartKompair(report){
@@ -1805,6 +1863,25 @@ function applyCompareBalance(all){
 function undoCompareBalance(){
  if(!audit||!isCompleted(audit)) return;
  audit.appliedKeys=[]; selectedCompareKeys.clear(); recalculateReport(audit); audit.saved=false; saveAudit(); renderCurrentResult();
+}
+
+function boothPlacementPanelHTML(report){
+ const {alerts} = evaluatePostKompairBoothPlacement(report||{});
+ if(!alerts.length) return "";
+ return `<div class="booth-place-box">
+  <h4>🏪 Notifikasi Penempatan ke BOOTH — Barang Konversi Plus Setelah Kompair (${alerts.length})</h4>
+  <div class="muted" style="margin-bottom:4px">Nilai plus konversi dihitung dan dikonversikan terhadap rasio RAW dengan menyisakan buffer agar tidak mepet ke stok komputer. Tempatkan barang berikut di <b>BOOTH semua</b> supaya pada audit berikutnya langsung diinput sebagai produk <b>KONVERSI</b>.</div>
+  ${alerts.map((a,i)=>`<div class="booth-place-card">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+    <b>#${i+1} ${esc(a.convName)} (Konv PLU ${esc(a.convPlu)}) <span class="conv-unit-mark">(${a.unitCount})</span></b>
+    <span class="booth-place-badge">TEMPATKAN DI BOOTH SEMUA · (${a.unitCount})</span>
+   </div>
+   <div style="margin-top:4px">
+    Selisih akhir Konversi: <b class="plus">${fmtSigned(a.finalConvDiff)} ${esc(a.convSatuan)}</b> · Rasio: <b>1 RAW = ${fmt(a.ratio)} ${esc(a.convSatuan)}</b> → setara <b>(${a.unitCount})</b> kemasan/unit (<b>${fmt(a.usedForUnits)} ${esc(a.convSatuan)}</b>), menyisakan buffer <b class="plus">+${fmt(a.keepBuffer)} ${esc(a.convSatuan)}</b> agar tidak mepet ke stok komputer.
+   </div>
+   <div class="muted" style="margin-top:3px">RAW terkait: ${esc(a.rawNames)}</div>
+  </div>`).join("")}
+ </div>`;
 }
 
 function scenario5AlertHTML(report){
@@ -2004,21 +2081,23 @@ function sortAndFilter(items, order, statusFilter){
 
 const summaryHTML = items => `<div class="mini-stat"><span>PLUS</span><strong class="plus">${items.filter(x=>x.selisih>0).length}</strong></div><div class="mini-stat"><span>MINUS</span><strong class="minus">${items.filter(x=>x.selisih<0).length}</strong></div><div class="mini-stat"><span>SESUAI</span><strong class="same">${items.filter(x=>x.selisih===0).length}</strong></div>`;
 
-function resultCard(x){
+function resultCard(x, convBadgeMap){
  const cls = x.selisih>0?"plus":x.selisih<0?"minus":"same";
  const bal = Number(x.penyeimbangRAW)||0;
  const fAwal = (x.fisikBersihAsli!=null)?Number(x.fisikBersihAsli):(Number(x.fisikBersih)||0);
  const fAkhir = bal!==0 ? Math.round((fAwal+bal)*1000)/1000 : (Number(x.fisikBersih)||0);
  const note = String(x.catatanMinusRAW||"").trim();
+ const unitMark = x.kategori==="KONVERSI" && convBadgeMap ? convBadgeMap.get(x.id) : null;
  return `<div class="res-mini-card ${x.selisih>0?"is-plus":x.selisih<0?"is-minus":""}">
-  <div class="res-mini-top"><div><div class="res-mini-name">${esc(x.nama)}</div><div class="res-mini-plu">PLU ${esc(x.plu)} · ${esc(x.satuan)}</div></div><span class="res-mini-badge ${cls}">${x.selisih>0?"+":""}${fmt(x.selisih)}</span></div>
+  <div class="res-mini-top"><div><div class="res-mini-name">${esc(x.nama)}${unitMark?`<span class="conv-unit-mark">(${unitMark})</span>`:''}</div><div class="res-mini-plu">PLU ${esc(x.plu)} · ${esc(x.satuan)}</div></div><span class="res-mini-badge ${cls}">${x.selisih>0?"+":""}${fmt(x.selisih)}</span></div>
   <div class="res-mini-metrics"><div><span>Komputer</span><strong>${fmt(x.komputer)}</strong></div><div><span>${bal!==0?"Fisik Akhir":"Fisik"}</span><strong>${fmt(fAkhir)}</strong></div><div><span>Status</span><strong class="${cls}">${x.hasilStatus}</strong></div></div>
+  ${unitMark?`<div class="bal-note" style="background:#eef6ff;border-color:#b4d0f3;color:#174782">🏪 (${unitMark}) Setara ${unitMark} unit konversi → tempatkan di BOOTH semua</div>`:""}
   ${bal!==0?`<div class="bal-note">⚖️ Kompair: <b>${fmtSigned(bal)}</b> (Awal: ${fmt(fAwal)} | Sel: ${fmtSigned(x.selisihAsli??x.selisih)})</div>`:""}
   ${note?`<div class="bal-note" style="background:#fff4f3;border-color:#ebbcb7;color:#8a201a">🗒️ ${esc(note)}</div>`:""}
  </div>`;
 }
 
-function renderAlignedRowsHTML(items, order, statusFilter, isDone){
+function renderAlignedRowsHTML(items, order, statusFilter, isDone, convBadgeMap){
  const rawPool = sortAndFilter(items.filter(x=>x.kategori==="RAW"),order,statusFilter);
  const convPool = sortAndFilter(items.filter(x=>x.kategori==="KONVERSI"),order,statusFilter);
  const usedR=new Set(), usedC=new Set(), rows=[];
@@ -2036,7 +2115,7 @@ function renderAlignedRowsHTML(items, order, statusFilter, isDone){
  rawPool.forEach(r=>{ if(!usedR.has(r.id)){ usedR.add(r.id); rows.push({raw:r,conv:null}); } });
  convPool.forEach(c=>{ if(!usedC.has(c.id)){ usedC.add(c.id); rows.push({raw:null,conv:c}); } });
  if(!rows.length) return '<div class="empty">Tidak ada item yang sesuai dengan filter.</div>';
- return rows.map(p=>`<div class="aligned-pair-row"><div class="aligned-col-wrap">${p.raw?`<span class="aligned-col-head raw-lbl">📦 RAW</span>${resultCard(p.raw)}`:`<div class="aligned-empty-slot">— Tidak ada pasangan RAW —</div>`}</div><div class="aligned-col-wrap">${p.conv?`<span class="aligned-col-head konv-lbl">⚡ KONVERSI</span>${resultCard(p.conv)}`:`<div class="aligned-empty-slot">— Tidak ada pasangan Konversi —</div>`}</div></div>`).join("");
+ return rows.map(p=>`<div class="aligned-pair-row"><div class="aligned-col-wrap">${p.raw?`<span class="aligned-col-head raw-lbl">📦 RAW</span>${resultCard(p.raw,convBadgeMap)}`:`<div class="aligned-empty-slot">— Tidak ada pasangan RAW —</div>`}</div><div class="aligned-col-wrap">${p.conv?`<span class="aligned-col-head konv-lbl">⚡ KONVERSI</span>${resultCard(p.conv,convBadgeMap)}`:`<div class="aligned-empty-slot">— Tidak ada pasangan Konversi —</div>`}</div></div>`).join("");
 }
 
 function setCatTab(prefix, tab){
@@ -2054,12 +2133,14 @@ function setCatTab(prefix, tab){
  $(sec[3])?.classList.toggle("hidden",tab==="RAW");
 }
 
-function renderResultsInto(items, ids, order, statusFilter, isDone){
+function renderResultsInto(report, ids, order, statusFilter, isDone){
+ const items = report?.items || [];
+ const {convBadgeMap} = evaluatePostKompairBoothPlacement(report||{});
  const rawAll=items.filter(x=>x.kategori==="RAW"), convAll=items.filter(x=>x.kategori==="KONVERSI");
  const raw=sortAndFilter(rawAll,order,statusFilter), conv=sortAndFilter(convAll,order,statusFilter);
- if($(ids.aligned)) $(ids.aligned).innerHTML = renderAlignedRowsHTML(items,order,statusFilter,isDone);
- if($(ids.raw)) $(ids.raw).innerHTML = raw.map(resultCard).join("") || '<div class="empty" style="grid-column:1/-1">Tidak ada item sesuai filter.</div>';
- if($(ids.conv)) $(ids.conv).innerHTML = conv.map(resultCard).join("") || '<div class="empty" style="grid-column:1/-1">Tidak ada item sesuai filter.</div>';
+ if($(ids.aligned)) $(ids.aligned).innerHTML = renderAlignedRowsHTML(items,order,statusFilter,isDone,convBadgeMap);
+ if($(ids.raw)) $(ids.raw).innerHTML = raw.map(x=>resultCard(x,convBadgeMap)).join("") || '<div class="empty" style="grid-column:1/-1">Tidak ada item sesuai filter.</div>';
+ if($(ids.conv)) $(ids.conv).innerHTML = conv.map(x=>resultCard(x,convBadgeMap)).join("") || '<div class="empty" style="grid-column:1/-1">Tidak ada item sesuai filter.</div>';
  if($(ids.rawSum)) $(ids.rawSum).innerHTML = summaryHTML(rawAll);
  if($(ids.convSum)) $(ids.convSum).innerHTML = summaryHTML(convAll);
 }
@@ -2069,6 +2150,7 @@ function renderCurrentResult(){
  renderRecheckControls();
  if($("resultTopSummary")) $("resultTopSummary").innerHTML = resultTopHeaderHTML(audit);
  if($("locationSplitPanel")) $("locationSplitPanel").innerHTML = locationSplitHTML(audit);
+ if($("boothPlacementPanel")) $("boothPlacementPanel").innerHTML = boothPlacementPanelHTML(audit);
  if($("scenario5AlertPanel")) $("scenario5AlertPanel").innerHTML = scenario5AlertHTML(audit);
  if($("menuRecommendationPanel")) $("menuRecommendationPanel").innerHTML = menuRecommendationHTML(audit);
  if($("comparePanel")) $("comparePanel").innerHTML = comparePanelHTML(audit);
@@ -2080,7 +2162,7 @@ function renderCurrentResult(){
  if($("rawTabBadge")) $("rawTabBadge").textContent = `(${rLen})`;
  if($("konvTabBadge")) $("konvTabBadge").textContent = `(${cLen})`;
  setCatTab("result",resultCatTab);
- renderResultsInto(audit.items,{aligned:"resultAlignedContainer",raw:"rawResults",conv:"konversiResults",rawSum:"rawSummary",convSum:"konversiSummary"},$("sortOrder")?.value||"minus",$("resultStatusFilter")?.value||"ALL",isCompleted(audit));
+ renderResultsInto(audit,{aligned:"resultAlignedContainer",raw:"rawResults",conv:"konversiResults",rawSum:"rawSummary",convSum:"konversiSummary"},$("sortOrder")?.value||"minus",$("resultStatusFilter")?.value||"ALL",isCompleted(audit));
 }
 
 function renderHistory(){
@@ -2106,6 +2188,7 @@ function openHistory(i){
  }
  if($("historyResultInfo")) $("historyResultInfo").innerHTML = resultTopHeaderHTML(historyViewing);
  if($("historyLocationSplit")) $("historyLocationSplit").innerHTML = locationSplitHTML(historyViewing);
+ if($("historyBoothPlacement")) $("historyBoothPlacement").innerHTML = boothPlacementPanelHTML(historyViewing);
  if($("historyScenario5Alert")) $("historyScenario5Alert").innerHTML = scenario5AlertHTML(historyViewing);
  if($("historyMenuRecommendation")) $("historyMenuRecommendation").innerHTML = menuRecommendationHTML(historyViewing);
  if($("historyComparePanel")) $("historyComparePanel").innerHTML = comparePanelHTML(historyViewing);
@@ -2121,7 +2204,7 @@ function deleteHistory(i){ if(!confirm("Hapus riwayat ini?"))return; auditHistor
 function renderHistoryDetail(){
  if(!historyViewing) return;
  setCatTab("history",historyCatTab);
- renderResultsInto(historyViewing.items,{aligned:"historyAlignedContainer",raw:"historyRawResults",conv:"historyKonversiResults",rawSum:"historyRawSummary",convSum:"historyKonversiSummary"},$("historySort")?.value||"minus",$("historyStatusFilter")?.value||"ALL",true);
+ renderResultsInto(historyViewing,{aligned:"historyAlignedContainer",raw:"historyRawResults",conv:"historyKonversiResults",rawSum:"historyRawSummary",convSum:"historyKonversiSummary"},$("historySort")?.value||"minus",$("historyStatusFilter")?.value||"ALL",true);
 }
 
 function exportPDF(fromHistory=false){
