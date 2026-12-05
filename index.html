@@ -32,6 +32,7 @@ main{flex:1;min-width:0;padding:26px}
 .panel{background:#fff;padding:22px;border-radius:12px;margin-bottom:18px;box-shadow:0 3px 12px #00000008}
 .panel h3{margin:0 0 17px;font-size:17px}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.form-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
 .field{display:flex;flex-direction:column;gap:6px;min-width:0}
 .field label{font-size:11px;font-weight:bold;color:#44564b}
 input,select,textarea{width:100%;min-width:0;padding:10px 11px;border:1px solid #dce3dd;border-radius:7px;background:#fff;outline-color:#537e60;font-size:14px;color:var(--text);font-family:Arial,sans-serif}
@@ -48,6 +49,7 @@ small,.muted{color:#89948b;font-size:11px}
 .blue{background:var(--blue);color:#fff}
 .gold{background:var(--gold);color:var(--green)}
 .warn-btn{background:#fff3df;color:#865711;border:1px solid #e6bd73}
+.wa-btn{background:#1b8a4b;color:#fff}
 .zero-btn{background:#eef2ef;color:#3d5245;border:1px solid #d4ddd7;padding:5px 9px;border-radius:6px;font-size:11px;font-weight:bold;cursor:pointer}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
 .stat{background:#fff;padding:17px;border-radius:10px;min-width:0}
@@ -55,7 +57,7 @@ small,.muted{color:#89948b;font-size:11px}
 .stat h2{margin:0;font-size:25px;overflow-wrap:anywhere}
 .hidden{display:none!important}
 .tag{display:inline-block;padding:3px 8px;border-radius:20px;font-size:10px;font-weight:bold;white-space:nowrap}
-.raw{background:#e6f2e8;color:#26713b}.konversi{background:#e7effb;color:#315e9b}.loc-tag{background:#f5efe3;color:#7b581e}.bal-tag{background:#e5f2ee;color:#1d634d}.edit-quota-tag{background:#eef3fc;color:#265288;border:1px solid #c9daf5}
+.raw{background:#e6f2e8;color:#26713b}.konversi{background:#e7effb;color:#315e9b}.sarana-tag{background:#fff3df;color:#865711}.baper-tag{background:#f3e8ff;color:#5b2b8a}.loc-tag{background:#f5efe3;color:#7b581e}.bal-tag{background:#e5f2ee;color:#1d634d}.edit-quota-tag{background:#eef3fc;color:#265288;border:1px solid #c9daf5}
 .plus{color:#21834b;font-weight:bold}.minus{color:#c13c36;font-weight:bold}.same{color:#587263;font-weight:bold}
 .notice{background:#edf4ee;color:#31563c;border-radius:9px;padding:12px;font-size:12px;line-height:1.55;margin-bottom:15px}
 .notice.warn{background:#fff3df;color:#865711}
@@ -130,6 +132,7 @@ th{background:#f3f6f3;color:#526357}
 .btn-recheck.is-done{background:#e7f4ec;color:#1e6538;border-color:#9ed0b0}
 .btn-recheck:disabled{opacity:.42;cursor:not-allowed;background:#f3f5f4;color:#7c8981;border-color:#d8e0da;box-shadow:none}
 .btn-float-save{background:var(--green2);color:#fff;border:0;padding:9px 15px;border-radius:8px;font-size:12px;font-weight:bold;cursor:pointer}
+.btn-float-wa{background:#1b8a4b;color:#fff;border:0;padding:9px 15px;border-radius:8px;font-size:12px;font-weight:bold;cursor:pointer}
 .btn-float-cancel{background:#fae9e7;color:#a63029;border:1px solid #e7bab5;padding:9px 15px;border-radius:8px;font-size:12px;font-weight:bold;cursor:pointer}
 
 /* RECIPES */
@@ -280,8 +283,11 @@ th{background:#f3f6f3;color:#526357}
 .res-mini-metrics div strong{font-size:10.5px}
 .bal-note{border:1px solid #b5d9ce;background:#eef8f4;color:#1d634d;border-radius:6px;padding:4px 6px;font-size:9.5px}
 
-.history-card{border:1px solid var(--line);border-radius:9px;padding:14px;margin-bottom:9px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.history-card{border:1px solid var(--line);border-radius:9px;padding:14px;margin-bottom:9px;display:flex;justify-content:space-between;gap:14px;align-items:center}
 .history-card strong{font-size:13px}.history-card p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.history-date-big{background:#edf4ee;border:1.5px solid #b9d4c0;color:var(--green);border-radius:10px;padding:8px 13px;text-align:center;min-width:118px;flex-shrink:0}
+.history-date-big small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.7px;color:#4a6353;text-transform:uppercase}
+.history-date-big span{display:block;font-size:18px;font-weight:800;margin-top:2px;color:var(--green)}
 .empty{text-align:center;padding:18px;color:#89948b;font-size:11.5px}
 .print-heading{display:none}
 
@@ -289,7 +295,7 @@ th{background:#f3f6f3;color:#526357}
 @media(max-width:850px){
  .layout{display:block}.sidebar{width:100%;display:flex;gap:5px;flex-wrap:wrap;padding:9px}
  .menu-title{display:none}.sidebar button{width:auto;flex:1;text-align:center;font-size:11px;padding:11px 7px}
- main{padding:14px}.panel{padding:15px}.form-grid,.comp-card,.loc-split-grid{grid-template-columns:1fr}
+ main{padding:14px}.panel{padding:15px}.form-grid,.form-grid-3,.comp-card,.loc-split-grid{grid-template-columns:1fr}
  .recipe-ing-row{grid-template-columns:1fr 1fr}
 }
 @media(max-width:560px){
@@ -339,12 +345,35 @@ th{background:#f3f6f3;color:#526357}
 <main>
 <!-- MASTER PLU -->
 <div id="pageMaster">
- <div class="page-title"><h2>Master PLU</h2><p>Pengelolaan data utama bahan baku Poin Coffee</p></div>
+ <div class="page-title"><h2>Master PLU</h2><p>Pengelolaan data utama bahan baku, sarana, dan Kopi Baper Poin Coffee</p></div>
  <div class="stats">
   <div class="stat"><p>Total Master PLU</p><h2 id="total">0</h2></div>
   <div class="stat"><p>Kategori RAW</p><h2 id="totalRaw">0</h2></div>
   <div class="stat"><p>Kategori KONVERSI</p><h2 id="totalKonversi">0</h2></div>
  </div>
+
+ <section class="panel">
+  <h3>Input Data Master PLU — All Sarana &amp; Kopi Baper</h3>
+  <form id="saranaBaperForm">
+   <div class="form-grid-3">
+    <div class="field"><label>1. PLU</label><input id="sbPlu" required placeholder="Masukkan PLU"></div>
+    <div class="field"><label>2. Nama</label><input id="sbNama" required placeholder="Masukkan nama barang"></div>
+    <div class="field"><label>3. Kategori</label><select id="sbKategori" required><option value="">Pilih Kategori</option><option value="Sarana">Sarana</option><option value="Kopi Baper">Kopi Baper</option></select></div>
+   </div>
+   <div class="actions"><button class="btn save" type="submit">+ Simpan PLU Sarana / Kopi Baper</button></div>
+  </form>
+ </section>
+
+ <section class="panel">
+  <h3>Daftar Master PLU All Sarana &amp; Kopi Baper</h3>
+  <input id="searchSaranaBaper" placeholder="Cari PLU, nama, atau kategori (Sarana / Kopi Baper)..." oninput="renderSaranaBaperMaster()">
+  <div class="table-wrap" style="margin-top:15px">
+   <table>
+    <thead><tr><th>No</th><th>PLU</th><th>Nama</th><th>Kategori</th><th>Aksi</th></tr></thead>
+    <tbody id="tableSaranaBaperData"></tbody>
+   </table>
+  </div>
+ </section>
 
  <section class="panel">
   <h3>Tambah Master PLU</h3>
@@ -434,8 +463,8 @@ th{background:#f3f6f3;color:#526357}
     <label>Pilihan SO</label>
     <select id="auditLocation" onchange="onAuditModeChange()">
      <option value="SO_BAHAN_BAKU">SO Bahan Baku (All Kabinet)</option>
-     <option value="SO_ALL_SARANA">SO All Sarana (Masih Proses)</option>
-     <option value="SO_KOPI_BAPER">SO Kopi Baper (Masih Proses)</option>
+     <option value="SO_ALL_SARANA">SO All Sarana</option>
+     <option value="SO_KOPI_BAPER">SO Kopi Baper</option>
     </select>
     <small id="auditModeNote">Mencakup bahan baku Gudang dan Booth.</small>
    </div>
@@ -484,6 +513,7 @@ th{background:#f3f6f3;color:#526357}
     <button type="button" id="btnRecheck1" class="btn-recheck" onclick="startRecheck(1)">🔍 Cek 1</button>
     <button type="button" id="btnRecheck2" class="btn-recheck" onclick="startRecheck(2)">🔍 Cek 2</button>
     <button type="button" id="btnRecheck3" class="btn-recheck" onclick="startRecheck(3)">🔍 Cek 3</button>
+    <button type="button" class="btn-float-wa" onclick="makeWaReportFromCurrentAudit()">💬 Buat Laporan WA</button>
     <button type="button" class="btn-float-save" onclick="openSaveAuditNotesModal()">💾 Simpan Audit</button>
     <button type="button" class="btn-float-cancel" onclick="cancelCompletedAuditResult()">✕ Batalkan Audit</button>
    </div>
@@ -557,6 +587,7 @@ th{background:#f3f6f3;color:#526357}
   <div class="panel">
    <div class="actions no-print" style="margin-top:0;margin-bottom:12px" id="historyDetailActions">
     <button class="btn cancel" onclick="closeHistoryDetail()">← Kembali ke Riwayat</button>
+    <button class="btn wa-btn" onclick="makeWaReportFromHistoryDetail()">💬 Buat Laporan WA</button>
     <button class="btn edit" id="historyDetailEditBtn" onclick="editHistoryAuditFromDetail()">✏️ Edit Audit</button>
     <button class="btn blue" onclick="exportPDF(true)">⬇ Download / Cetak PDF Lengkap</button>
    </div>
@@ -612,6 +643,29 @@ th{background:#f3f6f3;color:#526357}
  </section>
 </div>
 </main>
+</div>
+
+<!-- MODAL EDIT MASTER PLU SARANA / KOPI BAPER -->
+<div id="editSaranaBaperModal" class="modal-overlay hidden" onclick="if(event.target===this) closeModal('editSaranaBaperModal')">
+ <div class="modal-card">
+  <div class="modal-header">
+   <h3>Edit Master PLU — All Sarana &amp; Kopi Baper</h3>
+   <button type="button" class="modal-close" onclick="closeModal('editSaranaBaperModal')">✕</button>
+  </div>
+  <form id="editSaranaBaperForm" style="display:flex;flex-direction:column;min-height:0;overflow:hidden">
+   <div class="modal-body">
+    <div class="form-grid">
+     <div class="field"><label>1. PLU</label><input id="mSbPlu" required></div>
+     <div class="field"><label>2. Nama</label><input id="mSbNama" required></div>
+     <div class="field full"><label>3. Kategori</label><select id="mSbKategori" required><option value="Sarana">Sarana</option><option value="Kopi Baper">Kopi Baper</option></select></div>
+    </div>
+   </div>
+   <div class="modal-footer">
+    <button type="button" class="btn cancel" onclick="closeModal('editSaranaBaperModal')">Batal</button>
+    <button type="submit" class="btn save">✓ Simpan Perubahan</button>
+   </div>
+  </form>
+ </div>
 </div>
 
 <!-- MODAL EDIT MASTER PLU -->
@@ -727,10 +781,11 @@ const MAX_HISTORY_EDITS = 2;
 const LARGE_RAW_MINUS_THRESHOLD = 10;
 
 let masterPLU = JSON.parse(localStorage.getItem("masterPLU") || "[]");
+let saranaBaperPLU = JSON.parse(localStorage.getItem("poinSaranaBaperPLU") || "[]");
 let menuRecipes = JSON.parse(localStorage.getItem("poinMenuRecipes") || "[]");
 let audit = JSON.parse(localStorage.getItem("poinAuditMandiri") || "null");
 let auditHistory = JSON.parse(localStorage.getItem("poinAuditHistory") || "[]");
-let editId = null, editRecipeId = null, recipeFilterVarian = "ALL", historyViewing = null;
+let editId = null, editSbId = null, editRecipeId = null, recipeFilterVarian = "ALL", historyViewing = null;
 let physicalSearch = "", physicalFilter = "ALL", selectedCompareKeys = new Set();
 let isRemoteApplying = false, resultCatTab = "BOTH", historyCatTab = "BOTH";
 let draftRecipeRows = [], modalRecipeRows = [], draftRawMinusNotes = {};
@@ -747,12 +802,22 @@ firebase.initializeApp({
 });
 const db = firebase.database();
 const refMaster = db.ref("poinCoffee/masterPLU");
+const refSaranaBaper = db.ref("poinCoffee/saranaBaperPLU");
 const refRecipes = db.ref("poinCoffee/menuRecipes");
 const refHistory = db.ref("poinCoffee/auditHistory");
 
 const arrayToMap = (arr, k) => Object.fromEntries((arr||[]).filter(Boolean).map((x,i)=>[String(x[k]??`i_${i}`),x]));
 const mapToArray = v => !v ? [] : (Array.isArray(v) ? v.filter(Boolean) : Object.values(v).filter(Boolean));
 const isCompleted = obj => Boolean(obj && obj.status === "completed");
+const isSpecialAuditMode = loc => loc === "SO_ALL_SARANA" || loc === "SO_KOPI_BAPER";
+
+function sortHistoryBySoDateDesc(arr){
+ return [...(arr||[])].sort((a,b)=>{
+  const da = String(a?.tanggal || ""), dbVal = String(b?.tanggal || "");
+  if(da !== dbVal) return dbVal.localeCompare(da);
+  return Number(b?.historyId || 0) - Number(a?.historyId || 0);
+ });
+}
 
 function stampLive(label = "Realtime", kind = "ok"){
  const badge = $("headerLiveBadge"), lbl = $("headerSyncLabel");
@@ -766,6 +831,7 @@ function pushToFirebase(ref, arr, idField){
  ref.set(arrayToMap(arr, idField)).then(()=>stampLive("Realtime")).catch(()=>stampLive("Error Push","bad"));
 }
 function saveMaster(){ localStorage.setItem("masterPLU", JSON.stringify(masterPLU)); pushToFirebase(refMaster, masterPLU, "id"); }
+function saveSaranaBaper(){ localStorage.setItem("poinSaranaBaperPLU", JSON.stringify(saranaBaperPLU)); pushToFirebase(refSaranaBaper, saranaBaperPLU, "id"); }
 function saveRecipes(){ localStorage.setItem("poinMenuRecipes", JSON.stringify(menuRecipes)); pushToFirebase(refRecipes, menuRecipes, "id"); }
 function saveAudit(){ localStorage.setItem("poinAuditMandiri", JSON.stringify(audit)); }
 function saveHistory(){ localStorage.setItem("poinAuditHistory", JSON.stringify(auditHistory)); pushToFirebase(refHistory, auditHistory, "historyId"); }
@@ -782,6 +848,16 @@ function initFirebaseRealtime(){
    stampLive("Realtime");
   } finally { isRemoteApplying = false; }
  });
+ refSaranaBaper.on("value", snap => {
+  isRemoteApplying = true;
+  try{
+   saranaBaperPLU = mapToArray(snap.val());
+   localStorage.setItem("poinSaranaBaperPLU", JSON.stringify(saranaBaperPLU));
+   syncActiveAuditWithMaster();
+   renderSaranaBaperMaster();
+   stampLive("Realtime");
+  } finally { isRemoteApplying = false; }
+ });
  refRecipes.on("value", snap => {
   isRemoteApplying = true;
   try{
@@ -794,7 +870,7 @@ function initFirebaseRealtime(){
  refHistory.on("value", snap => {
   isRemoteApplying = true;
   try{
-   auditHistory = mapToArray(snap.val()).sort((a,b)=>Number(b.historyId||0)-Number(a.historyId||0));
+   auditHistory = sortHistoryBySoDateDesc(mapToArray(snap.val()));
    localStorage.setItem("poinAuditHistory", JSON.stringify(auditHistory));
    renderHistory();
    if(historyViewing?.historyId){
@@ -837,12 +913,102 @@ function locationLabel(loc){
 
 const getRemainingHistoryEdits = h => Math.max(0, MAX_HISTORY_EDITS - Number(h?.editCount || 0));
 
+// LAPORAN WHATSAPP & LINK HALAMAN DETAIL
+function buildDetailPageUrl(historyId){
+ const basePath = window.location.pathname.replace(/[^/]*$/, "");
+ return `${window.location.origin}${basePath}detail.html?id=${encodeURIComponent(String(historyId))}`;
+}
+
+function buildAuditWaText(report){
+ const items = report?.items || [];
+ const minusItems = items.filter(x => Number(x.selisih) < 0);
+ const plusItems = items.filter(x => Number(x.selisih) > 0);
+ const detailUrl = buildDetailPageUrl(report.historyId);
+
+ const lines = [
+  `*LAPORAN HASIL AUDIT — ${locationLabel(report.lokasi)}*`,
+  `Nama Auditor : ${report.auditor || "-"}`,
+  `Tanggal Audit: ${report.tanggal || "-"}`,
+  "",
+  `*Item Minus (${minusItems.length}):*`
+ ];
+
+ if(minusItems.length){
+  minusItems.forEach((x, idx)=>{
+   lines.push(`${idx+1}. ${x.nama} (PLU ${x.plu}) : ${fmtSigned(x.selisih)} ${x.satuan || ""}`.trim());
+  });
+ } else {
+  lines.push("- Tidak ada item minus");
+ }
+
+ lines.push("", `*Item Plus (${plusItems.length}):*`);
+ if(plusItems.length){
+  plusItems.forEach((x, idx)=>{
+   lines.push(`${idx+1}. ${x.nama} (PLU ${x.plu}) : ${fmtSigned(x.selisih)} ${x.satuan || ""}`.trim());
+  });
+ } else {
+  lines.push("- Tidak ada item plus");
+ }
+
+ lines.push("", "*Lihat Detail Lengkap Audit:*", detailUrl);
+ return lines.join("\n");
+}
+
+function sendReportToWa(report){
+ const text = buildAuditWaText(report);
+ window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+}
+
+function ensureReportSavedForWa(reportObj){
+ recalculateReport(reportObj);
+ if(reportObj.historyId != null){
+  const existingIdx = auditHistory.findIndex(h => String(h.historyId) === String(reportObj.historyId));
+  const copy = JSON.parse(JSON.stringify(reportObj));
+  copy.saved = true;
+  if(existingIdx >= 0) auditHistory[existingIdx] = copy;
+  else auditHistory.unshift(copy);
+  auditHistory = sortHistoryBySoDateDesc(auditHistory);
+  saveHistory();
+  return copy;
+ }
+ const copy = JSON.parse(JSON.stringify(reportObj));
+ copy.historyId = Date.now();
+ copy.editCount = copy.editCount || 0;
+ copy.saved = true;
+ auditHistory.unshift(copy);
+ auditHistory = sortHistoryBySoDateDesc(auditHistory);
+ saveHistory();
+ if(audit && isCompleted(audit)){
+  audit.historyId = copy.historyId;
+  audit.saved = true;
+  saveAudit();
+ }
+ return copy;
+}
+
+function makeWaReportFromCurrentAudit(){
+ if(!audit || !isCompleted(audit)) return;
+ const savedDoc = ensureReportSavedForWa(audit);
+ sendReportToWa(savedDoc);
+}
+
+function makeWaReportFromHistoryIndex(idx){
+ const doc = auditHistory[idx];
+ if(!doc) return;
+ sendReportToWa(doc);
+}
+
+function makeWaReportFromHistoryDetail(){
+ if(!historyViewing) return;
+ sendReportToWa(historyViewing);
+}
+
 function showPage(page){
  ["master","recipes","audit","history"].forEach(p=>{
   $("page"+p[0].toUpperCase()+p.slice(1))?.classList.toggle("hidden",p!==page);
   $("menu"+p[0].toUpperCase()+p.slice(1))?.classList.toggle("active",p===page);
  });
- if(page==="master")renderMaster();
+ if(page==="master"){renderMaster();renderSaranaBaperMaster();}
  if(page==="recipes"){renderRecipeRows("draft");renderRecipes();}
  if(page==="audit"){onAuditModeChange();syncActiveAuditWithMaster();renderAudit();}
  if(page==="history")renderHistory();
@@ -855,7 +1021,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  $("mKategori")?.addEventListener("change",modalCategoryChanged);
  syncRecipesWithMaster();
  syncActiveAuditWithMaster();
- renderMaster(); renderRecipeRows("draft"); renderRecipes();
+ renderMaster(); renderSaranaBaperMaster(); renderRecipeRows("draft"); renderRecipes();
  initFirebaseRealtime();
  onAuditModeChange();
  if(audit) renderAudit();
@@ -865,9 +1031,18 @@ window.addEventListener("resize",updateFloatingBarVisibility,{passive:true});
 
 function makeBlankAuditItem(m){
  return {
-  id:m.id,plu:m.plu,nama:m.nama,kategori:m.kategori,satuan:m.satuan,berat:m.berat??null,isiBersih:m.isiBersih??null,rawLink:m.rawLink||"",
+  id:m.id,plu:m.plu,nama:m.nama,kategori:m.kategori,satuan:m.satuan||"PCS",berat:m.berat??null,isiBersih:m.isiBersih??null,rawLink:m.rawLink||"",
   komputer:null,gudangRaw:null,boothRaw:null,fisikKotor:null,modeFisik:"",
   qtySegel:null,isiSegel:null,jumlahTerbuka:null,fisikKotorTerbuka:null,
+  fisikBersihAsli:null,selisihAsli:null,hasilStatusAsli:null,
+  fisikBersih:null,selisih:null,hasilStatus:null,penyeimbangRAW:0,catatanMinusRAW:""
+ };
+}
+
+function makeBlankSaranaBaperItem(m){
+ return {
+  id:m.id,plu:m.plu,nama:m.nama,kategori:m.kategori,satuan:"PCS",
+  komputer:null,gudangFisik:null,boothFisik:null,
   fisikBersihAsli:null,selisihAsli:null,hasilStatusAsli:null,
   fisikBersih:null,selisih:null,hasilStatus:null,penyeimbangRAW:0,catatanMinusRAW:""
  };
@@ -876,6 +1051,28 @@ function makeBlankAuditItem(m){
 function syncActiveAuditWithMaster(oldPlu=null, updatedItem=null, masterId=null){
  if(!audit || isCompleted(audit) || !Array.isArray(audit.items)) return false;
  let changed = false;
+
+ if(isSpecialAuditMode(audit.lokasi)){
+  const targetCat = audit.lokasi === "SO_ALL_SARANA" ? "Sarana" : "Kopi Baper";
+  const pool = saranaBaperPLU.filter(x => x.kategori === targetCat);
+  pool.forEach(m=>{
+   const exists = audit.items.some(it=>(m.id!=null&&it.id!=null&&String(it.id)===String(m.id))||(m.plu&&String(it.plu).toLowerCase()===String(m.plu).toLowerCase()));
+   if(!exists){ audit.items.push(makeBlankSaranaBaperItem(m)); changed = true; }
+  });
+  audit.items.forEach(it=>{
+   const m = (masterId!=null&&it.id!=null&&String(it.id)===String(masterId)&&updatedItem)
+    || (oldPlu&&String(it.plu).toLowerCase()===String(oldPlu).toLowerCase()&&updatedItem)
+    || saranaBaperPLU.find(x=>(it.id!=null&&x.id!=null&&String(x.id)===String(it.id))||(it.plu&&String(x.plu).toLowerCase()===String(it.plu).toLowerCase()));
+   if(!m) return;
+   if(String(it.plu)!==String(m.plu)||String(it.nama)!==String(m.nama)||String(it.kategori)!==String(m.kategori)){
+    Object.assign(it,{id:m.id,plu:m.plu,nama:m.nama,kategori:m.kategori,satuan:"PCS"});
+    changed = true;
+   }
+  });
+  if(changed){ saveAudit(); if(!$("pageAudit")?.classList.contains("hidden")) renderAudit(); }
+  return changed;
+ }
+
  masterPLU.forEach(m=>{
   const exists = audit.items.some(it=>(m.id!=null&&it.id!=null&&String(it.id)===String(m.id))||(m.plu&&String(it.plu).toLowerCase()===String(m.plu).toLowerCase()));
   if(!exists){ audit.items.push(makeBlankAuditItem(m)); changed = true; }
@@ -926,7 +1123,75 @@ function syncRecipesWithMaster(oldPlu=null, updatedItem=null, masterId=null){
  return changed;
 }
 
-// MASTER PLU
+// MASTER PLU — ALL SARANA & KOPI BAPER
+$("saranaBaperForm")?.addEventListener("submit",e=>{
+ e.preventDefault();
+ const plu = $("sbPlu").value.trim();
+ const nama = $("sbNama").value.trim();
+ const kategori = $("sbKategori").value;
+ if(!plu || !nama || !kategori) return alert("PLU, Nama, dan Kategori wajib diisi!");
+ if(saranaBaperPLU.some(x=>x.plu.toLowerCase()===plu.toLowerCase())) return alert("PLU Sarana / Kopi Baper sudah terdaftar!");
+ const item = { id:Date.now(), plu, nama, kategori };
+ saranaBaperPLU.push(item);
+ syncActiveAuditWithMaster(null, item, item.id);
+ saveSaranaBaper();
+ $("saranaBaperForm").reset();
+ renderSaranaBaperMaster();
+});
+
+function renderSaranaBaperMaster(){
+ const q = ($("searchSaranaBaper")?.value||"").trim().toLowerCase();
+ const rows = saranaBaperPLU.filter(x=>!q || x.plu.toLowerCase().includes(q) || x.nama.toLowerCase().includes(q) || x.kategori.toLowerCase().includes(q));
+ const tbody = $("tableSaranaBaperData");
+ if(!tbody) return;
+ tbody.innerHTML = rows.map((x,i)=>{
+  const badgeCls = x.kategori === "Sarana" ? "sarana-tag" : "baper-tag";
+  return `<tr>
+   <td>${i+1}</td>
+   <td><b>${esc(x.plu)}</b></td>
+   <td>${esc(x.nama)}</td>
+   <td><span class="tag ${badgeCls}">${esc(x.kategori)}</span></td>
+   <td><button type="button" class="btn edit" onclick="editSaranaBaper(${Number(x.id)})">Edit</button> <button type="button" class="btn delete" onclick="deleteSaranaBaper(${Number(x.id)})">Hapus</button></td>
+  </tr>`;
+ }).join("") || '<tr><td colspan="5" class="empty">Belum ada data Master PLU Sarana &amp; Kopi Baper.</td></tr>';
+}
+
+function editSaranaBaper(id){
+ const x = saranaBaperPLU.find(a=>a.id===id); if(!x) return;
+ editSbId = id;
+ $("mSbPlu").value = x.plu;
+ $("mSbNama").value = x.nama;
+ $("mSbKategori").value = x.kategori;
+ openModal("editSaranaBaperModal");
+}
+
+$("editSaranaBaperForm")?.addEventListener("submit",e=>{
+ e.preventDefault();
+ if(editSbId==null) return;
+ const oldObj = saranaBaperPLU.find(a=>a.id===editSbId); if(!oldObj) return;
+ const plu = $("mSbPlu").value.trim();
+ const nama = $("mSbNama").value.trim();
+ const kategori = $("mSbKategori").value;
+ if(!plu || !nama || !kategori) return alert("PLU, Nama, dan Kategori wajib diisi!");
+ if(saranaBaperPLU.some(x=>x.plu.toLowerCase()===plu.toLowerCase() && x.id!==editSbId)) return alert("PLU sudah terdaftar!");
+ const updated = { id:editSbId, plu, nama, kategori };
+ saranaBaperPLU = saranaBaperPLU.map(x=>x.id===editSbId?updated:x);
+ syncActiveAuditWithMaster(oldObj.plu, updated, editSbId);
+ saveSaranaBaper();
+ closeModal("editSaranaBaperModal");
+ renderSaranaBaperMaster();
+});
+
+function deleteSaranaBaper(id){
+ const x = saranaBaperPLU.find(a=>a.id===id); if(!x) return;
+ if(audit && !isCompleted(audit) && isSpecialAuditMode(audit.lokasi) && audit.items.some(a=>a.id===id)) return alert("PLU ini sedang digunakan dalam audit yang belum selesai.");
+ if(!confirm("Hapus PLU Sarana / Kopi Baper ini?")) return;
+ saranaBaperPLU = saranaBaperPLU.filter(a=>a.id!==id);
+ saveSaranaBaper();
+ renderSaranaBaperMaster();
+}
+
+// MASTER PLU BAHAN BAKU
 function categoryChanged(){
  const isKonv = $("kategori").value === "KONVERSI";
  ["satuanField","beratField","isiBersihField","rawLinkField"].forEach(id=>$(id)?.classList.toggle("hidden",!isKonv));
@@ -1232,24 +1497,44 @@ function menuRecommendationHTML(report){
 
 // AUDIT MANDIRI & ALUR CEK 1 -> CEK 2 -> CEK 3
 function onAuditModeChange(){
- const ok = $("auditLocation")?.value === "SO_BAHAN_BAKU";
- if($("auditModeNote")) $("auditModeNote").textContent = ok ? "Mencakup bahan baku Gudang dan Booth." : "Pilihan ini masih dalam proses dan belum bisa di-SO.";
- if($("startAuditBtn")) $("startAuditBtn").disabled = !ok;
+ const mode = $("auditLocation")?.value || "SO_BAHAN_BAKU";
+ if($("auditModeNote")){
+  if(mode === "SO_ALL_SARANA") $("auditModeNote").textContent = "Data kategori Sarana saja: Stok Komputer → Fisik Gudang → Fisik Booth → Selesai.";
+  else if(mode === "SO_KOPI_BAPER") $("auditModeNote").textContent = "Data kategori Kopi Baper saja: Stok Komputer → Fisik Booth → Selesai.";
+  else $("auditModeNote").textContent = "Mencakup bahan baku Gudang dan Booth.";
+ }
+ if($("startAuditBtn")) $("startAuditBtn").disabled = false;
 }
 
 function startAudit(){
- if(!masterPLU.length){ $("noMaster")?.classList.remove("hidden"); return; }
- if($("auditLocation")?.value !== "SO_BAHAN_BAKU") return alert("Pilihan SO ini masih proses dan belum bisa di-SO.");
+ const loc = $("auditLocation")?.value || "SO_BAHAN_BAKU";
  const person = ($("auditPerson")?.value||"").trim();
  if(!person) return alert("Masukkan nama auditor!");
+
+ let sourceItems = [];
+ if(loc === "SO_ALL_SARANA"){
+  sourceItems = saranaBaperPLU.filter(x => x.kategori === "Sarana");
+  if(!sourceItems.length) return alert("Data Master PLU kategori Sarana masih kosong. Silakan input terlebih dahulu di Master PLU.");
+ } else if(loc === "SO_KOPI_BAPER"){
+  sourceItems = saranaBaperPLU.filter(x => x.kategori === "Kopi Baper");
+  if(!sourceItems.length) return alert("Data Master PLU kategori Kopi Baper masih kosong. Silakan input terlebih dahulu di Master PLU.");
+ } else {
+  if(!masterPLU.length){ $("noMaster")?.classList.remove("hidden"); return; }
+  sourceItems = masterPLU;
+ }
+
  if(audit && !isCompleted(audit) && !confirm("Ada audit yang belum selesai. Mulai baru?")) return;
  physicalSearch=""; physicalFilter="ALL"; selectedCompareKeys.clear(); resultCatTab="BOTH";
+
+ const isSpecial = isSpecialAuditMode(loc);
  audit = {
-  lokasi:"SO_BAHAN_BAKU", tanggal:$("auditDate")?.value||today(), auditor:person, mulaiPada:new Date().toISOString(),
-  status:"computer_raw", combinedZone:"GUDANG", balanced:false, appliedKeys:[], compareLogs:[], saved:false,
+  lokasi:loc, tanggal:$("auditDate")?.value||today(), auditor:person, mulaiPada:new Date().toISOString(),
+  status:isSpecial ? "computer_special" : "computer_raw",
+  combinedZone: loc === "SO_KOPI_BAPER" ? "BOOTH" : "GUDANG",
+  balanced:false, appliedKeys:[], compareLogs:[], saved:false,
   recheckStage:0, activeRecheck:0, recheckHistory:[],
   editingHistoryId:null, editingHistoryEditCount:0,
-  items:masterPLU.map(makeBlankAuditItem)
+  items: isSpecial ? sourceItems.map(makeBlankSaranaBaperItem) : sourceItems.map(makeBlankAuditItem)
  };
  saveAudit(); renderAudit();
 }
@@ -1301,8 +1586,8 @@ function startRecheck(stepNum){
  }
  syncActiveAuditWithMaster();
  audit.activeRecheck = stepNum;
- audit.status = "computer_raw";
- audit.combinedZone = "GUDANG";
+ audit.status = isSpecialAuditMode(audit.lokasi) ? "computer_special" : "computer_raw";
+ audit.combinedZone = audit.lokasi === "SO_KOPI_BAPER" ? "BOOTH" : "GUDANG";
  audit.saved = false;
  physicalSearch = "";
  physicalFilter = "ALL";
@@ -1347,6 +1632,13 @@ function setStage(s){
 
 function jumpToFloatingStep(stepKey){
  if(!audit || isCompleted(audit)) return;
+ if(isSpecialAuditMode(audit.lokasi)){
+  if(stepKey==="computer_special"){ audit.status="computer_special"; }
+  else if(stepKey==="physical_wh"){ audit.status="physical_all"; audit.combinedZone="GUDANG"; }
+  else if(stepKey==="physical_bt"){ audit.status="physical_all"; audit.combinedZone="BOOTH"; }
+  saveAudit(); renderAudit(); window.scrollTo({top:0,behavior:"smooth"});
+  return;
+ }
  if(stepKey==="physical_wh"){ audit.status="physical_all"; audit.combinedZone="GUDANG"; }
  else if(stepKey==="physical_bt"){ audit.status="physical_all"; audit.combinedZone="BOOTH"; }
  else audit.status = stepKey;
@@ -1360,11 +1652,23 @@ const isConvBoothFilled = x => {
  if((Number(x.jumlahTerbuka)||0)>0 && (x.fisikKotorTerbuka===null||x.fisikKotorTerbuka===undefined)) return false;
  return true;
 };
-const isItemPhysicalDone = x => audit.combinedZone==="GUDANG"
- ? (x.kategori==="KONVERSI" || (x.gudangRaw!==null && Number(x.gudangRaw)>=0))
- : (x.kategori==="RAW" ? (x.boothRaw!==null && Number(x.boothRaw)>=0) : isConvBoothFilled(x));
 
-const activeAuditItems = () => audit.combinedZone==="GUDANG" ? audit.items.filter(x=>x.kategori==="RAW") : audit.items;
+const isItemPhysicalDone = x => {
+ if(isSpecialAuditMode(audit.lokasi)){
+  if(audit.lokasi === "SO_KOPI_BAPER") return x.boothFisik !== null && x.boothFisik !== undefined && Number(x.boothFisik) >= 0;
+  return audit.combinedZone === "GUDANG"
+   ? (x.gudangFisik !== null && x.gudangFisik !== undefined && Number(x.gudangFisik) >= 0)
+   : (x.boothFisik !== null && x.boothFisik !== undefined && Number(x.boothFisik) >= 0);
+ }
+ return audit.combinedZone==="GUDANG"
+  ? (x.kategori==="KONVERSI" || (x.gudangRaw!==null && Number(x.gudangRaw)>=0))
+  : (x.kategori==="RAW" ? (x.boothRaw!==null && Number(x.boothRaw)>=0) : isConvBoothFilled(x));
+};
+
+const activeAuditItems = () => {
+ if(isSpecialAuditMode(audit.lokasi)) return audit.items;
+ return audit.combinedZone==="GUDANG" ? audit.items.filter(x=>x.kategori==="RAW") : audit.items;
+};
 
 function progress(){
  const items = activeAuditItems();
@@ -1378,8 +1682,25 @@ function renderFloatingBarContent(){
  const pct = progress();
  if($("floatProgPct")) $("floatProgPct").textContent = pct+"%";
  if($("floatProgFill")) $("floatProgFill").style.width = pct+"%";
- const cur = audit.status==="physical_all" ? (audit.combinedZone==="GUDANG"?"physical_wh":"physical_bt") : audit.status;
  if($("floatingNavButtons")){
+  if(audit.lokasi === "SO_ALL_SARANA"){
+   const cur = audit.status === "computer_special" ? "computer_special" : (audit.combinedZone === "GUDANG" ? "physical_wh" : "physical_bt");
+   $("floatingNavButtons").innerHTML = [
+    ["computer_special","Stok Komputer"],
+    ["physical_wh","Fisik Gudang"],
+    ["physical_bt","Fisik Booth"]
+   ].map(([k,lbl])=>`<button type="button" class="float-step-btn ${cur===k?'active':''}" onclick="jumpToFloatingStep('${k}')">${lbl}</button>`).join("");
+   return;
+  }
+  if(audit.lokasi === "SO_KOPI_BAPER"){
+   const cur = audit.status === "computer_special" ? "computer_special" : "physical_bt";
+   $("floatingNavButtons").innerHTML = [
+    ["computer_special","Stok Komputer"],
+    ["physical_bt","Fisik Booth"]
+   ].map(([k,lbl])=>`<button type="button" class="float-step-btn ${cur===k?'active':''}" onclick="jumpToFloatingStep('${k}')">${lbl}</button>`).join("");
+   return;
+  }
+  const cur = audit.status==="physical_all" ? (audit.combinedZone==="GUDANG"?"physical_wh":"physical_bt") : audit.status;
   $("floatingNavButtons").innerHTML = [
    ["computer_raw","Komputer RAW"],["computer_konversi","Komputer Konversi"],
    ["physical_wh","Fisik RAW (Gudang)"],["physical_bt","Fisik Booth"]
@@ -1398,8 +1719,8 @@ function updateFloatingBarVisibility(){
 
 function renderAudit(){
  if(audit && !isCompleted(audit)){
-  if(audit.status==="physical_konversi"||audit.status==="physical_raw") audit.status="physical_all";
-  if(!audit.combinedZone) audit.combinedZone="GUDANG";
+  if(!isSpecialAuditMode(audit.lokasi) && (audit.status==="physical_konversi"||audit.status==="physical_raw")) audit.status="physical_all";
+  if(!audit.combinedZone) audit.combinedZone = audit.lokasi === "SO_KOPI_BAPER" ? "BOOTH" : "GUDANG";
  }
  $("auditStart")?.classList.toggle("hidden",Boolean(audit));
  $("auditWorkspace")?.classList.toggle("hidden",!audit||isCompleted(audit));
@@ -1409,10 +1730,12 @@ function renderAudit(){
  if(isCompleted(audit)) return renderCurrentResult();
  const recheckTag = (audit.activeRecheck||0) > 0 ? ` · <span class="tag bal-tag">Mode Cek ${audit.activeRecheck}</span>` : "";
  const editDbTag = audit.editingHistoryId != null ? ` · <span class="tag edit-quota-tag">Edit Database ke-${Number(audit.editingHistoryEditCount||0)}/${MAX_HISTORY_EDITS}</span>` : "";
- if($("auditInfo")) $("auditInfo").innerHTML = `<div><b>Mode Audit:</b> ${esc(locationLabel(audit.lokasi))}${recheckTag}${editDbTag}</div><div><b>Auditor:</b> ${esc(audit.auditor)}</div><div><b>Jam Mulai:</b> ${esc(timeText(audit.mulaiPada))}</div>`;
+ if($("auditInfo")) $("auditInfo").innerHTML = `<div><b>Mode Audit:</b> ${esc(locationLabel(audit.lokasi))} · <b>Tgl SO:</b> ${esc(audit.tanggal||"-")}${recheckTag}${editDbTag}</div><div><b>Auditor:</b> ${esc(audit.auditor)}</div><div><b>Jam Mulai:</b> ${esc(timeText(audit.mulaiPada))}</div>`;
  renderFloatingBarContent();
- if(audit.status==="computer_raw") renderComputer("RAW");
+ if(audit.status==="computer_special") renderComputerSpecial();
+ else if(audit.status==="computer_raw") renderComputer("RAW");
  else if(audit.status==="computer_konversi") renderComputer("KONVERSI");
+ else if(isSpecialAuditMode(audit.lokasi)) renderPhysicalSpecial();
  else renderPhysicalAll();
 }
 
@@ -1448,6 +1771,130 @@ function toggleComputerMinus(id){
  syncMinusBtn(id,cur); saveAudit(); renderFloatingBarContent();
  document.querySelector(`[data-comp-card="${id}"]`)?.classList.toggle("filled",x.komputer!==null);
  inp.focus();
+}
+
+function renderComputerSpecial(){
+ const catLabel = audit.lokasi === "SO_ALL_SARANA" ? "Sarana" : "Kopi Baper";
+ const badgeCls = audit.lokasi === "SO_ALL_SARANA" ? "sarana-tag" : "baper-tag";
+ $("compTopNav")?.classList.add("hidden");
+ $("auditToolbar")?.classList.add("hidden");
+ if($("auditHeading")) $("auditHeading").textContent = `Input Stok Komputer — ${catLabel}`;
+ const body = $("auditTableBody");
+ if(body){
+  body.className = "comp-cards";
+  body.innerHTML = audit.items.map((x,i)=>{
+   const hasVal = x.komputer!==null && Number.isFinite(Number(x.komputer));
+   const isM = hasVal && Number(x.komputer)<0;
+   return `<div class="comp-card ${hasVal?'filled':''}" data-comp-card="${x.id}">
+    <div>
+     <div class="comp-card-top"><span class="comp-seq">#${i+1}</span><span class="plu-highlight">PLU: ${esc(x.plu)}</span><span class="tag ${badgeCls}">${esc(x.kategori)}</span></div>
+     <div class="comp-name">${esc(x.nama)}</div>
+     <div class="comp-sub">Kategori: <b>${esc(x.kategori)}</b></div>
+    </div>
+    <div class="comp-input-wrap">
+     <label for="comp-inp-${x.id}">Stok Komputer</label>
+     <div class="comp-input-row">
+      <input id="comp-inp-${x.id}" type="number" inputmode="decimal" step="any" autocomplete="off" placeholder="Ketik angka..." value="${x.komputer??""}" oninput="updateComputerValue(${x.id},this.value)">
+      <button type="button" id="minus-btn-${x.id}" class="minus-toggle-btn ${isM?'is-minus':''}" onclick="toggleComputerMinus(${x.id})">${isM?'− MINUS':'+/− Minus'}</button>
+     </div>
+    </div>
+   </div>`;
+  }).join("") || `<div class="empty">Tidak ada PLU kategori ${esc(catLabel)}.</div>`;
+ }
+ if($("auditActions")){
+  if(audit.lokasi === "SO_ALL_SARANA"){
+   $("auditActions").innerHTML = `<button class="btn primary" onclick="audit.combinedZone='GUDANG';setStage('physical_all');window.scrollTo({top:0,behavior:'smooth'})">Lanjut Audit Fisik di Gudang →</button>`;
+  } else {
+   $("auditActions").innerHTML = `<button class="btn primary" onclick="audit.combinedZone='BOOTH';setStage('physical_all');window.scrollTo({top:0,behavior:'smooth'})">Lanjut Cek Fisik di Booth →</button>`;
+  }
+ }
+}
+
+function renderPhysicalSpecial(){
+ const isBaper = audit.lokasi === "SO_KOPI_BAPER";
+ const zone = isBaper ? "BOOTH" : (audit.combinedZone || "GUDANG");
+ const catLabel = isBaper ? "Kopi Baper" : "Sarana";
+
+ $("compTopNav")?.classList.add("hidden");
+ if($("auditHeading")) $("auditHeading").textContent = zone === "GUDANG"
+  ? `Cek Fisik di Gudang — ${catLabel}`
+  : `Cek Fisik di Booth — ${catLabel}`;
+
+ const tb = $("auditToolbar");
+ if(tb){
+  tb.classList.remove("hidden");
+  tb.innerHTML = `<input type="search" placeholder="🔍 Cari PLU atau nama barang..." value="${esc(physicalSearch)}" oninput="physicalSearch=this.value;renderPhysicalSpecialList()">
+   <div class="filter-pills">
+    <button type="button" class="pill ${physicalFilter==='ALL'?'active':''}" onclick="physicalFilter='ALL';renderPhysicalSpecial()">Semua</button>
+    <button type="button" class="pill ${physicalFilter==='UNFILLED'?'active':''}" onclick="physicalFilter='UNFILLED';renderPhysicalSpecial()">Belum Diisi</button>
+   </div>`;
+ }
+ renderPhysicalSpecialList();
+
+ if($("auditActions")){
+  if(!isBaper && zone === "GUDANG"){
+   $("auditActions").innerHTML = `<button class="btn cancel" onclick="setStage('computer_special')">← Kembali ke Stok Komputer</button>
+    <button class="btn warn-btn" type="button" onclick="fillRemainingZeros()">⚡ Set 0</button>
+    <button class="btn primary" onclick="audit.combinedZone='BOOTH';physicalSearch='';physicalFilter='ALL';saveAudit();renderAudit();window.scrollTo({top:0,behavior:'smooth'})">Lanjut Audit Fisik di Booth →</button>`;
+  } else {
+   const backBtn = isBaper
+    ? `<button class="btn cancel" onclick="setStage('computer_special')">← Kembali ke Stok Komputer</button>`
+    : `<button class="btn cancel" onclick="audit.combinedZone='GUDANG';physicalSearch='';physicalFilter='ALL';saveAudit();renderAudit();window.scrollTo({top:0,behavior:'smooth'})">← Kembali ke Fisik Gudang</button>`;
+   $("auditActions").innerHTML = `${backBtn}
+    <button class="btn warn-btn" type="button" onclick="fillRemainingZeros()">⚡ Set 0</button>
+    <button class="btn gold" type="button" onclick="openFinishConfirmModal()">✓ Selesai Audit</button>`;
+  }
+ }
+}
+
+function renderPhysicalSpecialList(){
+ const isBaper = audit.lokasi === "SO_KOPI_BAPER";
+ const zone = isBaper ? "BOOTH" : (audit.combinedZone || "GUDANG");
+ const fieldKey = zone === "GUDANG" ? "gudangFisik" : "boothFisik";
+ const badgeCls = isBaper ? "baper-tag" : "sarana-tag";
+ const q = physicalSearch.trim().toLowerCase();
+ const list = audit.items.filter(x=>{
+  if(physicalFilter==="UNFILLED" && isItemPhysicalDone(x)) return false;
+  return !q || String(x.nama||"").toLowerCase().includes(q) || String(x.plu||"").toLowerCase().includes(q);
+ });
+ const body = $("auditTableBody");
+ if(!body) return;
+ body.className = "comp-cards";
+ if(!list.length){ body.innerHTML = '<div class="empty">Tidak ada data yang cocok.</div>'; return; }
+ body.innerHTML = list.map((x,i)=>{
+  const val = x[fieldKey];
+  const hasVal = val !== null && val !== undefined && Number.isFinite(Number(val));
+  return `<div class="comp-card ${hasVal?'filled':''}" data-comp-card="${x.id}">
+   <div>
+    <div class="comp-card-top"><span class="comp-seq">#${i+1}</span><span class="plu-highlight">PLU: ${esc(x.plu)}</span><span class="tag ${badgeCls}">${esc(x.kategori)}</span></div>
+    <div class="comp-name">${esc(x.nama)}</div>
+    <div class="comp-sub">Stok Komputer: <b>${x.komputer!==null&&x.komputer!==undefined?fmt(x.komputer):"-"}</b> · Lokasi Cek: <b>${zone==="GUDANG"?"Gudang":"Booth"}</b></div>
+   </div>
+   <div class="comp-input-wrap">
+    <label for="sp-phys-${x.id}">Fisik ${zone==="GUDANG"?"Gudang":"Booth"}</label>
+    <div class="comp-input-row">
+     <input id="sp-phys-${x.id}" type="number" inputmode="decimal" min="0" step="any" placeholder="0" value="${val??""}" oninput="updateSpecialPhysicalValue(${x.id},'${fieldKey}',this.value)">
+     <button type="button" class="zero-btn" onclick="setSpecialPhysicalZero(${x.id},'${fieldKey}')">0</button>
+    </div>
+   </div>
+  </div>`;
+ }).join("");
+}
+
+function updateSpecialPhysicalValue(id, fieldKey, val){
+ if(!audit||isCompleted(audit)) return;
+ const x = audit.items.find(a=>a.id===id); if(!x) return;
+ const n = Number(val);
+ x[fieldKey] = val==="" ? null : (Number.isFinite(n)&&n>=0 ? n : null);
+ saveAudit(); renderFloatingBarContent();
+ document.querySelector(`[data-comp-card="${id}"]`)?.classList.toggle("filled",x[fieldKey]!==null);
+}
+
+function setSpecialPhysicalZero(id, fieldKey){
+ if(!audit||isCompleted(audit)) return;
+ const x = audit.items.find(a=>a.id===id); if(!x) return;
+ x[fieldKey] = 0;
+ saveAudit(); renderFloatingBarContent(); renderPhysicalSpecialList();
 }
 
 function renderComputer(cat){
@@ -1595,6 +2042,11 @@ function collectUnfilled(){
  return (audit?.items||[]).map(x=>{
   const reasons=[];
   if(x.komputer===null||!Number.isFinite(Number(x.komputer))) reasons.push("Komputer");
+  if(isSpecialAuditMode(audit.lokasi)){
+   if(audit.lokasi === "SO_ALL_SARANA" && (x.gudangFisik===null||x.gudangFisik===undefined)) reasons.push("Fisik Gudang");
+   if(x.boothFisik===null||x.boothFisik===undefined) reasons.push("Fisik Booth");
+   return reasons.length ? {plu:x.plu,nama:x.nama,kategori:x.kategori,reasons:reasons.join(", ")} : null;
+  }
   if(x.kategori==="RAW"&&(x.gudangRaw===null||x.gudangRaw===undefined)) reasons.push("Fisik Gudang");
   if(x.kategori==="RAW"?(x.boothRaw===null||x.boothRaw===undefined):!isConvBoothFilled(x)) reasons.push("Fisik Booth");
   return reasons.length ? {plu:x.plu,nama:x.nama,kategori:x.kategori,reasons:reasons.join(", ")} : null;
@@ -1613,6 +2065,11 @@ function openFinishConfirmModal(){
 function applyZeroDefaults(){
  audit.items.forEach(x=>{
   if(x.komputer===null||!Number.isFinite(Number(x.komputer))) x.komputer=0;
+  if(isSpecialAuditMode(audit.lokasi)){
+   if(audit.lokasi === "SO_ALL_SARANA" && (x.gudangFisik===null||x.gudangFisik===undefined)) x.gudangFisik=0;
+   if(x.boothFisik===null||x.boothFisik===undefined) x.boothFisik=0;
+   return;
+  }
   if(x.kategori==="RAW"){ if(x.gudangRaw==null)x.gudangRaw=0; if(x.boothRaw==null)x.boothRaw=0; }
   else if(!isConvBoothFilled(x)){ Object.assign(x,{qtySegel:x.qtySegel??0,isiSegel:x.isiSegel??0,jumlahTerbuka:x.jumlahTerbuka??0,fisikKotorTerbuka:x.fisikKotorTerbuka??0,modeFisik:"KOSONG"}); }
  });
@@ -1628,29 +2085,54 @@ function fillRemainingZeros(){
  const unfilled = activeAuditItems().filter(x=>!isItemPhysicalDone(x));
  if(!unfilled.length) return alert("Semua sudah terisi.");
  if(!confirm(`Isi sisa ${unfilled.length} item kosong dengan angka 0?`)) return;
- applyZeroDefaults(); saveAudit(); renderFloatingBarContent(); renderPairedCards();
+ applyZeroDefaults(); saveAudit(); renderFloatingBarContent();
+ if(isSpecialAuditMode(audit.lokasi)) renderPhysicalSpecialList();
+ else renderPairedCards();
 }
 
 function finishAudit(){
  if(!audit||isCompleted(audit)) return;
  syncActiveAuditWithMaster();
- audit.items.forEach(x=>{
-  const m = masterPLU.find(k=>(x.id!=null&&k.id!=null&&String(k.id)===String(x.id))||k.plu===x.plu);
-  if(m){ x.plu=m.plu; x.nama=m.nama; x.kategori=m.kategori; x.satuan=m.satuan; x.berat=(m.berat!=null&&m.berat!=="")?Number(m.berat):null; if(x.kategori==="KONVERSI"){ if(m.isiBersih!=null&&Number(m.isiBersih)>0)x.isiBersih=Number(m.isiBersih); if(m.rawLink)x.rawLink=m.rawLink; } }
-  if(x.komputer===null||!Number.isFinite(Number(x.komputer))) x.komputer=0;
-  if(x.kategori==="RAW"){
-   x.gudangRaw=Number(x.gudangRaw)||0; x.boothRaw=Number(x.boothRaw)||0;
-   const tot=x.gudangRaw+x.boothRaw; x.fisikKotor=tot; x.fisikBersih=tot; x.modeFisik=`Gudang: ${fmt(x.gudangRaw)} + Booth: ${fmt(x.boothRaw)}`;
-  } else {
-   const calc=calcConvNet(x); x.qtySegel=Number(x.qtySegel)||0; x.isiSegel=calc.sealed; x.jumlahTerbuka=calc.openCount; x.fisikKotorTerbuka=Number(x.fisikKotorTerbuka)||0;
-   x.fisikBersih=calc.total; x.fisikKotor=calc.sealed+x.fisikKotorTerbuka;
-   x.modeFisik = (x.qtySegel>0&&calc.openCount>0)?"BOOTH CAMPURAN":x.qtySegel>0?"BOOTH SEGEL":calc.openCount>0?"BOOTH TERBUKA":"KOSONG";
-  }
-  x.fisikBersihAsli=x.fisikBersih;
-  x.selisihAsli=Math.round((x.fisikBersihAsli-Number(x.komputer))*1000)/1000;
-  x.hasilStatusAsli=x.selisihAsli>0?"PLUS":x.selisihAsli<0?"MINUS":"SESUAI";
-  Object.assign(x,{penyeimbangRAW:0,kompairKeterangan:"",selisih:x.selisihAsli,hasilStatus:x.hasilStatusAsli});
- });
+
+ if(isSpecialAuditMode(audit.lokasi)){
+  const isBaper = audit.lokasi === "SO_KOPI_BAPER";
+  audit.items.forEach(x=>{
+   if(x.komputer===null||!Number.isFinite(Number(x.komputer))) x.komputer=0;
+   const gVal = isBaper ? 0 : (Number(x.gudangFisik)||0);
+   const bVal = Number(x.boothFisik)||0;
+   x.gudangFisik = gVal;
+   x.boothFisik = bVal;
+   const tot = gVal + bVal;
+   x.fisikBersih = tot;
+   x.fisikBersihAsli = tot;
+   x.selisihAsli = Math.round((tot - Number(x.komputer))*1000)/1000;
+   x.hasilStatusAsli = x.selisihAsli>0?"PLUS":x.selisihAsli<0?"MINUS":"SESUAI";
+   x.penyeimbangRAW = 0;
+   x.kompairKeterangan = "";
+   x.selisih = x.selisihAsli;
+   x.hasilStatus = x.hasilStatusAsli;
+   x.modeFisik = isBaper ? `Booth: ${fmt(bVal)}` : `Gudang: ${fmt(gVal)} + Booth: ${fmt(bVal)}`;
+  });
+ } else {
+  audit.items.forEach(x=>{
+   const m = masterPLU.find(k=>(x.id!=null&&k.id!=null&&String(k.id)===String(x.id))||k.plu===x.plu);
+   if(m){ x.plu=m.plu; x.nama=m.nama; x.kategori=m.kategori; x.satuan=m.satuan; x.berat=(m.berat!=null&&m.berat!=="")?Number(m.berat):null; if(x.kategori==="KONVERSI"){ if(m.isiBersih!=null&&Number(m.isiBersih)>0)x.isiBersih=Number(m.isiBersih); if(m.rawLink)x.rawLink=m.rawLink; } }
+   if(x.komputer===null||!Number.isFinite(Number(x.komputer))) x.komputer=0;
+   if(x.kategori==="RAW"){
+    x.gudangRaw=Number(x.gudangRaw)||0; x.boothRaw=Number(x.boothRaw)||0;
+    const tot=x.gudangRaw+x.boothRaw; x.fisikKotor=tot; x.fisikBersih=tot; x.modeFisik=`Gudang: ${fmt(x.gudangRaw)} + Booth: ${fmt(x.boothRaw)}`;
+   } else {
+    const calc=calcConvNet(x); x.qtySegel=Number(x.qtySegel)||0; x.isiSegel=calc.sealed; x.jumlahTerbuka=calc.openCount; x.fisikKotorTerbuka=Number(x.fisikKotorTerbuka)||0;
+    x.fisikBersih=calc.total; x.fisikKotor=calc.sealed+x.fisikKotorTerbuka;
+    x.modeFisik = (x.qtySegel>0&&calc.openCount>0)?"BOOTH CAMPURAN":x.qtySegel>0?"BOOTH SEGEL":calc.openCount>0?"BOOTH TERBUKA":"KOSONG";
+   }
+   x.fisikBersihAsli=x.fisikBersih;
+   x.selisihAsli=Math.round((x.fisikBersihAsli-Number(x.komputer))*1000)/1000;
+   x.hasilStatusAsli=x.selisihAsli>0?"PLUS":x.selisihAsli<0?"MINUS":"SESUAI";
+   Object.assign(x,{penyeimbangRAW:0,kompairKeterangan:"",selisih:x.selisihAsli,hasilStatus:x.hasilStatusAsli});
+  });
+ }
+
  const doneRecheck = Number(audit.activeRecheck || 0);
  if(doneRecheck >= 1 && doneRecheck <= 3){
   audit.recheckStage = Math.max(Number(audit.recheckStage || 0), doneRecheck);
@@ -1684,7 +2166,7 @@ function evaluatePostKompairBoothPlacement(report){
  const rawItems = items.filter(x=>x.kategori==="RAW");
  const convItems = items.filter(x=>x.kategori==="KONVERSI");
  const isDone = isCompleted(report);
- const convBadgeMap = new Map(); // conv.id -> unitCount (int >= 1)
+ const convBadgeMap = new Map();
  const alerts = [];
 
  convItems.forEach(conv=>{
@@ -1696,14 +2178,10 @@ function evaluatePostKompairBoothPlacement(report){
   const linkedRaws = findLinkedRaws(conv, rawItems, isDone);
   if(!linkedRaws.length) return;
 
-  // Hitung jumlah kemasan/unit utuh dari nilai plus konversi setelah kompair,
-  // dengan menjaga agar sisa plus konversi tidak mepet/habis ke 0 terhadap stok komputer
   let unitCount = Math.floor((finalConvDiff + 1e-9) / ratio);
   if(unitCount <= 0) return;
   const remainingAfterUnit = Math.round((finalConvDiff - unitCount * ratio) * 1000) / 1000;
-  if(remainingAfterUnit <= 0){
-   unitCount -= 1;
-  }
+  if(remainingAfterUnit <= 0) unitCount -= 1;
   if(unitCount <= 0) return;
 
   const usedForUnits = Math.round(unitCount * ratio * 1000) / 1000;
@@ -1712,16 +2190,8 @@ function evaluatePostKompairBoothPlacement(report){
 
   convBadgeMap.set(conv.id, unitCount);
   alerts.push({
-   convId: conv.id,
-   convPlu: conv.plu,
-   convName: conv.nama,
-   convSatuan: conv.satuan,
-   unitCount,
-   ratio,
-   finalConvDiff,
-   usedForUnits,
-   keepBuffer,
-   rawNames
+   convId: conv.id, convPlu: conv.plu, convName: conv.nama, convSatuan: conv.satuan,
+   unitCount, ratio, finalConvDiff, usedForUnits, keepBuffer, rawNames
   });
  });
 
@@ -1729,6 +2199,21 @@ function evaluatePostKompairBoothPlacement(report){
 }
 
 function evaluateSmartKompair(report){
+ if(isSpecialAuditMode(report?.lokasi)){
+  const items = report?.items || [];
+  const baseDiff = new Map(items.map(x=>{
+   const f = (x.fisikBersihAsli!=null)?Number(x.fisikBersihAsli):(Number(x.fisikBersih)||0);
+   return [x.id, Math.round((f-(Number(x.komputer)||0))*1000)/1000];
+  }));
+  const specialMinusNotes = items.filter(x => (baseDiff.get(x.id)||0) < 0).map(x => ({
+   kind: "SPECIAL_MINUS",
+   badgeText: `Minus ${x.kategori}`,
+   title: `${x.nama} (${x.kategori} PLU ${x.plu})`,
+   detail: `Stok komputer ${fmt(x.komputer)}, fisik akhir ${fmt(x.fisikBersih)}, selisih minus ${fmt(Math.abs(baseDiff.get(x.id)||0))}.`
+  }));
+  return { plans:[], scenario5Alerts:[], specialMinusNotes, baseDiff };
+ }
+
  const items = report?.items||[];
  const rawItems = items.filter(x=>x.kategori==="RAW");
  const convItems = items.filter(x=>x.kategori==="KONVERSI");
@@ -1818,6 +2303,16 @@ function evaluateSmartKompair(report){
 
 function recalculateReport(report){
  if(!report?.items) return;
+ if(isSpecialAuditMode(report.lokasi)){
+  report.items.forEach(x=>{
+   const f = (x.fisikBersihAsli!=null)?Number(x.fisikBersihAsli):(Number(x.fisikBersih)||0);
+   const d = Math.round((f-(Number(x.komputer)||0))*1000)/1000;
+   Object.assign(x,{fisikBersihAsli:f,selisihAsli:d,hasilStatusAsli:d>0?"PLUS":d<0?"MINUS":"SESUAI",penyeimbangRAW:0,kompairKeterangan:"",fisikBersih:f,selisih:d,hasilStatus:d>0?"PLUS":d<0?"MINUS":"SESUAI"});
+  });
+  report.balanced = false;
+  report.compareLogs = [];
+  return;
+ }
  const {plans,baseDiff} = evaluateSmartKompair(report);
  const applied = new Set(report.appliedKeys||[]);
  report.items.forEach(x=>{
@@ -1866,6 +2361,7 @@ function undoCompareBalance(){
 }
 
 function boothPlacementPanelHTML(report){
+ if(isSpecialAuditMode(report?.lokasi)) return "";
  const {alerts} = evaluatePostKompairBoothPlacement(report||{});
  if(!alerts.length) return "";
  return `<div class="booth-place-box">
@@ -1885,12 +2381,14 @@ function boothPlacementPanelHTML(report){
 }
 
 function scenario5AlertHTML(report){
+ if(isSpecialAuditMode(report?.lokasi)) return "";
  const {scenario5Alerts} = evaluateSmartKompair(report||{});
  if(!scenario5Alerts.length) return "";
  return `<div class="scen5-info-box"><h4>🚫 Notifikasi Skenario 5 — Kuantitas Komputer Minus, Fisik Ada / Ngeplus (${scenario5Alerts.length})</h4><div class="muted" style="margin-bottom:4px">Pemberitahuan informasi saja (tidak masuk daftar kompair).</div>${scenario5Alerts.map((a,i)=>`<div class="scen5-info-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>#${i+1} ${esc(a.title)}</b><span class="scen-badge scen-5">SKENARIO 5</span></div><div style="margin-top:4px">${esc(a.infoText)}</div><div class="ban-sale-alert">🚫 ${esc(a.banText)}</div></div>`).join("")}</div>`;
 }
 
 function comparePanelHTML(report){
+ if(isSpecialAuditMode(report?.lokasi)) return "";
  const {plans} = evaluateSmartKompair(report||{});
  const applied = new Set(report?.appliedKeys||[]);
  if(!plans.length && !applied.size) return "";
@@ -1980,15 +2478,16 @@ function finalizeAndSaveAuditToDatabase(notesMap){
   } else {
    auditHistory.unshift(copy);
   }
-  auditHistory.sort((a,b)=>Number(b.historyId||0)-Number(a.historyId||0));
+  auditHistory = sortHistoryBySoDateDesc(auditHistory);
   saveHistory();
   alert(`Data audit berhasil diperbarui ke database! (Pemakaian edit: ${copy.editCount}/${MAX_HISTORY_EDITS})`);
  } else {
-  copy.historyId = Date.now();
+  copy.historyId = copy.historyId || Date.now();
   copy.editCount = 0;
   delete copy.editingHistoryId;
   delete copy.editingHistoryEditCount;
   auditHistory.unshift(copy);
+  auditHistory = sortHistoryBySoDateDesc(auditHistory);
   saveHistory();
   alert("Data hasil audit berhasil disimpan ke database! Halaman audit dikembalikan ke setelan awal.");
  }
@@ -2009,10 +2508,11 @@ function editHistoryAuditById(histId){
  if(remaining <= 0) return alert(`Kesempatan edit data audit ini sudah habis (maksimal ${MAX_HISTORY_EDITS}x edit).`);
  if(audit && !isCompleted(audit) && !confirm("Ada audit aktif yang belum selesai. Mulai edit data riwayat ini dari awal pengisian?")) return;
 
+ const isSpecial = isSpecialAuditMode(doc.lokasi);
  const nextEditNumber = Number(doc.editCount || 0) + 1;
  const cloned = JSON.parse(JSON.stringify(doc));
- cloned.status = "computer_raw";
- cloned.combinedZone = "GUDANG";
+ cloned.status = isSpecial ? "computer_special" : "computer_raw";
+ cloned.combinedZone = doc.lokasi === "SO_KOPI_BAPER" ? "BOOTH" : "GUDANG";
  cloned.balanced = false;
  cloned.appliedKeys = [];
  cloned.compareLogs = [];
@@ -2027,6 +2527,8 @@ function editHistoryAuditById(histId){
   komputer: it.komputer ?? null,
   gudangRaw: it.gudangRaw ?? null,
   boothRaw: it.boothRaw ?? null,
+  gudangFisik: it.gudangFisik ?? null,
+  boothFisik: it.boothFisik ?? null,
   qtySegel: it.qtySegel ?? null,
   isiSegel: it.isiSegel ?? null,
   jumlahTerbuka: it.jumlahTerbuka ?? null,
@@ -2059,10 +2561,19 @@ function resultTopHeaderHTML(r){
  const editCount = Number(r.editCount || 0);
  const recheckInfo = stage > 0 ? `<span><b>Cek Terpakai:</b> Cek 1–${stage}</span>` : "";
  const editInfo = editCount > 0 ? `<span><b>Diedit:</b> ${editCount}/${MAX_HISTORY_EDITS}x</span>` : "";
- return `<div class="res-header-center"><h2 class="res-main-title">${esc(locationLabel(r.lokasi))}</h2><div class="res-meta-inline"><span><b>Auditor:</b> ${esc(r.auditor)}</span><span><b>Tgl:</b> ${esc(r.tanggal||"-")}</span><span><b>Durasi:</b> ${esc(formatDuration(r.mulaiPada,r.selesaiPada))}</span>${recheckInfo}${editInfo}</div><div class="res-counts-inline"><span class="res-count-pill">PLU Diaudit: <b>${items.length}</b></span><span class="res-count-pill">Minus: <b class="minus">${items.filter(x=>x.selisih<0).length}</b></span><span class="res-count-pill">Plus: <b class="plus">${items.filter(x=>x.selisih>0).length}</b></span></div></div>`;
+ return `<div class="res-header-center"><h2 class="res-main-title">${esc(locationLabel(r.lokasi))}</h2><div class="res-meta-inline"><span><b>Auditor:</b> ${esc(r.auditor)}</span><span><b>Tgl SO:</b> ${esc(r.tanggal||"-")}</span><span><b>Durasi:</b> ${esc(formatDuration(r.mulaiPada,r.selesaiPada))}</span>${recheckInfo}${editInfo}</div><div class="res-counts-inline"><span class="res-count-pill">PLU Diaudit: <b>${items.length}</b></span><span class="res-count-pill">Minus: <b class="minus">${items.filter(x=>x.selisih<0).length}</b></span><span class="res-count-pill">Plus: <b class="plus">${items.filter(x=>x.selisih>0).length}</b></span></div></div>`;
 }
 
 function locationSplitHTML(r){
+ if(isSpecialAuditMode(r.lokasi)){
+  const items = r.items||[];
+  const isBaper = r.lokasi === "SO_KOPI_BAPER";
+  const whRows = isBaper
+   ? `<tr><td colspan="3" class="empty" style="padding:12px">SO Kopi Baper khusus cek fisik Booth</td></tr>`
+   : (items.filter(x=>(Number(x.gudangFisik)||0)>0).map(x=>`<tr><td><b>${esc(x.plu)}</b></td><td>${esc(x.nama)}</td><td style="text-align:right;white-space:nowrap"><b>${fmt(x.gudangFisik)}</b></td></tr>`).join("") || `<tr><td colspan="3" class="empty" style="padding:12px">Tidak ada stok di Gudang</td></tr>`);
+  const btRows = items.filter(x=>(Number(x.boothFisik)||0)>0).map(x=>`<tr><td><b>${esc(x.plu)}</b></td><td>${esc(x.nama)}</td><td style="text-align:right;white-space:nowrap"><b>${fmt(x.boothFisik)}</b></td></tr>`).join("") || `<tr><td colspan="3" class="empty" style="padding:12px">Tidak ada stok di Booth</td></tr>`;
+  return `<div class="loc-split-grid"><div class="loc-split-box"><h4>📦 Posisi Barang Gudang</h4><table class="loc-compact-table"><thead><tr><th>PLU</th><th>Nama Barang</th><th style="text-align:right">Stok</th></tr></thead><tbody>${whRows}</tbody></table></div><div class="loc-split-box booth-col"><h4>🏪 Posisi Barang Booth</h4><table class="loc-compact-table"><thead><tr><th>PLU</th><th>Nama Barang</th><th style="text-align:right">Stok</th></tr></thead><tbody>${btRows}</tbody></table></div></div>`;
+ }
  const items = r.items||[];
  const whRows = items.filter(x=>x.kategori==="RAW"&&(Number(x.gudangRaw)||0)>0).map(x=>`<tr><td><b>${esc(x.plu)}</b></td><td>${esc(x.nama)}</td><td style="text-align:right;white-space:nowrap"><b>${fmt(x.gudangRaw)} ${esc(x.satuan)}</b></td></tr>`).join("") || `<tr><td colspan="3" class="empty" style="padding:12px">Tidak ada stok di Gudang</td></tr>`;
  const btRows = items.filter(x=>{ const v=x.kategori==="RAW"?Number(x.boothRaw):Number(x.fisikBersihAsli??x.fisikBersih); return (Number(v)||0)>0; }).map(x=>{ const v=x.kategori==="RAW"?Number(x.boothRaw):Number(x.fisikBersihAsli??x.fisikBersih); return `<tr><td><b>${esc(x.plu)}</b></td><td>${esc(x.nama)}</td><td style="text-align:right;white-space:nowrap"><b>${fmt(v)} ${esc(x.satuan)}</b></td></tr>`; }).join("") || `<tr><td colspan="3" class="empty" style="padding:12px">Tidak ada stok di Booth</td></tr>`;
@@ -2089,7 +2600,7 @@ function resultCard(x, convBadgeMap){
  const note = String(x.catatanMinusRAW||"").trim();
  const unitMark = x.kategori==="KONVERSI" && convBadgeMap ? convBadgeMap.get(x.id) : null;
  return `<div class="res-mini-card ${x.selisih>0?"is-plus":x.selisih<0?"is-minus":""}">
-  <div class="res-mini-top"><div><div class="res-mini-name">${esc(x.nama)}${unitMark?`<span class="conv-unit-mark">(${unitMark})</span>`:''}</div><div class="res-mini-plu">PLU ${esc(x.plu)} · ${esc(x.satuan)}</div></div><span class="res-mini-badge ${cls}">${x.selisih>0?"+":""}${fmt(x.selisih)}</span></div>
+  <div class="res-mini-top"><div><div class="res-mini-name">${esc(x.nama)}${unitMark?`<span class="conv-unit-mark">(${unitMark})</span>`:''}</div><div class="res-mini-plu">PLU ${esc(x.plu)} · ${esc(x.kategori)}</div></div><span class="res-mini-badge ${cls}">${x.selisih>0?"+":""}${fmt(x.selisih)}</span></div>
   <div class="res-mini-metrics"><div><span>Komputer</span><strong>${fmt(x.komputer)}</strong></div><div><span>${bal!==0?"Fisik Akhir":"Fisik"}</span><strong>${fmt(fAkhir)}</strong></div><div><span>Status</span><strong class="${cls}">${x.hasilStatus}</strong></div></div>
   ${unitMark?`<div class="bal-note" style="background:#eef6ff;border-color:#b4d0f3;color:#174782">🏪 (${unitMark}) Setara ${unitMark} unit konversi → tempatkan di BOOTH semua</div>`:""}
   ${bal!==0?`<div class="bal-note">⚖️ Kompair: <b>${fmtSigned(bal)}</b> (Awal: ${fmt(fAwal)} | Sel: ${fmtSigned(x.selisihAsli??x.selisih)})</div>`:""}
@@ -2098,12 +2609,18 @@ function resultCard(x, convBadgeMap){
 }
 
 function renderAlignedRowsHTML(items, order, statusFilter, isDone, convBadgeMap){
+ if(isSpecialAuditMode(audit?.lokasi) || isSpecialAuditMode(historyViewing?.lokasi)){
+  const sorted = sortAndFilter(items, order, statusFilter);
+  if(!sorted.length) return '<div class="empty">Tidak ada item sesuai filter.</div>';
+  return `<div class="result-cards-grid">${sorted.map(x=>resultCard(x,convBadgeMap)).join("")}</div>`;
+ }
  const rawPool = sortAndFilter(items.filter(x=>x.kategori==="RAW"),order,statusFilter);
  const convPool = sortAndFilter(items.filter(x=>x.kategori==="KONVERSI"),order,statusFilter);
  const usedR=new Set(), usedC=new Set(), rows=[];
  rawPool.forEach(r=>{
   if(usedR.has(r.id)) return;
-  const matched = convPool.filter(c=>!usedC.has(c.id)&&(parseRawLinks(c.rawLink).some(lk=>lk.toLowerCase()===r.plu.toLowerCase())||(!isDone&&parseRawLinks(masterPLU.find(m=>m.kategori==="KONVERSI"&&m.plu.toLowerCase()===c.plu.toLowerCase())?.rawLink).some(lk=>lk.toLowerCase()===r.plu.toLowerCase()))));
+  const pls = Array.from(new Set([...parseRawLinks(r.rawLink), ...(!isDone?getLinkedConvs(r.plu).map(c=>c.plu):[])]));
+  const matched = convPool.filter(c=>!usedC.has(c.id)&&(parseRawLinks(c.rawLink).some(lk=>lk.toLowerCase()===r.plu.toLowerCase())||pls.some(p=>p.toLowerCase()===c.plu.toLowerCase())));
   matched.forEach((c,i)=>{ usedR.add(r.id); usedC.add(c.id); rows.push({raw:i===0?r:null,conv:c}); });
  });
  rawPool.forEach(r=>{
@@ -2114,40 +2631,32 @@ function renderAlignedRowsHTML(items, order, statusFilter, isDone, convBadgeMap)
  });
  rawPool.forEach(r=>{ if(!usedR.has(r.id)){ usedR.add(r.id); rows.push({raw:r,conv:null}); } });
  convPool.forEach(c=>{ if(!usedC.has(c.id)){ usedC.add(c.id); rows.push({raw:null,conv:c}); } });
- if(!rows.length) return '<div class="empty">Tidak ada item yang sesuai dengan filter.</div>';
+ if(!rows.length) return '<div class="empty">Tidak ada item sesuai filter.</div>';
  return rows.map(p=>`<div class="aligned-pair-row"><div class="aligned-col-wrap">${p.raw?`<span class="aligned-col-head raw-lbl">📦 RAW</span>${resultCard(p.raw,convBadgeMap)}`:`<div class="aligned-empty-slot">— Tidak ada pasangan RAW —</div>`}</div><div class="aligned-col-wrap">${p.conv?`<span class="aligned-col-head konv-lbl">⚡ KONVERSI</span>${resultCard(p.conv,convBadgeMap)}`:`<div class="aligned-empty-slot">— Tidak ada pasangan Konversi —</div>`}</div></div>`).join("");
 }
 
-function setCatTab(prefix, tab){
- if(prefix==="result") resultCatTab=tab; else historyCatTab=tab;
- const p = prefix==="result"?"res":"hist";
+function setCatTab(scope, tab){
+ if(scope==="result") resultCatTab=tab; else historyCatTab=tab;
+ const p = scope==="result"?"res":"hist", q = scope==="result"?"result":"history";
  ["BOTH","RAW","KONVERSI"].forEach(k=>{
-  const el = $(p+"Tab"+k); if(!el) return;
+  const el=$(p+"Tab"+k); if(!el) return;
   el.classList.remove("active-both","active-raw","active-konv");
   if(k===tab) el.classList.add(k==="RAW"?"active-raw":k==="KONVERSI"?"active-konv":"active-both");
  });
- const sec = prefix==="result"?["resultAlignedContainer","resultDualContainer","resultRawSection","resultConvSection"]:["historyAlignedContainer","historyDualContainer","historyRawSection","historyConvSection"];
- $(sec[0])?.classList.toggle("hidden",tab!=="BOTH");
- $(sec[1])?.classList.toggle("hidden",tab==="BOTH");
- $(sec[2])?.classList.toggle("hidden",tab==="KONVERSI");
- $(sec[3])?.classList.toggle("hidden",tab==="RAW");
-}
-
-function renderResultsInto(report, ids, order, statusFilter, isDone){
- const items = report?.items || [];
- const {convBadgeMap} = evaluatePostKompairBoothPlacement(report||{});
- const rawAll=items.filter(x=>x.kategori==="RAW"), convAll=items.filter(x=>x.kategori==="KONVERSI");
- const raw=sortAndFilter(rawAll,order,statusFilter), conv=sortAndFilter(convAll,order,statusFilter);
- if($(ids.aligned)) $(ids.aligned).innerHTML = renderAlignedRowsHTML(items,order,statusFilter,isDone,convBadgeMap);
- if($(ids.raw)) $(ids.raw).innerHTML = raw.map(x=>resultCard(x,convBadgeMap)).join("") || '<div class="empty" style="grid-column:1/-1">Tidak ada item sesuai filter.</div>';
- if($(ids.conv)) $(ids.conv).innerHTML = conv.map(x=>resultCard(x,convBadgeMap)).join("") || '<div class="empty" style="grid-column:1/-1">Tidak ada item sesuai filter.</div>';
- if($(ids.rawSum)) $(ids.rawSum).innerHTML = summaryHTML(rawAll);
- if($(ids.convSum)) $(ids.convSum).innerHTML = summaryHTML(convAll);
+ $(q+"AlignedContainer")?.classList.toggle("hidden",tab!=="BOTH");
+ $(q+"DualContainer")?.classList.toggle("hidden",tab==="BOTH");
+ $(q+"RawSection")?.classList.toggle("hidden",tab==="KONVERSI");
+ $(q+"ConvSection")?.classList.toggle("hidden",tab==="RAW");
 }
 
 function renderCurrentResult(){
- if(!audit) return;
+ if(!audit||!isCompleted(audit)) return;
+ recalculateReport(audit);
  renderRecheckControls();
+ const order = $("sortOrder")?.value||"minus", sf = $("resultStatusFilter")?.value||"ALL";
+ const rawAll = audit.items.filter(x=>x.kategori==="RAW"), convAll = audit.items.filter(x=>x.kategori==="KONVERSI");
+ const raw = sortAndFilter(rawAll,order,sf), conv = sortAndFilter(convAll,order,sf);
+ const {convBadgeMap} = evaluatePostKompairBoothPlacement(audit);
  if($("resultTopSummary")) $("resultTopSummary").innerHTML = resultTopHeaderHTML(audit);
  if($("locationSplitPanel")) $("locationSplitPanel").innerHTML = locationSplitHTML(audit);
  if($("boothPlacementPanel")) $("boothPlacementPanel").innerHTML = boothPlacementPanelHTML(audit);
@@ -2156,36 +2665,66 @@ function renderCurrentResult(){
  if($("comparePanel")) $("comparePanel").innerHTML = comparePanelHTML(audit);
  if($("specialMinusPanel")) $("specialMinusPanel").innerHTML = specialMinusPanelHTML(audit);
  if($("resultRawNotesPanel")) $("resultRawNotesPanel").innerHTML = rawMinusNotesDisplayHTML(audit);
- const rLen=audit.items.filter(x=>x.kategori==="RAW").length, cLen=audit.items.filter(x=>x.kategori==="KONVERSI").length;
- if($("rawCount")) $("rawCount").textContent = rLen+" PLU";
- if($("konversiCount")) $("konversiCount").textContent = cLen+" PLU";
- if($("rawTabBadge")) $("rawTabBadge").textContent = `(${rLen})`;
- if($("konvTabBadge")) $("konvTabBadge").textContent = `(${cLen})`;
+ if($("rawCount")) $("rawCount").textContent = rawAll.length+" PLU";
+ if($("konversiCount")) $("konversiCount").textContent = convAll.length+" PLU";
+ if($("rawTabBadge")) $("rawTabBadge").textContent = `(${rawAll.length})`;
+ if($("konvTabBadge")) $("konvTabBadge").textContent = `(${convAll.length})`;
+ if($("rawSummary")) $("rawSummary").innerHTML = summaryHTML(rawAll);
+ if($("konversiSummary")) $("konversiSummary").innerHTML = summaryHTML(convAll);
+ if($("resultAlignedContainer")) $("resultAlignedContainer").innerHTML = renderAlignedRowsHTML(audit.items,order,sf,true,convBadgeMap);
+ if($("rawResults")) $("rawResults").innerHTML = raw.map(x=>resultCard(x,convBadgeMap)).join("")||'<div class="empty" style="grid-column:1/-1">Tidak ada item sesuai filter.</div>';
+ if($("konversiResults")) $("konversiResults").innerHTML = conv.map(x=>resultCard(x,convBadgeMap)).join("")||'<div class="empty" style="grid-column:1/-1">Tidak ada item sesuai filter.</div>';
  setCatTab("result",resultCatTab);
- renderResultsInto(audit,{aligned:"resultAlignedContainer",raw:"rawResults",conv:"konversiResults",rawSum:"rawSummary",convSum:"konversiSummary"},$("sortOrder")?.value||"minus",$("resultStatusFilter")?.value||"ALL",isCompleted(audit));
 }
 
 function renderHistory(){
- const list = $("historyList"); if(!list) return;
- if(!auditHistory.length){ list.innerHTML='<div class="empty">Belum ada riwayat.</div>'; return; }
- list.innerHTML = auditHistory.map((h,i)=>{
-  const rc = Number(h.recheckStage||0) > 0 ? ` · Cek 1–${Number(h.recheckStage)}` : "";
-  const remEdit = getRemainingHistoryEdits(h);
-  const editBadge = `<span class="tag edit-quota-tag">Sisa Edit: ${remEdit}/${MAX_HISTORY_EDITS}</span>`;
-  return `<div class="history-card"><div><strong>${esc(h.auditor)} — ${esc(h.tanggal)} <span class="tag loc-tag">${esc(locationLabel(h.lokasi))}</span> ${editBadge}</strong><p>${(h.items||[]).length} PLU · ${(h.items||[]).filter(x=>x.selisih>0).length} Plus · ${(h.items||[]).filter(x=>x.selisih<0).length} Minus${esc(rc)}</p></div><div class="actions" style="margin:0"><button class="btn edit" onclick="openHistory(${i})">Lihat</button><button class="btn warn-btn" ${remEdit<=0?'disabled':''} onclick="editHistoryAuditById('${esc(String(h.historyId))}')">✏️ Edit (${remEdit}x)</button><button class="btn blue" onclick="openHistory(${i});setTimeout(()=>exportPDF(true),120)">PDF</button><button class="btn delete" onclick="deleteHistory(${i})">Hapus</button></div></div>`;
+ auditHistory = sortHistoryBySoDateDesc(auditHistory);
+ const el = $("historyList"); if(!el) return;
+ if(!auditHistory.length){ el.innerHTML='<div class="empty">Belum ada riwayat audit tersimpan.</div>'; return; }
+ el.innerHTML = auditHistory.map((h,i)=>{
+  const items = h.items||[], remEdits = getRemainingHistoryEdits(h), usedEdits = Number(h.editCount||0);
+  const editLabel = remEdits > 0 ? `✏️ Edit (${remEdits}/${MAX_HISTORY_EDITS} sisa)` : `🔒 Edit Habis (${MAX_HISTORY_EDITS}/${MAX_HISTORY_EDITS})`;
+  const editBadge = usedEdits > 0 ? ` · <span class="tag edit-quota-tag">Diedit ${usedEdits}/${MAX_HISTORY_EDITS}x</span>` : "";
+  return `<div class="history-card">
+   <div>
+    <strong>${esc(locationLabel(h.lokasi))}</strong> · <span>Auditor: ${esc(h.auditor)}</span>${editBadge}
+    <p>Jam: ${esc(timeText(h.mulaiPada))} - ${esc(timeText(h.selesaiPada))} · Durasi: ${esc(formatDuration(h.mulaiPada,h.selesaiPada))} · ${items.length} PLU · Minus: <span class="minus">${items.filter(x=>x.selisih<0).length}</span> · Plus: <span class="plus">${items.filter(x=>x.selisih>0).length}</span></p>
+    <div class="actions" style="margin-top:10px">
+     <button type="button" class="btn edit" onclick="viewHistory(${i})">Buka Detail</button>
+     <button type="button" class="btn wa-btn" onclick="makeWaReportFromHistoryIndex(${i})">💬 Buat Laporan WA</button>
+     <button type="button" class="btn warn-btn" onclick="editHistoryAuditById('${esc(String(h.historyId))}')" ${remEdits<=0?'disabled':''}>${editLabel}</button>
+     <button type="button" class="btn delete" onclick="deleteHistory(${i})">Hapus</button>
+    </div>
+   </div>
+   <div class="history-date-big"><small>TANGGAL SO</small><span>${esc(h.tanggal||"-")}</span></div>
+  </div>`;
  }).join("");
 }
 
-function openHistory(i){
+function viewHistory(i){
  historyViewing = JSON.parse(JSON.stringify(auditHistory[i]));
+ recalculateReport(historyViewing);
  historyCatTab = "BOTH";
  $("historyDetail")?.classList.remove("hidden");
- const remEdit = getRemainingHistoryEdits(historyViewing);
+ renderHistoryDetail();
+ $("historyDetail")?.scrollIntoView({behavior:"smooth"});
+}
+
+function renderHistoryDetail(){
+ if(!historyViewing) return;
+ recalculateReport(historyViewing);
+ const order = $("historySort")?.value||"minus", sf = $("historyStatusFilter")?.value||"ALL";
+ const rawAll = (historyViewing.items||[]).filter(x=>x.kategori==="RAW"), convAll = (historyViewing.items||[]).filter(x=>x.kategori==="KONVERSI");
+ const raw = sortAndFilter(rawAll,order,sf), conv = sortAndFilter(convAll,order,sf);
+ const {convBadgeMap} = evaluatePostKompairBoothPlacement(historyViewing);
+
+ const remEdits = getRemainingHistoryEdits(historyViewing);
  const editBtn = $("historyDetailEditBtn");
  if(editBtn){
-  editBtn.disabled = remEdit <= 0;
-  editBtn.textContent = remEdit > 0 ? `✏️ Edit Audit (Sisa ${remEdit}/${MAX_HISTORY_EDITS}x)` : `🔒 Edit Habis (${MAX_HISTORY_EDITS}/${MAX_HISTORY_EDITS}x)`;
+  editBtn.disabled = remEdits <= 0;
+  editBtn.textContent = remEdits > 0 ? `✏️ Edit Audit (${remEdits}/${MAX_HISTORY_EDITS} sisa)` : `🔒 Edit Habis (${MAX_HISTORY_EDITS}/${MAX_HISTORY_EDITS})`;
  }
+
  if($("historyResultInfo")) $("historyResultInfo").innerHTML = resultTopHeaderHTML(historyViewing);
  if($("historyLocationSplit")) $("historyLocationSplit").innerHTML = locationSplitHTML(historyViewing);
  if($("historyBoothPlacement")) $("historyBoothPlacement").innerHTML = boothPlacementPanelHTML(historyViewing);
@@ -2194,49 +2733,34 @@ function openHistory(i){
  if($("historyComparePanel")) $("historyComparePanel").innerHTML = comparePanelHTML(historyViewing);
  if($("historySpecialMinusPanel")) $("historySpecialMinusPanel").innerHTML = specialMinusPanelHTML(historyViewing);
  if($("historyRawNotesPanel")) $("historyRawNotesPanel").innerHTML = rawMinusNotesDisplayHTML(historyViewing);
- renderHistoryDetail();
- $("historyDetail")?.scrollIntoView({behavior:"smooth"});
+ if($("historyAlignedContainer")) $("historyAlignedContainer").innerHTML = renderAlignedRowsHTML(historyViewing.items||[],order,sf,true,convBadgeMap);
+ if($("historyRawSummary")) $("historyRawSummary").innerHTML = summaryHTML(rawAll);
+ if($("historyKonversiSummary")) $("historyKonversiSummary").innerHTML = summaryHTML(convAll);
+ if($("historyRawResults")) $("historyRawResults").innerHTML = raw.map(x=>resultCard(x,convBadgeMap)).join("")||'<div class="empty" style="grid-column:1/-1">Tidak ada item sesuai filter.</div>';
+ if($("historyKonversiResults")) $("historyKonversiResults").innerHTML = conv.map(x=>resultCard(x,convBadgeMap)).join("")||'<div class="empty" style="grid-column:1/-1">Tidak ada item sesuai filter.</div>';
+ setCatTab("history",historyCatTab);
 }
 
 function closeHistoryDetail(){ historyViewing=null; $("historyDetail")?.classList.add("hidden"); }
-function deleteHistory(i){ if(!confirm("Hapus riwayat ini?"))return; auditHistory.splice(i,1); saveHistory(); renderHistory(); closeHistoryDetail(); }
-
-function renderHistoryDetail(){
- if(!historyViewing) return;
- setCatTab("history",historyCatTab);
- renderResultsInto(historyViewing,{aligned:"historyAlignedContainer",raw:"historyRawResults",conv:"historyKonversiResults",rawSum:"historyRawSummary",convSum:"historyKonversiSummary"},$("historySort")?.value||"minus",$("historyStatusFilter")?.value||"ALL",true);
-}
+function deleteHistory(i){ if(!confirm("Hapus riwayat audit ini?")) return; auditHistory.splice(i,1); saveHistory(); renderHistory(); closeHistoryDetail(); }
 
 function exportPDF(fromHistory=false){
- let report = fromHistory ? historyViewing : audit;
- if(!report) return alert("Tidak ada data audit.");
- if(!fromHistory && !isCompleted(report)){ if(!confirm("Selesaikan audit sekarang untuk cetak PDF?")) return; finishAudit(); report=audit; }
- const oldAudit=audit, prevTab=resultCatTab;
- audit=report; resultCatTab="BOTH";
- ["pageHistory","pageRecipes"].forEach(id=>$(id)?.classList.add("hidden"));
- $("pageAudit")?.classList.remove("hidden");
- ["auditStart","auditWorkspace"].forEach(id=>$(id)?.classList.add("hidden"));
- $("auditResult")?.classList.remove("hidden");
- renderCurrentResult();
- window.print();
- window.onafterprint = ()=>{
-  audit=oldAudit; resultCatTab=prevTab;
-  if(fromHistory){ $("pageAudit")?.classList.add("hidden"); $("pageHistory")?.classList.remove("hidden"); $("historyDetail")?.classList.remove("hidden"); }
-  else renderAudit();
- };
+ const src = fromHistory ? historyViewing : audit;
+ if(!src) return;
+ if(fromHistory){
+  const prev = audit; audit = src; renderCurrentResult();
+  window.addEventListener("afterprint",()=>{ audit=prev; if(audit&&isCompleted(audit))renderCurrentResult(); renderHistoryDetail(); },{once:true});
+  window.print();
+ } else { renderCurrentResult(); window.print(); }
 }
 
 function exportAllHistory(){
- if(!auditHistory.length) return alert("Belum ada riwayat.");
- const rows = [["Tanggal","Auditor","PLU","Nama","Kategori","Satuan","Komputer","Fisik Awal","Penyesuaian Kompair","Fisik Akhir","Selisih","Status","Kompair","Catatan RAW Minus Besar"]];
- auditHistory.forEach(h=>(h.items||[]).forEach(x=>{
-  const fAwal=(x.fisikBersihAsli!=null)?Number(x.fisikBersihAsli):(Number(x.fisikBersih)||0);
-  const pen=Number(x.penyeimbangRAW)||0;
-  const fAkhir=pen!==0?Math.round((fAwal+pen)*1000)/1000:(Number(x.fisikBersih)||0);
-  rows.push([h.tanggal,h.auditor,x.plu,x.nama,x.kategori,x.satuan,x.komputer,fAwal,pen,fAkhir,x.selisih,x.hasilStatus,x.kompairKeterangan||"",x.catatanMinusRAW||""]);
- }));
- const blob = new Blob(["\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n")],{type:"text/csv;charset=utf-8;"});
- const url=URL.createObjectURL(blob), a=document.createElement("a"); a.href=url; a.download="Riwayat-Audit.csv"; a.click(); URL.revokeObjectURL(url);
+ if(!auditHistory.length) return alert("Belum ada riwayat audit.");
+ const rows = [["No","Tanggal SO","Jam Mulai","Jam Selesai","Durasi","Mode Audit","Auditor","Jumlah Diedit","Total PLU","Minus","Plus","Sesuai"]];
+ auditHistory.forEach((h,i)=>{ const it=h.items||[]; rows.push([i+1,h.tanggal||"",timeText(h.mulaiPada),timeText(h.selesaiPada),formatDuration(h.mulaiPada,h.selesaiPada),locationLabel(h.lokasi),h.auditor,`${Number(h.editCount||0)}/${MAX_HISTORY_EDITS}`,it.length,it.filter(x=>x.selisih<0).length,it.filter(x=>x.selisih>0).length,it.filter(x=>x.selisih===0).length]); });
+ const a = document.createElement("a");
+ a.href = URL.createObjectURL(new Blob([rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\n")],{type:"text/csv;charset=utf-8;"}));
+ a.download = `riwayat-audit-poin-coffee-${today()}.csv`; a.click();
 }
 </script>
 </body>
