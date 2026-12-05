@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poin Coffee | Detail Laporan Audit</title>
+<style>
+:root{--green:#19372b;--green2:#244b36;--gold:#d7b98e;--bg:#f4f6f4;--text:#263a2e;--muted:#78847b;--line:#e7ece8;--red:#b73535;--blue:#315e91}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text)}
+header{background:var(--green);color:#fff;padding:18px 28px}
+.brand-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header h2{margin:0;letter-spacing:1px;font-size:21px}
+header p{margin:5px 0 0;color:#bdcec2;font-size:10.5px;letter-spacing:1.8px}
+.live-badge{display:inline-flex;align-items:center;gap:8px;background:#11271e;border:1px solid #355d49;padding:7px 13px;border-radius:999px;font-size:11px;color:#d6e6dc;white-space:nowrap}
+.spinner{width:14px;height:14px;border:2px solid #ffffff38;border-top-color:var(--gold);border-radius:50%;animation:spin .75s linear infinite;display:inline-block}
+.live-badge.ready .spinner{display:none}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#47c178;display:none}
+.live-badge.ready .live-dot{display:inline-block}
+.live-badge.error .live-dot{display:inline-block;background:#e05a52}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+main{max-width:1180px;margin:0 auto;padding:24px}
+.panel{background:#fff;padding:22px;border-radius:12px;margin-bottom:18px;box-shadow:0 3px 12px #00000008}
+.top-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.btn-group{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;padding:10px 15px;border-radius:7px;cursor:pointer;font-weight:bold;font-size:12px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.cancel{background:#e9eee9;color:#405449}
+.blue{background:var(--blue);color:#fff}
+.wa-btn{background:#1b8a4b;color:#fff}
+
+.res-header-center{text-align:center;padding-bottom:14px;border-bottom:1px solid #e7ece8}
+.res-main-title{margin:0 0 8px;font-size:20px;font-weight:800;color:var(--green)}
+.res-meta-inline{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:12px;color:#4f6155}
+.res-counts-inline{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:12px}
+.res-count-pill{background:#f4f7f5;border:1px solid #dce5de;border-radius:7px;padding:6px 12px;font-weight:bold}
+.plus{color:#21834b;font-weight:bold}.minus{color:#c13c36;font-weight:bold}.same{color:#587263;font-weight:bold}
+.muted{color:#89948b;font-size:11px}
+.tag{display:inline-block;padding:3px 8px;border-radius:20px;font-size:10px;font-weight:bold;white-space:nowrap}
+.raw{background:#e6f2e8;color:#26713b}.konversi{background:#e7effb;color:#315e9b}.bal-tag{background:#e5f2ee;color:#1d634d}
+
+.loc-split-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.loc-split-box{background:#fafcfb;border:1px solid #d5e0d8;border-radius:10px;padding:12px}
+.loc-split-box.booth-col{background:#f7faff;border-color:#ceddef}
+.loc-split-box h4{margin:0 0 8px;font-size:13px;color:var(--green)}
+.loc-split-box.booth-col h4{color:#1d4f8a}
+.loc-compact-table{width:100%;border-collapse:collapse;background:#fff;border-radius:7px;overflow:hidden}
+.loc-compact-table th,.loc-compact-table td{padding:6px 8px;border-bottom:1px solid #ecf0ed;font-size:11px;text-align:left}
+.loc-compact-table th{background:#f1f5f2;color:#4e6054;font-size:10.5px}
+.loc-split-box.booth-col .loc-compact-table th{background:#edf3fa;color:#274e7e}
+
+.booth-place-box{background:#eef6ff;border:1.5px solid #9cc2ef;border-radius:10px;padding:14px;margin-top:14px}
+.booth-place-box h4{margin:0 0 6px;font-size:14.5px;color:#174782}
+.booth-place-card{background:#fff;border:1px solid #c9dff8;border-left:4.5px solid var(--blue);border-radius:8px;padding:10px 12px;margin-top:8px;font-size:11.5px;line-height:1.55}
+.booth-place-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;background:#e3effd;color:#1d4f8a;border:1px solid #b4d0f3}
+.conv-unit-mark{display:inline-block;padding:1px 6px;border-radius:5px;font-size:10px;font-weight:800;background:#e3effd;color:#174782;border:1px solid #9cc2ef;margin-left:4px;vertical-align:middle}
+
+.scen5-info-box{background:#fff4f3;border:1.5px solid #e48b84;border-radius:10px;padding:14px;margin-top:14px}
+.scen5-info-box h4{margin:0 0 6px;font-size:14.5px;color:#9e1f19}
+.scen5-info-card{background:#fff;border:1px solid #f0c5c1;border-left:4.5px solid var(--red);border-radius:8px;padding:10px 12px;margin-top:8px;font-size:11.5px;line-height:1.5}
+.ban-sale-alert{margin-top:6px;background:var(--red);color:#fff;border-radius:7px;padding:7px 10px;font-size:11px;font-weight:800}
+
+.menu-reco-box{background:#fff8f7;border:1px solid #ecc4bf;border-radius:10px;padding:14px;margin-top:14px}
+.menu-reco-box h4{margin:0 0 8px;font-size:14.5px;color:#9b241e}
+.menu-name-only-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.menu-name-chip{display:inline-flex;align-items:center;background:#fff;border:1px solid #e6b8b3;border-left:3.5px solid var(--red);border-radius:8px;padding:6px 11px;font-size:12px;font-weight:bold;color:#7e1d18}
+
+.compare-box{background:#fffaf0;border:1px solid #e6c585;border-radius:10px;padding:14px;margin-top:14px}
+.compare-box h4{margin:0 0 8px;font-size:14.5px;color:#7b5312}
+.compare-summary-bar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.compare-pill{background:#fff;border:1px solid #ead1a2;border-radius:7px;padding:5px 10px;font-size:11px;font-weight:bold;color:#6c470b}
+.compare-item{background:#fff;border:1px solid #f0dec0;border-radius:8px;padding:10px 11px;margin-top:8px;font-size:11px;line-height:1.5}
+.scen-badge{display:inline-block;padding:2px 7px;border-radius:5px;font-size:10px;font-weight:bold;margin-left:4px}
+.scen-1{background:#e6f4ea;color:#1b6b38;border:1px solid #b6dfc4}
+.scen-3{background:#fff1d6;color:#8a5306;border:1px solid #ecc684}
+.scen-4{background:#e3effd;color:#1d4f8a;border:1px solid #b9d3f4}
+.scen-5{background:#fdeceb;color:#9e1f19;border:1px solid #efb3ae}
+
+.special-minus-box{background:#fff5f4;border:1px solid #e7b5b0;border-radius:10px;padding:14px;margin-top:14px}
+.special-minus-box h4{margin:0 0 8px;font-size:14.5px;color:#9b241e}
+.special-minus-item{background:#fff;border:1px solid #f2cfcb;border-left:4px solid var(--red);border-radius:8px;padding:9px 11px;margin-top:7px;font-size:11px;line-height:1.5}
+.special-minus-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px}
+.minus-reason-tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:bold;background:#fde9e7;color:#a62a24}
+.minus-reason-tag.after-comp{background:#fff0d4;color:#8a4f04}
+
+.raw-notes-box{background:#fff8f7;border:1px solid #e9c5c0;border-radius:10px;padding:14px;margin-top:14px}
+.raw-notes-box h4{margin:0 0 8px;font-size:14.5px;color:#9b241e}
+.raw-note-display-item{background:#fff;border:1px solid #f0d2ce;border-left:4px solid var(--red);border-radius:8px;padding:9px 11px;margin-top:7px;font-size:11.5px;line-height:1.5}
+.raw-note-text{margin-top:4px;color:#263a2e;background:#fcf6f5;padding:6px 9px;border-radius:6px;border:1px dashed #e7c2bd}
+
+.res-controls-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#f6f9f7;border:1px solid #dce5de;border-radius:10px;padding:10px 12px;margin-bottom:14px}
+.res-cat-tabs,.res-filter-group{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.res-cat-tab{padding:8px 14px;border-radius:8px;border:1.5px solid #cbd7ce;background:#fff;color:#2c4235;font-size:12px;font-weight:bold;cursor:pointer}
+.res-cat-tab.active-raw{background:#236b3b;color:#fff;border-color:#236b3b}
+.res-cat-tab.active-konv{background:#265694;color:#fff;border-color:#265694}
+.res-cat-tab.active-both{background:var(--green);color:#fff;border-color:var(--green)}
+.res-filter-group select{width:auto;min-width:155px;padding:7px 9px;font-size:11.5px;border:1px solid #dce3dd;border-radius:7px;background:#fff}
+
+.aligned-pair-list{display:grid;gap:7px}
+.aligned-pair-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:#f7faf8;border:1px solid #e1e9e3;border-radius:9px;padding:6px}
+.aligned-col-wrap{min-width:0;display:flex;flex-direction:column}
+.aligned-col-head{font-size:9px;font-weight:800;padding:2px 6px;border-radius:5px;margin-bottom:4px;width:fit-content}
+.aligned-col-head.raw-lbl{background:#e4f2e8;color:#1f6837}
+.aligned-col-head.konv-lbl{background:#e4eefc;color:#24528e}
+.aligned-empty-slot{flex:1;min-height:66px;border:1px dashed #d3ddd6;border-radius:7px;background:#fbfdfb;display:flex;align-items:center;justify-content:center;font-size:10px;color:#98a49c;padding:6px;text-align:center}
+
+.res-dual-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.res-dual-split.single-mode{grid-template-columns:1fr}
+.result-section{background:#fbfdfb;border:1px solid #e2eae4;border-radius:10px;padding:11px;min-width:0}
+.result-section.konv-sec{background:#f9fbff;border-color:#dce6f4}
+.result-section h3{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:13.5px;margin:0 0 9px;padding-bottom:7px;border-bottom:1px solid #e5ece7}
+.result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.mini-stat{background:#fff;border:1px solid #e5ece7;border-radius:7px;padding:6px 8px;text-align:center}
+.mini-stat span{display:block;color:var(--muted);font-size:9px;font-weight:bold;margin-bottom:2px}
+.mini-stat strong{font-size:15px}
+.result-cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:7px}
+.res-mini-card{background:#fff;border:1px solid #dce4de;border-left:3.5px solid #6b8073;border-radius:8px;padding:7px 9px;display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.res-mini-card.is-minus{border-left-color:var(--red);background:#fffafa}
+.res-mini-card.is-plus{border-left-color:#21834b;background:#f9fdfb}
+.res-mini-top{display:flex;justify-content:space-between;align-items:flex-start;gap:5px}
+.res-mini-name{font-size:11px;font-weight:bold;color:var(--green);line-height:1.25;overflow-wrap:anywhere}
+.res-mini-plu{font-size:9.5px;color:var(--muted);margin-top:1px}
+.res-mini-badge{font-size:9.5px;font-weight:bold;padding:2px 6px;border-radius:5px;white-space:nowrap}
+.res-mini-badge.minus{background:#fdeceb;color:var(--red)}
+.res-mini-badge.plus{background:#e6f5ec;color:#1d7a44}
+.res-mini-badge.same{background:#eef2ef;color:#4f6658}
+.res-mini-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#f6f8f7;border-radius:6px;padding:4px 5px;text-align:center}
+.res-mini-metrics div span{display:block;font-size:8.5px;color:#6c7b71}
+.res-mini-metrics div strong{font-size:10.5px}
+.bal-note{border:1px solid #b5d9ce;background:#eef8f4;color:#1d634d;border-radius:6px;padding:4px 6px;font-size:9.5px}
+.empty{text-align:center;padding:24px;color:#89948b;font-size:12px}
+
+@media(max-width:980px){.res-dual-split{grid-template-columns:1fr}}
+@media(max-width:850px){main{padding:14px}.panel{padding:15px}.loc-split-grid,.aligned-pair-row{grid-template-columns:1fr}}
+@media(max-width:560px){.result-cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{
+ @page{size:A4 portrait;margin:9mm}
+ body{background:#fff;color:#111;font-size:10px}
+ header,.top-actions,.res-controls-bar,.live-badge{display:none!important}
+ main{padding:0}.panel{box-shadow:none;border:0;padding:0;margin:0 0 8px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand-row">
+  <div>
+   <h2>☕ POIN COFFEE</h2>
+   <p>DETAIL LAPORAN AUDIT</p>
+  </div>
+  <div id="statusBadge" class="live-badge">
+   <span class="spinner"></span>
+   <span class="live-dot"></span>
+   <span id="statusLabel">Memuat data...</span>
+  </div>
+ </div>
+</header>
+
+<main>
+ <div class="top-actions">
+  <div class="btn-group">
+   <a class="btn cancel" href="index.html">← Kembali ke Sistem Utama</a>
+   <button type="button" class="btn blue" onclick="window.print()">⬇ Cetak / Simpan PDF</button>
+  </div>
+  <div class="btn-group" id="actionWaArea"></div>
+ </div>
+
+ <div id="detailContent">
+  <section class="panel"><div class="empty">Mengambil detail laporan audit dari database...</div></section>
+ </div>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-database-compat.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const MAX_HISTORY_EDITS = 2;
+let currentReport = null;
+let catTab = "BOTH";
+
+firebase.initializeApp({
+ apiKey: "AIzaSyCyHTZUxx3C4zL4ef1wXth6JsD8BME2JOY",
+ authDomain: "point-coffee-audit.firebaseapp.com",
+ databaseURL: "https://point-coffee-audit-default-rtdb.asia-southeast1.firebasedatabase.app",
+ projectId: "point-coffee-audit",
+ storageBucket: "point-coffee-audit.firebasestorage.app",
+ messagingSenderId: "325832398615",
+ appId: "1:325832398615:web:c4b864109fcf7cc8930952"
+});
+const db = firebase.database();
+
+const parseRawLinks = v => !v ? [] : (Array.isArray(v) ? v : String(v).split(",")).map(s=>String(s).trim()).filter(Boolean);
+const isSpecialAuditMode = loc => loc === "SO_ALL_SARANA" || loc === "SO_KOPI_BAPER";
+const normKey = name => String(name||"").toLowerCase()
+ .replace(/\b(raw|konversi|segel|kemasan|botol|wadah|fresh|powder|syrup|sirup|milk|bean|tea|jelly|sauce)\b/g," ")
+ .replace(/\b\d+(\.\d+)?\s*(ml|l|lt|liter|gr|gram|kg|pcs|pc)\b/g," ")
+ .replace(/[^a-z0-9]+/g," ").trim();
+
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function fmt(v){if(v===null||v===undefined||v==="")return "-";const n=Number(v);return Number.isFinite(n)?(Math.round(n*1000)/1000).toLocaleString("id-ID",{maximumFractionDigits:3}):"-"}
+function fmtSigned(v){const n=Number(v)||0,r=Math.round(n*1000)/1000;return r>0?"+"+fmt(r):String(fmt(r))}
+function formatDuration(sIso,eIso){
+ if(!sIso)return "-";
+ const s=new Date(sIso).getTime(),e=eIso?new Date(eIso).getTime():Date.now();
+ if(Number.isNaN(s)||Number.isNaN(e)||e<s)return "-";
+ const sec=Math.floor((e-s)/1000),j=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),d=sec%60;
+ return j>0?`${j}j ${m}m ${d}d`:m>0?`${m}m ${d}d`:`${d}d`;
+}
+function locationLabel(loc){
+ if(loc==="SO_ALL_SARANA")return "SO All Sarana";
+ if(loc==="SO_KOPI_BAPER")return "SO Kopi Baper";
+ return "SO Bahan Baku (All Kabinet)";
+}
+
+function setBadge(label, mode="loading"){
+ const b = $("statusBadge"), l = $("statusLabel");
+ if(b){
+  b.classList.remove("ready","error");
+  if(mode==="ready") b.classList.add("ready");
+  if(mode==="error") b.classList.add("error");
+ }
+ if(l) l.textContent = label;
+}
+
+function buildDetailUrl(historyId){
+ const url = new URL("detail.html", window.location.href);
+ url.searchParams.set("id", String(historyId));
+ return url.toString();
+}
+
+function buildWaMessageText(report){
+ const items = report?.items || [];
+ const minusItems = items.filter(x => Number(x.selisih) < 0);
+ const plusItems = items.filter(x => Number(x.selisih) > 0);
+ const detailLink = buildDetailUrl(report.historyId);
+
+ const lines = [
+  `*LAPORAN HASIL AUDIT — ${locationLabel(report.lokasi)}*`,
+  `Nama Auditor : ${report.auditor || "-"}`,
+  `Tanggal Audit: ${report.tanggal || "-"}`,
+  "",
+  `*Item Minus (${minusItems.length}):*`
+ ];
+
+ if(minusItems.length){
+  minusItems.forEach((x, idx)=>{
+   lines.push(`${idx+1}. ${x.nama} (PLU ${x.plu}) : ${fmtSigned(x.selisih)} ${x.satuan || ""}`.trim());
+  });
+ } else {
+  lines.push("- Tidak ada item minus");
+ }
+
+ lines.push("", `*Item Plus (${plusItems.length}):*`);
+ if(plusItems.length){
+  plusItems.forEach((x, idx)=>{
+   lines.push(`${idx+1}. ${x.nama} (PLU ${x.plu}) : ${fmtSigned(x.selisih)} ${x.satuan || ""}`.trim());
+  });
+ } else {
+  lines.push("- Tidak ada item plus");
+ }
+
+ lines.push("", "*Lihat Detail Lengkap Audit:*", detailLink);
+ return lines.join("\n");
+}
+
+function openWaReport(){
+ if(!currentReport) return;
+ const text = buildWaMessageText(currentReport);
+ window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+}
+
+function evaluatePostKompairBoothPlacement(report){
+ const items = report?.items || [];
+ const rawItems = items.filter(x=>x.kategori==="RAW");
+ const convItems = items.filter(x=>x.kategori==="KONVERSI");
+ const convBadgeMap = new Map();
+ const alerts = [];
+
+ convItems.forEach(conv=>{
+  const ratio = Number(conv?.isiBersih);
+  if(!Number.isFinite(ratio) || ratio <= 0) return;
+  const finalConvDiff = Number(conv.selisih) || 0;
+  if(finalConvDiff <= 0) return;
+
+  const pls = parseRawLinks(conv?.rawLink);
+  let linkedRaws = pls.map(p=>rawItems.find(r=>r.plu===p)).filter(Boolean);
+  if(!linkedRaws.length){
+   const ck = normKey(conv?.nama);
+   linkedRaws = ck ? rawItems.filter(r=>{ const rk=normKey(r.nama); return rk&&(rk===ck||rk.includes(ck)||ck.includes(rk)); }) : [];
+  }
+  if(!linkedRaws.length) return;
+
+  let unitCount = Math.floor((finalConvDiff + 1e-9) / ratio);
+  if(unitCount <= 0) return;
+  const remainingAfterUnit = Math.round((finalConvDiff - unitCount * ratio) * 1000) / 1000;
+  if(remainingAfterUnit <= 0) unitCount -= 1;
+  if(unitCount <= 0) return;
+
+  const usedForUnits = Math.round(unitCount * ratio * 1000) / 1000;
+  const keepBuffer = Math.round((finalConvDiff - usedForUnits) * 1000) / 1000;
+  const rawNames = linkedRaws.map(r=>`${r.nama} (PLU ${r.plu}, Akhir: ${fmtSigned(Number(r.selisih)||0)})`).join(", ");
+
+  convBadgeMap.set(conv.id, unitCount);
+  alerts.push({
+   convId: conv.id, convPlu: conv.plu, convName: conv.nama, convSatuan: conv.satuan,
+   unitCount, ratio, finalConvDiff, usedForUnits, keepBuffer, rawNames
+  });
+ });
+ return { convBadgeMap, alerts };
+}
+
+function locationSplitHTML(r){
+ if(isSpecialAuditMode(r.lokasi)){
+  const items = r.items||[];
+  const isBaper = r.lokasi === "SO_KOPI_BAPER";
+  const whRows = isBaper
+   ? `<tr><td colspan="3" class="empty" style="padding:12px">SO Kopi Baper khusus cek fisik Booth</td></tr>`
+   : (items.filter(x=>(Number(x.gudangFisik)||0)>0).map(x=>`<tr><td><b>${esc(x.plu)}</b></td><td>${esc(x.nama)}</td><td style="text-align:right;white-space:nowrap"><b>${fmt(x.gudangFisik)}</b></td></tr>`).join("") || `<tr><td colspan="3" class="empty" style="padding:12px">Tidak ada stok di Gudang</td></tr>`);
+  const btRows = items.filter(x=>(Number(x.boothFisik)||0)>0).map(x=>`<tr><td><b>${esc(x.plu)}</b></td><td>${esc(x.nama)}</td><td style="text-align:right;white-space:nowrap"><b>${fmt(x.boothFisik)}</b></td></tr>`).join("") || `<tr><td colspan="3" class="empty" style="padding:12px">Tidak ada stok di Booth</td></tr>`;
+  return `<div class="loc-split-grid"><div class="loc-split-box"><h4>📦 Posisi Barang Gudang</h4><table class="loc-compact-table"><thead><tr><th>PLU</th><th>Nama Barang</th><th style="text-align:right">Stok</th></tr></thead><tbody>${whRows}</tbody></table></div><div class="loc-split-box booth-col"><h4>🏪 Posisi Barang Booth</h4><table class="loc-compact-table"><thead><tr><th>PLU</th><th>Nama Barang</th><th style="text-align:right">Stok</th></tr></thead><tbody>${btRows}</tbody></table></div></div>`;
+ }
+ const items = r.items||[];
+ const whRows = items.filter(x=>x.kategori==="RAW"&&(Number(x.gudangRaw)||0)>0).map(x=>`<tr><td><b>${esc(x.plu)}</b></td><td>${esc(x.nama)}</td><td style="text-align:right;white-space:nowrap"><b>${fmt(x.gudangRaw)} ${esc(x.satuan)}</b></td></tr>`).join("") || `<tr><td colspan="3" class="empty" style="padding:12px">Tidak ada stok di Gudang</td></tr>`;
+ const btRows = items.filter(x=>{ const v=x.kategori==="RAW"?Number(x.boothRaw):Number(x.fisikBersihAsli??x.fisikBersih); return (Number(v)||0)>0; }).map(x=>{ const v=x.kategori==="RAW"?Number(x.boothRaw):Number(x.fisikBersihAsli??x.fisikBersih); return `<tr><td><b>${esc(x.plu)}</b></td><td>${esc(x.nama)}</td><td style="text-align:right;white-space:nowrap"><b>${fmt(v)} ${esc(x.satuan)}</b></td></tr>`; }).join("") || `<tr><td colspan="3" class="empty" style="padding:12px">Tidak ada stok di Booth</td></tr>`;
+ return `<div class="loc-split-grid"><div class="loc-split-box"><h4>📦 Posisi Barang Gudang</h4><table class="loc-compact-table"><thead><tr><th>PLU</th><th>Nama Barang</th><th style="text-align:right">Stok</th></tr></thead><tbody>${whRows}</tbody></table></div><div class="loc-split-box booth-col"><h4>🏪 Posisi Barang Booth</h4><table class="loc-compact-table"><thead><tr><th>PLU</th><th>Nama Barang</th><th style="text-align:right">Stok</th></tr></thead><tbody>${btRows}</tbody></table></div></div>`;
+}
+
+function boothPlacementHTML(report){
+ if(isSpecialAuditMode(report?.lokasi)) return "";
+ const {alerts} = evaluatePostKompairBoothPlacement(report||{});
+ if(!alerts.length) return "";
+ return `<div class="booth-place-box"><h4>🏪 Notifikasi Penempatan ke BOOTH (${alerts.length})</h4>${alerts.map((a,i)=>`<div class="booth-place-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>#${i+1} ${esc(a.convName)} (Konv PLU ${esc(a.convPlu)}) <span class="conv-unit-mark">(${a.unitCount})</span></b><span class="booth-place-badge">TEMPATKAN DI BOOTH SEMUA · (${a.unitCount})</span></div><div style="margin-top:4px">Selisih akhir Konversi: <b class="plus">${fmtSigned(a.finalConvDiff)} ${esc(a.convSatuan)}</b> · Buffer tersisa: <b class="plus">+${fmt(a.keepBuffer)} ${esc(a.convSatuan)}</b></div><div class="muted" style="margin-top:3px">RAW terkait: ${esc(a.rawNames)}</div></div>`).join("")}</div>`;
+}
+
+function compareLogsHTML(report){
+ const logs = report?.compareLogs || [];
+ if(!logs.length) return "";
+ return `<div class="compare-box"><h4>⚖️ Riwayat Kompair Diterapkan (${logs.length})</h4>${logs.map((p,i)=>`<div class="compare-item"><div><b>#${i+1} ${esc(p.raw?.nama||"")}</b> <span class="muted">(RAW ${esc(p.raw?.plu||"")} ↔ KONV ${esc(p.conv?.plu||"")})</span><span class="scen-badge ${esc(p.scenarioClass||"scen-1")}">${esc(p.scenarioLabel||"KOMPAIR")}</span></div><div style="margin-top:5px">${esc(p.summaryText||"")}</div></div>`).join("")}</div>`;
+}
+
+function rawMinusNotesHTML(report){
+ const items = (report?.items || []).filter(x => x.kategori === "RAW" && String(x.catatanMinusRAW || "").trim() !== "");
+ if(!items.length) return "";
+ return `<div class="raw-notes-box"><h4>🗒️ Catatan Keterangan Barang RAW Minus Besar (${items.length})</h4>${items.map((x,i)=>`<div class="raw-note-display-item"><div class="special-minus-head"><b>${i+1}. [${esc(x.plu)}] ${esc(x.nama)}</b><span class="res-mini-badge minus">Minus ${fmt(Math.abs(Number(x.selisih)))} ${esc(x.satuan)}</span></div><div class="raw-note-text">${esc(x.catatanMinusRAW)}</div></div>`).join("")}</div>`;
+}
+
+function sortAndFilter(items, order, statusFilter){
+ const f = statusFilter==="MINUS"?items.filter(x=>Number(x.selisih)<0):statusFilter==="PLUS"?items.filter(x=>Number(x.selisih)>0):statusFilter==="SAME"?items.filter(x=>Number(x.selisih)===0):items;
+ const a = [...f];
+ if(order==="minus") a.sort((x,y)=>x.selisih-y.selisih);
+ else if(order==="plus") a.sort((x,y)=>y.selisih-x.selisih);
+ else if(order==="plu") a.sort((x,y)=>String(x.plu).localeCompare(String(y.plu),undefined,{numeric:true}));
+ else if(order==="name") a.sort((x,y)=>String(x.nama).localeCompare(String(y.nama)));
+ return a;
+}
+
+const summaryHTML = items => `<div class="mini-stat"><span>PLUS</span><strong class="plus">${items.filter(x=>x.selisih>0).length}</strong></div><div class="mini-stat"><span>MINUS</span><strong class="minus">${items.filter(x=>x.selisih<0).length}</strong></div><div class="mini-stat"><span>SESUAI</span><strong class="same">${items.filter(x=>x.selisih===0).length}</strong></div>`;
+
+function resultCard(x, convBadgeMap){
+ const cls = x.selisih>0?"plus":x.selisih<0?"minus":"same";
+ const bal = Number(x.penyeimbangRAW)||0;
+ const fAwal = (x.fisikBersihAsli!=null)?Number(x.fisikBersihAsli):(Number(x.fisikBersih)||0);
+ const fAkhir = bal!==0 ? Math.round((fAwal+bal)*1000)/1000 : (Number(x.fisikBersih)||0);
+ const note = String(x.catatanMinusRAW||"").trim();
+ const unitMark = x.kategori==="KONVERSI" && convBadgeMap ? convBadgeMap.get(x.id) : null;
+ return `<div class="res-mini-card ${x.selisih>0?"is-plus":x.selisih<0?"is-minus":""}">
+  <div class="res-mini-top"><div><div class="res-mini-name">${esc(x.nama)}${unitMark?`<span class="conv-unit-mark">(${unitMark})</span>`:''}</div><div class="res-mini-plu">PLU ${esc(x.plu)} · ${esc(x.kategori)}</div></div><span class="res-mini-badge ${cls}">${x.selisih>0?"+":""}${fmt(x.selisih)}</span></div>
+  <div class="res-mini-metrics"><div><span>Komputer</span><strong>${fmt(x.komputer)}</strong></div><div><span>${bal!==0?"Fisik Akhir":"Fisik"}</span><strong>${fmt(fAkhir)}</strong></div><div><span>Status</span><strong class="${cls}">${esc(x.hasilStatus)}</strong></div></div>
+  ${unitMark?`<div class="bal-note" style="background:#eef6ff;border-color:#b4d0f3;color:#174782">🏪 (${unitMark}) Setara ${unitMark} unit konversi → tempatkan di BOOTH semua</div>`:""}
+  ${bal!==0?`<div class="bal-note">⚖️ Kompair: <b>${fmtSigned(bal)}</b> (Awal: ${fmt(fAwal)} | Sel: ${fmtSigned(x.selisihAsli??x.selisih)})</div>`:""}
+  ${note?`<div class="bal-note" style="background:#fff4f3;border-color:#ebbcb7;color:#8a201a">🗒️ ${esc(note)}</div>`:""}
+ </div>`;
+}
+
+function renderAlignedRowsHTML(items, order, statusFilter, convBadgeMap){
+ if(isSpecialAuditMode(currentReport?.lokasi)){
+  const sorted = sortAndFilter(items, order, statusFilter);
+  if(!sorted.length) return '<div class="empty">Tidak ada item sesuai filter.</div>';
+  return `<div class="result-cards-grid">${sorted.map(x=>resultCard(x, convBadgeMap)).join("")}</div>`;
+ }
+ const rawPool = sortAndFilter(items.filter(x=>x.kategori==="RAW"),order,statusFilter);
+ const convPool = sortAndFilter(items.filter(x=>x.kategori==="KONVERSI"),order,statusFilter);
+ const usedR=new Set(), usedC=new Set(), rows=[];
+ rawPool.forEach(r=>{
+  if(usedR.has(r.id)) return;
+  const matched = convPool.filter(c=>!usedC.has(c.id)&&parseRawLinks(c.rawLink).some(lk=>lk.toLowerCase()===r.plu.toLowerCase()));
+  matched.forEach((c,i)=>{ usedR.add(r.id); usedC.add(c.id); rows.push({raw:i===0?r:null,conv:c}); });
+ });
+ rawPool.forEach(r=>{
+  if(usedR.has(r.id)) return;
+  const rn = normKey(r.nama);
+  const c = convPool.find(x=>!usedC.has(x.id)&&(x.nama.trim().toLowerCase()===r.nama.trim().toLowerCase()||(rn&&normKey(x.nama)&&(normKey(x.nama)===rn||normKey(x.nama).includes(rn)||rn.includes(normKey(x.nama))))));
+  if(c){ usedR.add(r.id); usedC.add(c.id); rows.push({raw:r,conv:c}); }
+ });
+ rawPool.forEach(r=>{ if(!usedR.has(r.id)){ usedR.add(r.id); rows.push({raw:r,conv:null}); } });
+ convPool.forEach(c=>{ if(!usedC.has(c.id)){ usedC.add(c.id); rows.push({raw:null,conv:c}); } });
+ if(!rows.length) return '<div class="empty">Tidak ada item sesuai filter.</div>';
+ return rows.map(p=>`<div class="aligned-pair-row"><div class="aligned-col-wrap">${p.raw?`<span class="aligned-col-head raw-lbl">📦 RAW</span>${resultCard(p.raw,convBadgeMap)}`:`<div class="aligned-empty-slot">— Tidak ada pasangan RAW —</div>`}</div><div class="aligned-col-wrap">${p.conv?`<span class="aligned-col-head konv-lbl">⚡ KONVERSI</span>${resultCard(p.conv,convBadgeMap)}`:`<div class="aligned-empty-slot">— Tidak ada pasangan Konversi —</div>`}</div></div>`).join("");
+}
+
+function setDetailTab(tab){
+ catTab = tab;
+ ["BOTH","RAW","KONVERSI"].forEach(k=>{
+  const el = $("dTab"+k); if(!el) return;
+  el.classList.remove("active-both","active-raw","active-konv");
+  if(k===tab) el.classList.add(k==="RAW"?"active-raw":k==="KONVERSI"?"active-konv":"active-both");
+ });
+ $("dAlignedBox")?.classList.toggle("hidden", tab!=="BOTH");
+ $("dDualBox")?.classList.toggle("hidden", tab==="BOTH");
+ $("dRawSec")?.classList.toggle("hidden", tab==="KONVERSI");
+ $("dConvSec")?.classList.toggle("hidden", tab==="RAW");
+}
+
+function renderItemsSection(){
+ if(!currentReport) return;
+ const items = currentReport.items || [];
+ const order = $("dSort")?.value || "minus";
+ const statusFilter = $("dStatus")?.value || "ALL";
+ const {convBadgeMap} = evaluatePostKompairBoothPlacement(currentReport);
+ const rawAll = items.filter(x=>x.kategori==="RAW");
+ const convAll = items.filter(x=>x.kategori==="KONVERSI");
+ const raw = sortAndFilter(rawAll, order, statusFilter);
+ const conv = sortAndFilter(convAll, order, statusFilter);
+
+ if($("dAlignedBox")) $("dAlignedBox").innerHTML = renderAlignedRowsHTML(items, order, statusFilter, convBadgeMap);
+ if($("dRawSummary")) $("dRawSummary").innerHTML = summaryHTML(rawAll);
+ if($("dConvSummary")) $("dConvSummary").innerHTML = summaryHTML(convAll);
+ if($("dRawCards")) $("dRawCards").innerHTML = raw.map(x=>resultCard(x,convBadgeMap)).join("") || '<div class="empty" style="grid-column:1/-1">Tidak ada item sesuai filter.</div>';
+ if($("dConvCards")) $("dConvCards").innerHTML = conv.map(x=>resultCard(x,convBadgeMap)).join("") || '<div class="empty" style="grid-column:1/-1">Tidak ada item sesuai filter.</div>';
+ setDetailTab(catTab);
+}
+
+function renderFullDetail(r){
+ currentReport = r;
+ $("actionWaArea").innerHTML = `<button type="button" class="btn wa-btn" onclick="openWaReport()">💬 Kirim Laporan WA</button>`;
+ const items = r.items || [];
+ const stage = Number(r.recheckStage || 0);
+ const editCount = Number(r.editCount || 0);
+
+ $("detailContent").innerHTML = `
+  <section class="panel">
+   <div class="res-header-center">
+    <h2 class="res-main-title">${esc(locationLabel(r.lokasi))}</h2>
+    <div class="res-meta-inline">
+     <span><b>Auditor:</b> ${esc(r.auditor||"-")}</span>
+     <span><b>Tgl Audit:</b> ${esc(r.tanggal||"-")}</span>
+     <span><b>Durasi:</b> ${esc(formatDuration(r.mulaiPada,r.selesaiPada))}</span>
+     ${stage>0?`<span><b>Cek Terpakai:</b> Cek 1–${stage}</span>`:""}
+     ${editCount>0?`<span><b>Diedit:</b> ${editCount}/${MAX_HISTORY_EDITS}x</span>`:""}
+    </div>
+    <div class="res-counts-inline">
+     <span class="res-count-pill">PLU Diaudit: <b>${items.length}</b></span>
+     <span class="res-count-pill">Minus: <b class="minus">${items.filter(x=>x.selisih<0).length}</b></span>
+     <span class="res-count-pill">Plus: <b class="plus">${items.filter(x=>x.selisih>0).length}</b></span>
+    </div>
+   </div>
+   ${locationSplitHTML(r)}
+   ${boothPlacementHTML(r)}
+   ${compareLogsHTML(r)}
+   ${rawMinusNotesHTML(r)}
+  </section>
+
+  <section class="panel">
+   <div class="res-controls-bar">
+    <div class="res-cat-tabs">
+     <button type="button" class="res-cat-tab active-both" id="dTabBOTH" onclick="setDetailTab('BOTH')">📊 Semua Sejajar</button>
+     <button type="button" class="res-cat-tab" id="dTabRAW" onclick="setDetailTab('RAW')">📦 RAW (${rawAllCount(items)})</button>
+     <button type="button" class="res-cat-tab" id="dTabKONVERSI" onclick="setDetailTab('KONVERSI')">⚡ Konversi (${convAllCount(items)})</button>
+    </div>
+    <div class="res-filter-group">
+     <select id="dStatus" onchange="renderItemsSection()">
+      <option value="ALL">Filter: Semua Status</option>
+      <option value="MINUS">Filter: Hanya Minus (−)</option>
+      <option value="PLUS">Filter: Hanya Plus (+)</option>
+      <option value="SAME">Filter: Hanya Sesuai (0)</option>
+     </select>
+     <select id="dSort" onchange="renderItemsSection()">
+      <option value="minus">Urut: Minus terbesar</option>
+      <option value="plus">Urut: Plus terbesar</option>
+      <option value="plu">Urut: Nomor PLU</option>
+      <option value="name">Urut: Nama barang</option>
+     </select>
+    </div>
+   </div>
+
+   <div id="dAlignedBox" class="aligned-pair-list"></div>
+   <div id="dDualBox" class="res-dual-split single-mode hidden">
+    <section class="result-section" id="dRawSec">
+     <h3><span>📦 HASIL AUDIT RAW</span> <span class="tag raw">${rawAllCount(items)} PLU</span></h3>
+     <div class="result-grid" id="dRawSummary"></div>
+     <div class="result-cards-grid" id="dRawCards"></div>
+    </section>
+    <section class="result-section konv-sec" id="dConvSec">
+     <h3><span>⚡ HASIL AUDIT KONVERSI</span> <span class="tag konversi">${convAllCount(items)} PLU</span></h3>
+     <div class="result-grid" id="dConvSummary"></div>
+     <div class="result-cards-grid" id="dConvCards"></div>
+    </section>
+   </div>
+  </section>
+ `;
+ renderItemsSection();
+}
+
+const rawAllCount = items => (items||[]).filter(x=>x.kategori==="RAW").length;
+const convAllCount = items => (items||[]).filter(x=>x.kategori==="KONVERSI").length;
+
+function loadReportFromLocalFallback(id){
+ try{
+  const hist = JSON.parse(localStorage.getItem("poinAuditHistory") || "[]");
+  const found = hist.find(h => String(h.historyId) === String(id));
+  if(found) return found;
+  const cur = JSON.parse(localStorage.getItem("poinAuditMandiri") || "null");
+  if(cur && String(cur.historyId) === String(id)) return cur;
+ }catch(_){}
+ return null;
+}
+
+(function initDetailPage(){
+ const params = new URLSearchParams(window.location.search);
+ const id = params.get("id");
+ if(!id){
+  setBadge("ID Tidak Ditemukan", "error");
+  $("detailContent").innerHTML = `<section class="panel"><div class="empty">Parameter ID laporan audit tidak ditemukan pada URL. Buka tautan dari menu Riwayat Audit atau Hasil Audit.</div></section>`;
+  return;
+ }
+
+ db.ref(`poinCoffee/auditHistory/${id}`).on("value", snap => {
+  const val = snap.val();
+  if(val){
+   setBadge("Terhubung Realtime", "ready");
+   renderFullDetail(val);
+   return;
+  }
+  const fallback = loadReportFromLocalFallback(id);
+  if(fallback){
+   setBadge("Data Lokal", "ready");
+   renderFullDetail(fallback);
+  } else {
+   setBadge("Tidak Ditemukan", "error");
+   $("detailContent").innerHTML = `<section class="panel"><div class="empty">Data laporan audit dengan ID <b>${esc(id)}</b> tidak ditemukan di database.</div></section>`;
+  }
+ });
+})();
+</script>
+</body>
+</html>
