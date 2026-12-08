@@ -57,7 +57,7 @@ small,.muted{color:#89948b;font-size:11px}
 .stat h2{margin:0;font-size:25px;overflow-wrap:anywhere}
 .hidden{display:none!important}
 .tag{display:inline-block;padding:3px 8px;border-radius:20px;font-size:10px;font-weight:bold;white-space:nowrap}
-.raw{background:#e6f2e8;color:#26713b}.konversi{background:#e7effb;color:#315e9b}.sarana-tag{background:#fff3df;color:#865711}.baper-tag{background:#f3e8ff;color:#5b2b8a}.loc-tag{background:#f5efe3;color:#7b581e}.bal-tag{background:#e5f2ee;color:#1d634d}.edit-quota-tag{background:#eef3fc;color:#265288;border:1px solid #c9daf5}
+.raw{background:#e6f2e8;color:#26713b}.konversi{background:#e7effb;color:#315e9b}.sarana-tag{background:#fff3df;color:#865711}.baper-tag{background:#f3e8ff;color:#5b2b8a}.loc-tag{background:#f5efe3;color:#7b581e}.bal-tag{background:#e5f2ee;color:#1d634d}.edit-quota-tag{background:#eef3fc;color:#265288;border:1px solid #c9daf5}.qtt-tag{background:#fdeceb;color:#9e1f19;border:1px solid #efb3ae}.ice-tag{background:#e3f5ff;color:#0f5c8a;border:1px solid #a9dcf8}
 .plus{color:#21834b;font-weight:bold}.minus{color:#c13c36;font-weight:bold}.same{color:#587263;font-weight:bold}
 .notice{background:#edf4ee;color:#31563c;border-radius:9px;padding:12px;font-size:12px;line-height:1.55;margin-bottom:15px}
 .notice.warn{background:#fff3df;color:#865711}
@@ -69,6 +69,8 @@ th{background:#f3f6f3;color:#526357}
 .raw-multi-box{border:1px solid #dce3dd;border-radius:7px;padding:9px;max-height:160px;overflow-y:auto;background:#fafcfa;display:grid;gap:6px}
 .raw-multi-item{display:flex;align-items:center;gap:8px;font-size:12px;cursor:pointer}
 .raw-multi-item input{width:auto;margin:0}
+.ice-check-box{display:flex;align-items:center;gap:9px;background:#f0f9ff;border:1px solid #bfe3f7;border-radius:8px;padding:10px 12px;font-size:12px;font-weight:bold;color:#114b6e;cursor:pointer}
+.ice-check-box input{width:16px;height:16px;margin:0;cursor:pointer}
 .linked-badge-list{display:flex;flex-wrap:wrap;gap:4px}
 .linked-pill{display:inline-block;padding:3px 7px;border-radius:6px;font-size:10.5px;font-weight:bold}
 .linked-pill.to-raw{background:#eef6f0;color:#236337;border:1px solid #cce3d2}
@@ -98,12 +100,35 @@ th{background:#f3f6f3;color:#526357}
 .raw-note-display-item{background:#fff;border:1px solid #f0d2ce;border-left:4px solid var(--red);border-radius:8px;padding:9px 11px;margin-top:7px;font-size:11.5px;line-height:1.5}
 .raw-note-text{margin-top:4px;color:#263a2e;background:#fcf6f5;padding:6px 9px;border-radius:6px;border:1px dashed #e7c2bd}
 
+/* RINGKASAN LAPORAN 3 KELOMPOK: MINUS, PLUS, MINES QTT */
+.report-tri-box{background:#f8fbf9;border:1px solid #d5e2d9;border-radius:10px;padding:14px;margin-top:14px}
+.report-tri-box h4{margin:0 0 8px;font-size:14.5px;color:var(--green)}
+.report-tri-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+.report-tri-col{background:#fff;border:1px solid #e2eae4;border-radius:9px;padding:10px;min-width:0}
+.report-tri-col.col-minus{border-top:3.5px solid var(--red)}
+.report-tri-col.col-plus{border-top:3.5px solid #21834b}
+.report-tri-col.col-qtt{border-top:3.5px solid #8a1f19;background:#fffafa}
+.report-tri-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;font-size:12px;font-weight:800}
+.report-tri-list{display:grid;gap:6px;max-height:240px;overflow-y:auto}
+.report-tri-row{border:1px solid #edf2ee;border-radius:7px;padding:6px 8px;font-size:11px;line-height:1.4;background:#fcfdfc}
+
 /* NOTIF PENEMPATAN KE BOOTH & PENANDA (X) SETELAH KOMPAIR */
 .booth-place-box{background:#eef6ff;border:1.5px solid #9cc2ef;border-radius:10px;padding:14px;margin-top:14px}
 .booth-place-box h4{margin:0 0 6px;font-size:14.5px;color:#174782}
 .booth-place-card{background:#fff;border:1px solid #c9dff8;border-left:4.5px solid var(--blue);border-radius:8px;padding:10px 12px;margin-top:8px;font-size:11.5px;line-height:1.55}
 .booth-place-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;background:#e3effd;color:#1d4f8a;border:1px solid #b4d0f3}
 .conv-unit-mark{display:inline-block;padding:1px 6px;border-radius:5px;font-size:10px;font-weight:800;background:#e3effd;color:#174782;border:1px solid #9cc2ef;margin-left:4px;vertical-align:middle}
+.scen5-plus-box{background:#f2fbf5;border:1.5px solid #9ad3b0;border-radius:10px;padding:14px;margin-top:14px}
+.scen5-plus-box h4{margin:0 0 6px;font-size:14.5px;color:#186336}
+.scen5-plus-card{background:#fff;border:1px solid #cce9d7;border-left:4.5px solid #21834b;border-radius:8px;padding:10px 12px;margin-top:8px;font-size:11.5px;line-height:1.55}
+
+/* INSTRUKSI SUMBER AMBIL & PENATAAN FISIK GUDANG / BOOTH */
+.phys-move-box{background:#f3f7fc;border:1.5px solid #9dbde6;border-radius:10px;padding:14px;margin-top:14px}
+.phys-move-box h4{margin:0 0 6px;font-size:14.5px;color:#164278}
+.phys-move-card{background:#fff;border:1px solid #cfe0f5;border-left:4.5px solid #245b9e;border-radius:8px;padding:10px 12px;margin-top:8px;font-size:11.5px;line-height:1.55}
+.phys-move-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;background:#e5effc;color:#1a4b87;border:1px solid #b8d2f2}
+.phys-move-steps{margin:6px 0 0;padding-left:18px}
+.phys-move-steps li{margin-bottom:3px}
 
 /* WORKSPACE & FLOATING BARS */
 .audit-top-bar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
@@ -163,9 +188,6 @@ th{background:#f3f6f3;color:#526357}
 .filter-pills{display:flex;gap:6px;flex-wrap:wrap}
 .pill{padding:7px 11px;border-radius:20px;border:1px solid #dce3dd;background:#fff;font-size:11px;font-weight:bold;color:#526357;cursor:pointer}
 .pill.active{background:var(--green2);color:#fff;border-color:var(--green2)}
-.comp-top-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;padding:10px;background:#f3f6f3;border-radius:9px;border:1px solid var(--line)}
-.comp-switch-btn{padding:9px 14px;border-radius:8px;border:1px solid #cdd7cf;background:#fff;color:#263a2e;font-size:12px;font-weight:bold;cursor:pointer}
-.comp-switch-btn.active{background:var(--green2);color:#fff;border-color:var(--green2)}
 .comp-cards{display:grid;gap:12px}
 .comp-card{border:1px solid #dce3dd;border-left:5px solid var(--green2);border-radius:10px;padding:14px;background:#fff;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(210px,.95fr);gap:12px;align-items:center}
 .comp-card.is-konv{border-left-color:var(--blue)}
@@ -214,6 +236,7 @@ th{background:#f3f6f3;color:#526357}
 .loc-compact-table th,.loc-compact-table td{padding:5px 7px;border-bottom:1px solid #ecf0ed;font-size:10.5px}
 .loc-compact-table th{background:#f1f5f2;color:#4e6054;font-size:10px}
 .loc-split-box.booth-col .loc-compact-table th{background:#edf3fa;color:#274e7e}
+.loc-delta-pill{display:inline-block;padding:1px 5px;border-radius:4px;font-size:9px;font-weight:800;background:#e5effc;color:#1a4b87;margin-left:4px}
 
 /* SKENARIO 5 (HANYA NOTIFIKASI INFO, BUKAN KOMPAIR) */
 .scen5-info-box{background:#fff4f3;border:1.5px solid #e48b84;border-radius:10px;padding:14px;margin-top:14px}
@@ -291,7 +314,7 @@ th{background:#f3f6f3;color:#526357}
 .empty{text-align:center;padding:18px;color:#89948b;font-size:11.5px}
 .print-heading{display:none}
 
-@media(max-width:980px){.res-dual-split{grid-template-columns:1fr}}
+@media(max-width:980px){.res-dual-split,.report-tri-grid{grid-template-columns:1fr}}
 @media(max-width:850px){
  .layout{display:block}.sidebar{width:100%;display:flex;gap:5px;flex-wrap:wrap;padding:9px}
  .menu-title{display:none}.sidebar button{width:auto;flex:1;text-align:center;font-size:11px;padding:11px 7px}
@@ -380,15 +403,20 @@ th{background:#f3f6f3;color:#526357}
   <form id="pluForm">
    <div class="form-grid">
     <div class="field"><label>1. Nomor PLU</label><input id="plu" required placeholder="Masukkan nomor PLU"></div>
-    <div class="field"><label>2. Nama Barang</label><input id="nama" required placeholder="Masukkan nama barang"></div>
+    <div class="field"><label>2. Nama Barang</label><input id="nama" required placeholder="Masukkan nama barang" oninput="autoDetectIceCheckbox('draft')"></div>
     <div class="field"><label>3. Kategori di Daftar Sistem</label><select id="kategori" required><option value="">Pilih Kategori</option><option>RAW</option><option>KONVERSI</option></select><small>Mengikuti daftar &amp; satuan stok di sistem (RAW = unit utuh, KONVERSI = satuan takaran/konversi).</small></div>
     <div class="field hidden" id="satuanField">
      <label>4. Satuan</label>
      <input id="satuan" list="pilihanSatuan" placeholder="Pilih atau ketik satuan (Gram / ML)">
      <datalist id="pilihanSatuan"><option value="ML"><option value="Liter"><option value="Gram"><option value="Kg"><option value="Pcs"><option value="Pack"><option value="Box"><option value="Bottle"><option value="Cup"></datalist>
     </div>
+    <div class="field full hidden" id="iceModeField">
+     <label class="ice-check-box"><input type="checkbox" id="isIceCube" onchange="toggleIceFields('draft')"><span>🧊 Item Khusus Es Batu (Memiliki 2 ukuran sak: 10kg &amp; 5kg)</span></label>
+     <small>Jika dicentang: saat SO fisik RAW muncul 2 kolom (10kg &amp; 5kg), dan saat SO fisik KONVERSI menghitung sak 10kg, sak 5kg, serta wadah terbuka.</small>
+    </div>
     <div class="field hidden" id="beratField"><label>5. Berat Kemasan per Botol/Wadah (Opsional)</label><input type="number" id="berat" min="0" step="any" placeholder="Contoh: 35"><small>Berat tara satu wadah. Dipakai di Kabinet/Booth untuk sisa terbuka.</small></div>
-    <div class="field hidden" id="isiBersihField"><label>6. Isi Bersih per Kemasan Segel (Rasio Kompair)</label><input type="number" id="isiBersih" min="0" step="any" placeholder="Contoh: 1000 atau 750"><small>Isi bersih kemasan utuh/segel per 1 RAW (misal 750 ML = 1 RAW atau 1000 Gram = 1 RAW). Tiap item punya rasio spesifik.</small></div>
+    <div class="field hidden" id="isiBersihField"><label id="isiBersihLabel">6. Isi Bersih per Kemasan Segel (Rasio Kompair)</label><input type="number" id="isiBersih" min="0" step="any" placeholder="Contoh: 1000 atau 750"><small id="isiBersihHelp">Isi bersih kemasan utuh/segel per 1 RAW (misal 750 ML = 1 RAW atau 1000 Gram = 1 RAW). Tiap item punya rasio spesifik.</small></div>
+    <div class="field hidden" id="isiBersih5Field"><label>6b. Isi Bersih Kemasan 5kg — Khusus Es Batu (Opsional)</label><input type="number" id="isiBersih5" min="0" step="any" placeholder="Contoh: 5000 (Gram) atau 5 (Kg)"><small>Isi bersih per 1 sak kecil 5kg untuk perhitungan fisik KONVERSI Es Batu.</small></div>
     <div class="field full hidden" id="rawLinkField">
      <label>7. PLU RAW Terkait (Bisa pilih 1 atau lebih agar semua yang berkendala bisa dikompair)</label>
      <div id="rawLinkContainer" class="raw-multi-box"></div>
@@ -496,7 +524,6 @@ th{background:#f3f6f3;color:#526357}
 
   <section class="panel">
    <h3 id="auditHeading">Input Stok Komputer RAW</h3>
-   <div id="compTopNav" class="comp-top-nav hidden no-print"></div>
    <div id="auditToolbar" class="audit-toolbar hidden"></div>
    <div id="auditTableBody" class="audit-list"></div>
    <div class="actions" id="auditActions"></div>
@@ -525,8 +552,11 @@ th{background:#f3f6f3;color:#526357}
     <p>Stock Opname Gudang, Booth &amp; Evaluasi Smart Kompair</p>
    </div>
    <div id="resultTopSummary"></div>
+   <div id="reportTriSummaryPanel"></div>
    <div id="locationSplitPanel"></div>
+   <div id="physicalMovePanel"></div>
    <div id="boothPlacementPanel"></div>
+   <div id="scenario5PlusPanel"></div>
    <div id="scenario5AlertPanel"></div>
    <div id="menuRecommendationPanel"></div>
    <div id="comparePanel"></div>
@@ -546,6 +576,7 @@ th{background:#f3f6f3;color:#526357}
       <option value="ALL">Filter: Semua Status</option>
       <option value="MINUS">Filter: Hanya Minus (−)</option>
       <option value="PLUS">Filter: Hanya Plus (+)</option>
+      <option value="MINES_QTT">Filter: Hanya Mines Qtt (Komputer &lt; 0)</option>
       <option value="SAME">Filter: Hanya Sesuai (0)</option>
      </select>
      <select id="sortOrder" onchange="renderCurrentResult()">
@@ -596,8 +627,11 @@ th{background:#f3f6f3;color:#526357}
     <p>Stock Opname Gudang, Booth &amp; Evaluasi Smart Kompair</p>
    </div>
    <div id="historyResultInfo"></div>
+   <div id="historyReportTriSummary"></div>
    <div id="historyLocationSplit"></div>
+   <div id="historyPhysicalMove"></div>
    <div id="historyBoothPlacement"></div>
+   <div id="historyScenario5Plus"></div>
    <div id="historyScenario5Alert"></div>
    <div id="historyMenuRecommendation"></div>
    <div id="historyComparePanel"></div>
@@ -615,6 +649,7 @@ th{background:#f3f6f3;color:#526357}
       <option value="ALL">Filter: Semua Status</option>
       <option value="MINUS">Filter: Hanya Minus (−)</option>
       <option value="PLUS">Filter: Hanya Plus (+)</option>
+      <option value="MINES_QTT">Filter: Hanya Mines Qtt (Komputer &lt; 0)</option>
       <option value="SAME">Filter: Hanya Sesuai (0)</option>
      </select>
      <select id="historySort" onchange="renderHistoryDetail()">
@@ -679,11 +714,15 @@ th{background:#f3f6f3;color:#526357}
    <div class="modal-body">
     <div class="form-grid">
      <div class="field"><label>1. Nomor PLU</label><input id="mPlu" required></div>
-     <div class="field"><label>2. Nama Barang</label><input id="mNama" required></div>
+     <div class="field"><label>2. Nama Barang</label><input id="mNama" required oninput="autoDetectIceCheckbox('modal')"></div>
      <div class="field"><label>3. Kategori di Daftar Sistem</label><select id="mKategori" required><option value="RAW">RAW</option><option value="KONVERSI">KONVERSI</option></select></div>
      <div class="field hidden" id="mSatuanField"><label>4. Satuan</label><input id="mSatuan" list="pilihanSatuan"></div>
+     <div class="field full hidden" id="mIceModeField">
+      <label class="ice-check-box"><input type="checkbox" id="mIsIceCube" onchange="toggleIceFields('modal')"><span>🧊 Item Khusus Es Batu (Memiliki 2 ukuran sak: 10kg &amp; 5kg)</span></label>
+     </div>
      <div class="field hidden" id="mBeratField"><label>5. Berat Kemasan per Botol/Wadah (Opsional)</label><input type="number" id="mBerat" min="0" step="any"></div>
-     <div class="field hidden" id="mIsiBersihField"><label>6. Isi Bersih per Kemasan Segel (Rasio Kompair)</label><input type="number" id="mIsiBersih" min="0" step="any"></div>
+     <div class="field hidden" id="mIsiBersihField"><label id="mIsiBersihLabel">6. Isi Bersih per Kemasan Segel (Rasio Kompair)</label><input type="number" id="mIsiBersih" min="0" step="any"></div>
+     <div class="field hidden" id="mIsiBersih5Field"><label>6b. Isi Bersih Kemasan 5kg — Khusus Es Batu (Opsional)</label><input type="number" id="mIsiBersih5" min="0" step="any" placeholder="Contoh: 5000 (Gram) atau 5 (Kg)"></div>
      <div class="field full hidden" id="mRawLinkField">
       <label>7. PLU RAW Belum Tertaut (Yang sudah terkait ke item konversi disembunyikan)</label>
       <div id="mRawLinkContainer" class="raw-multi-box"></div>
@@ -786,7 +825,7 @@ let menuRecipes = JSON.parse(localStorage.getItem("poinMenuRecipes") || "[]");
 let audit = JSON.parse(localStorage.getItem("poinAuditMandiri") || "null");
 let auditHistory = JSON.parse(localStorage.getItem("poinAuditHistory") || "[]");
 let editId = null, editSbId = null, editRecipeId = null, recipeFilterVarian = "ALL", historyViewing = null;
-let physicalSearch = "", physicalFilter = "ALL", selectedCompareKeys = new Set();
+let compSearch = "", compFilter = "ALL", physicalSearch = "", physicalFilter = "ALL", selectedCompareKeys = new Set();
 let isRemoteApplying = false, resultCatTab = "BOTH", historyCatTab = "BOTH";
 let draftRecipeRows = [], modalRecipeRows = [], draftRawMinusNotes = {};
 
@@ -889,6 +928,8 @@ function initFirebaseRealtime(){
 // HELPERS
 const parseRawLinks = v => !v ? [] : (Array.isArray(v) ? v : String(v).split(",")).map(s=>String(s).trim()).filter(Boolean);
 const isCoffeeOrMilk = txt => /\b(kopi|coffee|bean|espresso|susu|milk|oat\s*milk|fresh\s*milk|condensed\s*milk)\b/.test(String(txt||"").toLowerCase());
+const isIceNamePattern = txt => /\b(es\s*batu|ice\s*cube|ice\s*tube|es\s*kristal)\b/i.test(String(txt||""));
+const isIceItem = item => Boolean(item?.isIceCube) || isIceNamePattern(item?.nama);
 const normKey = name => String(name||"").toLowerCase()
  .replace(/\b(raw|konversi|segel|kemasan|botol|wadah|fresh|powder|syrup|sirup|milk|bean|tea|jelly|sauce)\b/g," ")
  .replace(/\b\d+(\.\d+)?\s*(ml|l|lt|liter|gr|gram|kg|pcs|pc)\b/g," ")
@@ -911,9 +952,18 @@ function locationLabel(loc){
  return "SO Bahan Baku (All Kabinet)";
 }
 
+function getItemKindLabel(item){
+ const k = String(item?.kategori || "").trim();
+ const ku = k.toUpperCase();
+ if(ku === "RAW") return "RAW";
+ if(ku === "KONVERSI") return "KONVERSI";
+ return k || "NON-KATEGORI";
+}
+
+const isMinesQttItem = item => Number(item?.komputer) < 0;
 const getRemainingHistoryEdits = h => Math.max(0, MAX_HISTORY_EDITS - Number(h?.editCount || 0));
 
-// LAPORAN WHATSAPP & LINK HALAMAN DETAIL
+// LAPORAN WHATSAPP & LINK HALAMAN DETAIL (MEMUAT ITEM MINUS, ITEM PLUS, ITEM MINES QTT + LABEL RAW/KONVERSI)
 function buildDetailPageUrl(historyId){
  const basePath = window.location.pathname.replace(/[^/]*$/, "");
  return `${window.location.origin}${basePath}detail.html?id=${encodeURIComponent(String(historyId))}`;
@@ -923,6 +973,7 @@ function buildAuditWaText(report){
  const items = report?.items || [];
  const minusItems = items.filter(x => Number(x.selisih) < 0);
  const plusItems = items.filter(x => Number(x.selisih) > 0);
+ const minesQttItems = items.filter(x => isMinesQttItem(x));
  const detailUrl = buildDetailPageUrl(report.historyId);
 
  const lines = [
@@ -935,7 +986,8 @@ function buildAuditWaText(report){
 
  if(minusItems.length){
   minusItems.forEach((x, idx)=>{
-   lines.push(`${idx+1}. ${x.nama} (PLU ${x.plu}) : ${fmtSigned(x.selisih)} ${x.satuan || ""}`.trim());
+   const kind = getItemKindLabel(x);
+   lines.push(`${idx+1}. [${kind}] ${x.nama} (PLU ${x.plu}) : ${fmtSigned(x.selisih)} ${x.satuan || ""}`.trim());
   });
  } else {
   lines.push("- Tidak ada item minus");
@@ -944,10 +996,21 @@ function buildAuditWaText(report){
  lines.push("", `*Item Plus (${plusItems.length}):*`);
  if(plusItems.length){
   plusItems.forEach((x, idx)=>{
-   lines.push(`${idx+1}. ${x.nama} (PLU ${x.plu}) : ${fmtSigned(x.selisih)} ${x.satuan || ""}`.trim());
+   const kind = getItemKindLabel(x);
+   lines.push(`${idx+1}. [${kind}] ${x.nama} (PLU ${x.plu}) : ${fmtSigned(x.selisih)} ${x.satuan || ""}`.trim());
   });
  } else {
   lines.push("- Tidak ada item plus");
+ }
+
+ lines.push("", `*Item Mines Qtt — Stok Komputer < 0 (${minesQttItems.length}):*`);
+ if(minesQttItems.length){
+  minesQttItems.forEach((x, idx)=>{
+   const kind = getItemKindLabel(x);
+   lines.push(`${idx+1}. [${kind}] ${x.nama} (PLU ${x.plu}) : Komputer ${fmtSigned(x.komputer)} | Selisih ${fmtSigned(x.selisih)} ${x.satuan || ""}`.trim());
+  });
+ } else {
+  lines.push("- Tidak ada item mines qtt");
  }
 
  lines.push("", "*Lihat Detail Lengkap Audit:*", detailUrl);
@@ -1003,6 +1066,50 @@ function makeWaReportFromHistoryDetail(){
  sendReportToWa(historyViewing);
 }
 
+// RINGKASAN 3 KELOMPOK LAPORAN (ITEM MINUS, ITEM PLUS, ITEM MINES QTT) DENGAN LABEL RAW / KONVERSI
+function reportTriSummaryHTML(report){
+ const items = report?.items || [];
+ const minusList = [...items.filter(x => Number(x.selisih) < 0)].sort((a,b)=>Number(a.selisih)-Number(b.selisih));
+ const plusList = [...items.filter(x => Number(x.selisih) > 0)].sort((a,b)=>Number(b.selisih)-Number(a.selisih));
+ const qttList = [...items.filter(x => isMinesQttItem(x))].sort((a,b)=>Number(a.komputer)-Number(b.komputer));
+
+ const renderListRows = (arr, mode) => {
+  if(!arr.length){
+   const emptyMsg = mode === "MINUS" ? "Tidak ada item minus." : mode === "PLUS" ? "Tidak ada item plus." : "Tidak ada item mines qtt (stok komputer < 0).";
+   return `<div class="empty" style="padding:10px">${esc(emptyMsg)}</div>`;
+  }
+  return arr.map((x, idx)=>{
+   const kind = getItemKindLabel(x);
+   const badgeCls = kind === "RAW" ? "raw" : (kind === "KONVERSI" ? "konversi" : "loc-tag");
+   if(mode === "MINUS"){
+    return `<div class="report-tri-row"><div><b>${idx+1}. [${esc(kind)}] ${esc(x.nama)}</b> <span class="muted">(PLU ${esc(x.plu)})</span></div><div style="margin-top:2px"><span class="tag ${badgeCls}">${esc(kind)}</span> · Selisih: <b class="minus">${fmtSigned(x.selisih)} ${esc(x.satuan||"")}</b></div></div>`;
+   }
+   if(mode === "PLUS"){
+    return `<div class="report-tri-row"><div><b>${idx+1}. [${esc(kind)}] ${esc(x.nama)}</b> <span class="muted">(PLU ${esc(x.plu)})</span></div><div style="margin-top:2px"><span class="tag ${badgeCls}">${esc(kind)}</span> · Selisih: <b class="plus">${fmtSigned(x.selisih)} ${esc(x.satuan||"")}</b></div></div>`;
+   }
+   return `<div class="report-tri-row"><div><b>${idx+1}. [${esc(kind)}] ${esc(x.nama)}</b> <span class="muted">(PLU ${esc(x.plu)})</span></div><div style="margin-top:2px"><span class="tag ${badgeCls}">${esc(kind)}</span> · Komputer: <b class="minus">${fmtSigned(x.komputer)}</b> · Selisih: <b>${fmtSigned(x.selisih)} ${esc(x.satuan||"")}</b></div></div>`;
+  }).join("");
+ };
+
+ return `<div class="report-tri-box">
+  <h4>📑 Rekap Laporan Wajib — Item Minus, Item Plus &amp; Item Mines Qtt (Termasuk RAW / KONVERSI)</h4>
+  <div class="report-tri-grid">
+   <div class="report-tri-col col-minus">
+    <div class="report-tri-head"><span class="minus">▼ Item Minus (${minusList.length})</span><span class="tag loc-tag">Selisih &lt; 0</span></div>
+    <div class="report-tri-list">${renderListRows(minusList, "MINUS")}</div>
+   </div>
+   <div class="report-tri-col col-plus">
+    <div class="report-tri-head"><span class="plus">▲ Item Plus (${plusList.length})</span><span class="tag loc-tag">Selisih &gt; 0</span></div>
+    <div class="report-tri-list">${renderListRows(plusList, "PLUS")}</div>
+   </div>
+   <div class="report-tri-col col-qtt">
+    <div class="report-tri-head"><span class="minus">⚠ Item Mines Qtt (${qttList.length})</span><span class="tag qtt-tag">Komputer &lt; 0</span></div>
+    <div class="report-tri-list">${renderListRows(qttList, "QTT")}</div>
+   </div>
+  </div>
+ </div>`;
+}
+
 function showPage(page){
  ["master","recipes","audit","history"].forEach(p=>{
   $("page"+p[0].toUpperCase()+p.slice(1))?.classList.toggle("hidden",p!==page);
@@ -1030,10 +1137,17 @@ window.addEventListener("scroll",updateFloatingBarVisibility,{passive:true});
 window.addEventListener("resize",updateFloatingBarVisibility,{passive:true});
 
 function makeBlankAuditItem(m){
+ const ice = isIceItem(m);
  return {
-  id:m.id,plu:m.plu,nama:m.nama,kategori:m.kategori,satuan:m.satuan||"PCS",berat:m.berat??null,isiBersih:m.isiBersih??null,rawLink:m.rawLink||"",
-  komputer:null,gudangRaw:null,boothRaw:null,fisikKotor:null,modeFisik:"",
-  qtySegel:null,isiSegel:null,jumlahTerbuka:null,fisikKotorTerbuka:null,
+  id:m.id,plu:m.plu,nama:m.nama,kategori:m.kategori,satuan:m.satuan||"PCS",
+  isIceCube:ice,berat:m.berat??null,isiBersih:m.isiBersih??null,isiBersih5:m.isiBersih5??null,rawLink:m.rawLink||"",
+  komputer:null,
+  gudangRaw:null,boothRaw:null,
+  gudangIce10:null,gudangIce5:null,boothIce10:null,boothIce5:null,
+  gudangRawAsli:null,boothRawAsli:null,
+  gudangRawAkhir:null,boothRawAkhir:null,boothKonvAkhir:null,
+  fisikKotor:null,modeFisik:"",
+  qtySegel:null,qtySegel5:null,isiSegel:null,jumlahTerbuka:null,fisikKotorTerbuka:null,
   fisikBersihAsli:null,selisihAsli:null,hasilStatusAsli:null,
   fisikBersih:null,selisih:null,hasilStatus:null,penyeimbangRAW:0,catatanMinusRAW:""
  };
@@ -1084,9 +1198,11 @@ function syncActiveAuditWithMaster(oldPlu=null, updatedItem=null, masterId=null)
   if(!m) return;
   const nBerat = (m.berat!==undefined&&m.berat!==null&&m.berat!=="") ? Number(m.berat) : null;
   const nIsi = (m.isiBersih!==undefined&&m.isiBersih!==null&&m.isiBersih!=="") ? Number(m.isiBersih) : null;
+  const nIsi5 = (m.isiBersih5!==undefined&&m.isiBersih5!==null&&m.isiBersih5!=="") ? Number(m.isiBersih5) : null;
   const nLink = m.rawLink||"";
-  if(String(it.plu)!==String(m.plu)||String(it.nama)!==String(m.nama)||String(it.kategori)!==String(m.kategori)||String(it.satuan||"")!==String(m.satuan||"")||it.berat!==nBerat||it.isiBersih!==nIsi||String(it.rawLink||"")!==String(nLink)){
-   Object.assign(it,{id:m.id,plu:m.plu,nama:m.nama,kategori:m.kategori,satuan:m.satuan,berat:nBerat,isiBersih:nIsi,rawLink:nLink});
+  const nIce = isIceItem(m);
+  if(String(it.plu)!==String(m.plu)||String(it.nama)!==String(m.nama)||String(it.kategori)!==String(m.kategori)||String(it.satuan||"")!==String(m.satuan||"")||it.berat!==nBerat||it.isiBersih!==nIsi||it.isiBersih5!==nIsi5||Boolean(it.isIceCube)!==nIce||String(it.rawLink||"")!==String(nLink)){
+   Object.assign(it,{id:m.id,plu:m.plu,nama:m.nama,kategori:m.kategori,satuan:m.satuan,isIceCube:nIce,berat:nBerat,isiBersih:nIsi,isiBersih5:nIsi5,rawLink:nLink});
    changed = true;
   }
   if(it.kategori==="KONVERSI" && isConvBoothFilled(it)){
@@ -1191,13 +1307,47 @@ function deleteSaranaBaper(id){
  renderSaranaBaperMaster();
 }
 
-// MASTER PLU BAHAN BAKU
+// MASTER PLU BAHAN BAKU + PENGATURAN KHUSUS ES BATU (10KG & 5KG)
+function autoDetectIceCheckbox(scope){
+ const isModal = scope === "modal";
+ const namaVal = $(isModal ? "mNama" : "nama")?.value || "";
+ const chk = $(isModal ? "mIsIceCube" : "isIceCube");
+ if(chk && isIceNamePattern(namaVal) && !chk.checked){
+  chk.checked = true;
+  toggleIceFields(scope);
+ }
+}
+
+function toggleIceFields(scope){
+ const isModal = scope === "modal";
+ const cat = $(isModal ? "mKategori" : "kategori")?.value || "";
+ const isIce = Boolean($(isModal ? "mIsIceCube" : "isIceCube")?.checked);
+ const showIce5 = (cat === "KONVERSI" && isIce);
+ $(isModal ? "mIsiBersih5Field" : "isiBersih5Field")?.classList.toggle("hidden", !showIce5);
+ const lbl = $(isModal ? "mIsiBersihLabel" : "isiBersihLabel");
+ if(lbl){
+  lbl.textContent = showIce5
+   ? "6a. Isi Bersih Kemasan Besar 10kg — Khusus Es Batu (Rasio Kompair)"
+   : "6. Isi Bersih per Kemasan Segel (Rasio Kompair)";
+ }
+ if(!isModal && $("isiBersihHelp")){
+  $("isiBersihHelp").textContent = showIce5
+   ? "Isi bersih per 1 sak besar 10kg (misal 10000 Gram atau 10 Kg = 1 RAW)."
+   : "Isi bersih kemasan utuh/segel per 1 RAW (misal 750 ML = 1 RAW atau 1000 Gram = 1 RAW). Tiap item punya rasio spesifik.";
+ }
+}
+
 function categoryChanged(){
- const isKonv = $("kategori").value === "KONVERSI";
+ const cat = $("kategori").value;
+ const isKonv = cat === "KONVERSI";
+ const hasCat = cat === "RAW" || cat === "KONVERSI";
  ["satuanField","beratField","isiBersihField","rawLinkField"].forEach(id=>$(id)?.classList.toggle("hidden",!isKonv));
+ $("iceModeField")?.classList.toggle("hidden", !hasCat);
  if(!isKonv && $("satuan")) $("satuan").value = "PCS";
  if(isKonv && $("satuan")) $("satuan").value = "";
- ["berat","isiBersih"].forEach(id=>{ if($(id)) $(id).value=""; });
+ ["berat","isiBersih","isiBersih5"].forEach(id=>{ if($(id)) $(id).value=""; });
+ autoDetectIceCheckbox("draft");
+ toggleIceFields("draft");
  populateRawLinks([],"rawLinkContainer","rawLinkCheck",false,null);
 }
 
@@ -1218,33 +1368,36 @@ function populateRawLinks(selectedArr=[], containerId, nameAttr, hideLinked=fals
  const box = $(containerId);
  if(!box) return;
  box.innerHTML = list.length
-  ? list.map(x=>`<label class="raw-multi-item"><input type="checkbox" name="${esc(nameAttr)}" value="${esc(x.plu)}" ${sel.has(x.plu.toLowerCase())?'checked':''}><span><b>${esc(x.plu)}</b> — ${esc(x.nama)}</span></label>`).join("")
+  ? list.map(x=>`<label class="raw-multi-item"><input type="checkbox" name="${esc(nameAttr)}" value="${esc(x.plu)}" ${sel.has(x.plu.toLowerCase())?'checked':''}><span><b>${esc(x.plu)}</b> — ${esc(x.nama)}${isIceItem(x)?' 🧊 (Es Batu 10kg/5kg)':''}</span></label>`).join("")
   : `<div class="muted">${hideLinked ? "Semua PLU RAW sudah tertaut ke item konversi lain." : "Belum ada data kategori RAW."}</div>`;
 }
 
 const getCheckedRawLinks = nameAttr => Array.from(document.querySelectorAll(`input[name="${nameAttr}"]:checked`)).map(el=>el.value.trim()).filter(Boolean).join(", ");
 const getLinkedConvs = rawPlu => masterPLU.filter(x=>x.kategori==="KONVERSI" && parseRawLinks(x.rawLink).some(lk=>lk.toLowerCase()===String(rawPlu).toLowerCase()));
 
-function validateAndBuildPlu({id, plu, nama, kategori, satuanVal, beratVal, isiVal, rawLink, excludeId=null}){
+function validateAndBuildPlu({id, plu, nama, kategori, satuanVal, isIceCube, beratVal, isiVal, isi5Val, rawLink, excludeId=null}){
  const satuan = kategori==="RAW" ? "PCS" : String(satuanVal||"").trim();
  const berat = kategori==="KONVERSI" && beratVal!=="" ? Number(beratVal) : null;
  const isiBersih = kategori==="KONVERSI" && isiVal!=="" ? Number(isiVal) : null;
+ const isiBersih5 = (kategori==="KONVERSI" && isIceCube && isi5Val!=="") ? Number(isi5Val) : null;
  if(!plu || !nama) return { error:"Nomor PLU dan Nama Barang wajib diisi!" };
  if(kategori==="KONVERSI" && !satuan) return { error:"Masukkan satuan!" };
  if(berat!==null && (!Number.isFinite(berat)||berat<0)) return { error:"Berat kemasan tidak valid!" };
  if(isiBersih!==null && (!Number.isFinite(isiBersih)||isiBersih<0)) return { error:"Isi bersih segel tidak valid!" };
+ if(isiBersih5!==null && (!Number.isFinite(isiBersih5)||isiBersih5<0)) return { error:"Isi bersih kemasan 5kg tidak valid!" };
  for(const lk of parseRawLinks(rawLink)){
   if(!masterPLU.some(x=>x.kategori==="RAW" && x.plu===lk)) return { error:`PLU RAW terkait (${lk}) tidak ditemukan.` };
  }
  if(masterPLU.some(x=>x.plu.toLowerCase()===plu.toLowerCase() && x.id!==excludeId)) return { error:"Nomor PLU sudah terdaftar!" };
- return { item:{ id, plu, nama, kategori, satuan, berat, isiBersih, rawLink } };
+ return { item:{ id, plu, nama, kategori, satuan, isIceCube:Boolean(isIceCube), berat, isiBersih, isiBersih5, rawLink } };
 }
 
 $("pluForm")?.addEventListener("submit",e=>{
  e.preventDefault();
+ const isIce = Boolean($("isIceCube")?.checked);
  const res = validateAndBuildPlu({
   id:Date.now(), plu:$("plu").value.trim(), nama:$("nama").value.trim(), kategori:$("kategori").value,
-  satuanVal:$("satuan").value, beratVal:$("berat").value, isiVal:$("isiBersih").value,
+  satuanVal:$("satuan").value, isIceCube:isIce, beratVal:$("berat").value, isiVal:$("isiBersih").value, isi5Val:$("isiBersih5").value,
   rawLink:$("kategori").value==="KONVERSI"?getCheckedRawLinks("rawLinkCheck"):""
  });
  if(res.error) return alert(res.error);
@@ -1252,7 +1405,7 @@ $("pluForm")?.addEventListener("submit",e=>{
  syncActiveAuditWithMaster(null,res.item,res.item.id);
  saveMaster();
  $("pluForm").reset();
- ["satuanField","beratField","isiBersihField","rawLinkField"].forEach(id=>$(id)?.classList.add("hidden"));
+ ["satuanField","beratField","isiBersihField","isiBersih5Field","rawLinkField","iceModeField"].forEach(id=>$(id)?.classList.add("hidden"));
  renderMaster();
 });
 
@@ -1273,10 +1426,19 @@ function renderMaster(){
     const convs = getLinkedConvs(x.plu);
     if(convs.length) linkHtml = `<div class="linked-badge-list">${convs.map(c=>`<span class="linked-pill to-konv">Konversi: ${esc(c.plu)} (${esc(c.nama)})</span>`).join("")}</div>`;
    }
+   const ice = isIceItem(x);
+   const iceBadge = ice ? ` <span class="tag ice-tag">🧊 Es Batu 10kg/5kg</span>` : "";
+   let isiDisp = "-";
+   if(x.isiBersih!=null){
+    isiDisp = `${ice ? "10kg: " : ""}${fmt(x.isiBersih)} ${esc(x.satuan)}`;
+    if(ice && x.isiBersih5!=null) isiDisp += ` · 5kg: ${fmt(x.isiBersih5)} ${esc(x.satuan)}`;
+   } else if(ice){
+    isiDisp = "Mode 10kg & 5kg";
+   }
    return `<tr>
-    <td>${i+1}</td><td><b>${esc(x.plu)}</b></td><td>${esc(x.nama)}</td>
+    <td>${i+1}</td><td><b>${esc(x.plu)}</b></td><td>${esc(x.nama)}${iceBadge}</td>
     <td><span class="tag ${x.kategori==="RAW"?"raw":"konversi"}">${esc(x.kategori)}</span></td>
-    <td>${esc(x.satuan)}</td><td>${x.berat!=null?fmt(x.berat)+" "+esc(x.satuan):"-"}</td><td>${x.isiBersih!=null?fmt(x.isiBersih)+" "+esc(x.satuan):"-"}</td>
+    <td>${esc(x.satuan)}</td><td>${x.berat!=null?fmt(x.berat)+" "+esc(x.satuan):"-"}</td><td>${isiDisp}</td>
     <td>${linkHtml}</td>
     <td><button type="button" class="btn edit" onclick="editData(${Number(x.id)})">Edit</button> <button type="button" class="btn delete" onclick="deleteData(${Number(x.id)})">Hapus</button></td>
    </tr>`;
@@ -1290,7 +1452,9 @@ function renderMaster(){
 function modalCategoryChanged(){
  const isKonv = $("mKategori").value === "KONVERSI";
  ["mSatuanField","mBeratField","mIsiBersihField","mRawLinkField"].forEach(id=>$(id)?.classList.toggle("hidden",!isKonv));
+ $("mIceModeField")?.classList.remove("hidden");
  const obj = masterPLU.find(a=>a.id===editId);
+ toggleIceFields("modal");
  if(isKonv){
   if(!$("mSatuan").value && obj?.kategori==="KONVERSI") $("mSatuan").value = obj.satuan||"";
   populateRawLinks(obj?parseRawLinks(obj.rawLink):[],"mRawLinkContainer","mRawLinkCheck",true,editId);
@@ -1308,9 +1472,11 @@ function editData(id){
  editId = id;
  $("editPluModalTitle").textContent = `Edit Master PLU — ${x.kategori} (${x.plu})`;
  $("mPlu").value = x.plu; $("mNama").value = x.nama; $("mKategori").value = x.kategori;
+ $("mIsIceCube").checked = isIceItem(x);
  $("mSatuan").value = x.kategori==="KONVERSI"?(x.satuan||""):"PCS";
  $("mBerat").value = x.kategori==="KONVERSI"?(x.berat??""):"";
  $("mIsiBersih").value = x.kategori==="KONVERSI"?(x.isiBersih??""):"";
+ $("mIsiBersih5").value = x.kategori==="KONVERSI"?(x.isiBersih5??""):"";
  modalCategoryChanged();
  if(x.kategori==="KONVERSI") populateRawLinks(parseRawLinks(x.rawLink),"mRawLinkContainer","mRawLinkCheck",true,editId);
  openModal("editPluModal");
@@ -1323,7 +1489,8 @@ $("editPluModalForm")?.addEventListener("submit",e=>{
  const oldPlu = oldObj.plu;
  const res = validateAndBuildPlu({
   id:editId, plu:$("mPlu").value.trim(), nama:$("mNama").value.trim(), kategori:$("mKategori").value,
-  satuanVal:$("mSatuan").value, beratVal:$("mBerat").value, isiVal:$("mIsiBersih").value,
+  satuanVal:$("mSatuan").value, isIceCube:Boolean($("mIsIceCube")?.checked),
+  beratVal:$("mBerat").value, isiVal:$("mIsiBersih").value, isi5Val:$("mIsiBersih5").value,
   rawLink:$("mKategori").value==="KONVERSI"?getCheckedRawLinks("mRawLinkCheck"):"", excludeId:editId
  });
  if(res.error) return alert(res.error);
@@ -1524,7 +1691,7 @@ function startAudit(){
  }
 
  if(audit && !isCompleted(audit) && !confirm("Ada audit yang belum selesai. Mulai baru?")) return;
- physicalSearch=""; physicalFilter="ALL"; selectedCompareKeys.clear(); resultCatTab="BOTH";
+ compSearch=""; compFilter="ALL"; physicalSearch=""; physicalFilter="ALL"; selectedCompareKeys.clear(); resultCatTab="BOTH";
 
  const isSpecial = isSpecialAuditMode(loc);
  audit = {
@@ -1541,6 +1708,7 @@ function startAudit(){
 
 function resetAuditToInitial(){
  audit=null; saveAudit(); selectedCompareKeys.clear(); resultCatTab="BOTH"; draftRawMinusNotes={};
+ compSearch=""; compFilter="ALL"; physicalSearch=""; physicalFilter="ALL";
  if($("auditPerson")) $("auditPerson").value="";
  if($("auditDate")) $("auditDate").value=today();
  if($("auditLocation")) $("auditLocation").value="SO_BAHAN_BAKU";
@@ -1589,6 +1757,8 @@ function startRecheck(stepNum){
  audit.status = isSpecialAuditMode(audit.lokasi) ? "computer_special" : "computer_raw";
  audit.combinedZone = audit.lokasi === "SO_KOPI_BAPER" ? "BOOTH" : "GUDANG";
  audit.saved = false;
+ compSearch = "";
+ compFilter = "ALL";
  physicalSearch = "";
  physicalFilter = "ALL";
  saveAudit();
@@ -1626,12 +1796,16 @@ function renderRecheckControls(){
 
 function setStage(s){
  if(!audit || isCompleted(audit)) return;
+ compSearch = "";
+ compFilter = "ALL";
  audit.status = (s==="physical_konversi"||s==="physical_raw") ? "physical_all" : s;
  saveAudit(); renderAudit();
 }
 
 function jumpToFloatingStep(stepKey){
  if(!audit || isCompleted(audit)) return;
+ compSearch = "";
+ compFilter = "ALL";
  if(isSpecialAuditMode(audit.lokasi)){
   if(stepKey==="computer_special"){ audit.status="computer_special"; }
   else if(stepKey==="physical_wh"){ audit.status="physical_all"; audit.combinedZone="GUDANG"; }
@@ -1646,11 +1820,31 @@ function jumpToFloatingStep(stepKey){
 }
 
 const isConvBoothFilled = x => {
+ if(isIceItem(x)){
+  const hasIceAny = [x.qtySegel,x.qtySegel5,x.isiSegel,x.jumlahTerbuka,x.fisikKotorTerbuka].some(v=>v!==null&&v!==undefined);
+  if(!hasIceAny) return false;
+  if((Number(x.jumlahTerbuka)||0)>0 && (x.fisikKotorTerbuka===null||x.fisikKotorTerbuka===undefined)) return false;
+  return true;
+ }
  const hasAny = [x.qtySegel,x.isiSegel,x.jumlahTerbuka,x.fisikKotorTerbuka].some(v=>v!==null&&v!==undefined);
  if(!hasAny) return false;
  if((Number(x.qtySegel)||0)>0 && x.isiBersih==null && (x.isiSegel===null||x.isiSegel===undefined)) return false;
  if((Number(x.jumlahTerbuka)||0)>0 && (x.fisikKotorTerbuka===null||x.fisikKotorTerbuka===undefined)) return false;
  return true;
+};
+
+const isRawWarehouseFilled = x => {
+ if(isIceItem(x)){
+  return (x.gudangIce10!==null && x.gudangIce10!==undefined) || (x.gudangIce5!==null && x.gudangIce5!==undefined);
+ }
+ return x.gudangRaw!==null && x.gudangRaw!==undefined && Number(x.gudangRaw)>=0;
+};
+
+const isRawBoothFilled = x => {
+ if(isIceItem(x)){
+  return (x.boothIce10!==null && x.boothIce10!==undefined) || (x.boothIce5!==null && x.boothIce5!==undefined);
+ }
+ return x.boothRaw!==null && x.boothRaw!==undefined && Number(x.boothRaw)>=0;
 };
 
 const isItemPhysicalDone = x => {
@@ -1661,8 +1855,8 @@ const isItemPhysicalDone = x => {
    : (x.boothFisik !== null && x.boothFisik !== undefined && Number(x.boothFisik) >= 0);
  }
  return audit.combinedZone==="GUDANG"
-  ? (x.kategori==="KONVERSI" || (x.gudangRaw!==null && Number(x.gudangRaw)>=0))
-  : (x.kategori==="RAW" ? (x.boothRaw!==null && Number(x.boothRaw)>=0) : isConvBoothFilled(x));
+  ? (x.kategori==="KONVERSI" || isRawWarehouseFilled(x))
+  : (x.kategori==="RAW" ? isRawBoothFilled(x) : isConvBoothFilled(x));
 };
 
 const activeAuditItems = () => {
@@ -1773,34 +1967,22 @@ function toggleComputerMinus(id){
  inp.focus();
 }
 
+function renderComputerSearchToolbar(rerenderFnName){
+ const tb = $("auditToolbar");
+ if(!tb) return;
+ tb.classList.remove("hidden");
+ tb.innerHTML = `<input type="search" id="compSearchInput" placeholder="🔍 Cari PLU atau nama barang..." value="${esc(compSearch)}" oninput="compSearch=this.value;${rerenderFnName}()">
+  <div class="filter-pills">
+   <button type="button" class="pill ${compFilter==='ALL'?'active':''}" onclick="compFilter='ALL';renderAudit()">Semua</button>
+   <button type="button" class="pill ${compFilter==='UNFILLED'?'active':''}" onclick="compFilter='UNFILLED';renderAudit()">Belum Diisi</button>
+  </div>`;
+}
+
 function renderComputerSpecial(){
  const catLabel = audit.lokasi === "SO_ALL_SARANA" ? "Sarana" : "Kopi Baper";
- const badgeCls = audit.lokasi === "SO_ALL_SARANA" ? "sarana-tag" : "baper-tag";
- $("compTopNav")?.classList.add("hidden");
- $("auditToolbar")?.classList.add("hidden");
  if($("auditHeading")) $("auditHeading").textContent = `Input Stok Komputer — ${catLabel}`;
- const body = $("auditTableBody");
- if(body){
-  body.className = "comp-cards";
-  body.innerHTML = audit.items.map((x,i)=>{
-   const hasVal = x.komputer!==null && Number.isFinite(Number(x.komputer));
-   const isM = hasVal && Number(x.komputer)<0;
-   return `<div class="comp-card ${hasVal?'filled':''}" data-comp-card="${x.id}">
-    <div>
-     <div class="comp-card-top"><span class="comp-seq">#${i+1}</span><span class="plu-highlight">PLU: ${esc(x.plu)}</span><span class="tag ${badgeCls}">${esc(x.kategori)}</span></div>
-     <div class="comp-name">${esc(x.nama)}</div>
-     <div class="comp-sub">Kategori: <b>${esc(x.kategori)}</b></div>
-    </div>
-    <div class="comp-input-wrap">
-     <label for="comp-inp-${x.id}">Stok Komputer</label>
-     <div class="comp-input-row">
-      <input id="comp-inp-${x.id}" type="number" inputmode="decimal" step="any" autocomplete="off" placeholder="Ketik angka..." value="${x.komputer??""}" oninput="updateComputerValue(${x.id},this.value)">
-      <button type="button" id="minus-btn-${x.id}" class="minus-toggle-btn ${isM?'is-minus':''}" onclick="toggleComputerMinus(${x.id})">${isM?'− MINUS':'+/− Minus'}</button>
-     </div>
-    </div>
-   </div>`;
-  }).join("") || `<div class="empty">Tidak ada PLU kategori ${esc(catLabel)}.</div>`;
- }
+ renderComputerSearchToolbar("renderComputerSpecialCards");
+ renderComputerSpecialCards();
  if($("auditActions")){
   if(audit.lokasi === "SO_ALL_SARANA"){
    $("auditActions").innerHTML = `<button class="btn primary" onclick="audit.combinedZone='GUDANG';setStage('physical_all');window.scrollTo({top:0,behavior:'smooth'})">Lanjut Audit Fisik di Gudang →</button>`;
@@ -1810,12 +1992,45 @@ function renderComputerSpecial(){
  }
 }
 
+function renderComputerSpecialCards(){
+ const catLabel = audit.lokasi === "SO_ALL_SARANA" ? "Sarana" : "Kopi Baper";
+ const badgeCls = audit.lokasi === "SO_ALL_SARANA" ? "sarana-tag" : "baper-tag";
+ const q = compSearch.trim().toLowerCase();
+ const list = audit.items
+  .map((x, idx)=>({x, origIdx: idx}))
+  .filter(({x})=>{
+   const hasVal = x.komputer!==null && Number.isFinite(Number(x.komputer));
+   if(compFilter==="UNFILLED" && hasVal) return false;
+   return !q || String(x.plu||"").toLowerCase().includes(q) || String(x.nama||"").toLowerCase().includes(q);
+  });
+ const body = $("auditTableBody");
+ if(!body) return;
+ body.className = "comp-cards";
+ body.innerHTML = list.map(({x, origIdx})=>{
+  const hasVal = x.komputer!==null && Number.isFinite(Number(x.komputer));
+  const isM = hasVal && Number(x.komputer)<0;
+  return `<div class="comp-card ${hasVal?'filled':''}" data-comp-card="${x.id}">
+   <div>
+    <div class="comp-card-top"><span class="comp-seq">#${origIdx+1}</span><span class="plu-highlight">PLU: ${esc(x.plu)}</span><span class="tag ${badgeCls}">${esc(x.kategori)}</span></div>
+    <div class="comp-name">${esc(x.nama)}</div>
+    <div class="comp-sub">Kategori: <b>${esc(x.kategori)}</b></div>
+   </div>
+   <div class="comp-input-wrap">
+    <label for="comp-inp-${x.id}">Stok Komputer</label>
+    <div class="comp-input-row">
+     <input id="comp-inp-${x.id}" type="number" inputmode="decimal" step="any" autocomplete="off" placeholder="Ketik angka..." value="${x.komputer??""}" oninput="updateComputerValue(${x.id},this.value)">
+     <button type="button" id="minus-btn-${x.id}" class="minus-toggle-btn ${isM?'is-minus':''}" onclick="toggleComputerMinus(${x.id})">${isM?'− MINUS':'+/− Minus'}</button>
+    </div>
+   </div>
+  </div>`;
+ }).join("") || `<div class="empty">Tidak ada PLU kategori ${esc(catLabel)} yang cocok.</div>`;
+}
+
 function renderPhysicalSpecial(){
  const isBaper = audit.lokasi === "SO_KOPI_BAPER";
  const zone = isBaper ? "BOOTH" : (audit.combinedZone || "GUDANG");
  const catLabel = isBaper ? "Kopi Baper" : "Sarana";
 
- $("compTopNav")?.classList.add("hidden");
  if($("auditHeading")) $("auditHeading").textContent = zone === "GUDANG"
   ? `Cek Fisik di Gudang — ${catLabel}`
   : `Cek Fisik di Booth — ${catLabel}`;
@@ -1898,41 +2113,47 @@ function setSpecialPhysicalZero(id, fieldKey){
 }
 
 function renderComputer(cat){
- const rawCount = audit.items.filter(x=>x.kategori==="RAW").length;
- const konvCount = audit.items.filter(x=>x.kategori==="KONVERSI").length;
- const items = audit.items.filter(x=>x.kategori===cat);
- $("auditToolbar")?.classList.add("hidden");
- const nav = $("compTopNav");
- if(nav){
-  nav.classList.toggle("hidden",konvCount===0);
-  if(konvCount>0) nav.innerHTML = `<button type="button" class="comp-switch-btn ${cat==='RAW'?'active':''}" onclick="setStage('computer_raw')">📦 Input Stok Komputer RAW (${rawCount})</button><button type="button" class="comp-switch-btn ${cat==='KONVERSI'?'active':''}" onclick="setStage('computer_konversi')">⚡ Input Stok Komputer KONVERSI (${konvCount})</button>`;
- }
  if($("auditHeading")) $("auditHeading").textContent = "Input Stok Komputer "+cat;
- const body = $("auditTableBody");
- if(body){
-  body.className = "comp-cards";
-  body.innerHTML = items.map((x,i)=>{
-   const hasVal = x.komputer!==null && Number.isFinite(Number(x.komputer));
-   const isM = hasVal && Number(x.komputer)<0;
-   return `<div class="comp-card ${cat==='KONVERSI'?'is-konv':''} ${hasVal?'filled':''}" data-comp-card="${x.id}">
-    <div>
-     <div class="comp-card-top"><span class="comp-seq">#${i+1}</span><span class="plu-highlight">PLU: ${esc(x.plu)}</span><span class="tag ${cat==='RAW'?'raw':'konversi'}">${esc(cat)}</span></div>
-     <div class="comp-name">${esc(x.nama)}</div>
-     <div class="comp-sub">Satuan: <b>${esc(x.satuan)}</b>${x.isiBersih!=null?` · Rasio Master PLU: 1 RAW = ${fmt(x.isiBersih)} ${esc(x.satuan)}`:""}</div>
-    </div>
-    <div class="comp-input-wrap">
-     <label for="comp-inp-${x.id}">Stok Komputer (${esc(x.satuan)})</label>
-     <div class="comp-input-row">
-      <input id="comp-inp-${x.id}" type="number" inputmode="decimal" step="any" autocomplete="off" placeholder="Ketik angka..." value="${x.komputer??""}" oninput="updateComputerValue(${x.id},this.value)">
-      <button type="button" id="minus-btn-${x.id}" class="minus-toggle-btn ${isM?'is-minus':''}" onclick="toggleComputerMinus(${x.id})">${isM?'− MINUS':'+/− Minus'}</button>
-     </div>
-    </div>
-   </div>`;
-  }).join("") || `<div class="empty">Tidak ada PLU kategori ${cat}.</div>`;
- }
+ renderComputerSearchToolbar("renderComputerCards");
+ renderComputerCards(cat);
  if($("auditActions")) $("auditActions").innerHTML = cat==="RAW"
-  ? '<button class="btn primary" onclick="setStage(\'computer_konversi\')">Lanjut ke Stok Komputer KONVERSI →</button>'
-  : '<button class="btn cancel" onclick="setStage(\'computer_raw\')">← Kembali</button><button class="btn primary" onclick="audit.combinedZone=\'GUDANG\';setStage(\'physical_all\')">Mulai Catat Fisik Gudang Dulu →</button>';
+  ? '<button class="btn primary" onclick="setStage(\'computer_konversi\');window.scrollTo({top:0,behavior:\'smooth\'})">Lanjut ke Stok Komputer KONVERSI →</button>'
+  : '<button class="btn cancel" onclick="setStage(\'computer_raw\');window.scrollTo({top:0,behavior:\'smooth\'})">← Kembali</button><button class="btn primary" onclick="audit.combinedZone=\'GUDANG\';setStage(\'physical_all\');window.scrollTo({top:0,behavior:\'smooth\'})">Mulai Catat Fisik Gudang Dulu →</button>';
+}
+
+function renderComputerCards(forcedCat){
+ const cat = forcedCat || (audit?.status==="computer_konversi" ? "KONVERSI" : "RAW");
+ const q = compSearch.trim().toLowerCase();
+ const items = audit.items
+  .filter(x=>x.kategori===cat)
+  .map((x, idx)=>({x, origIdx: idx}))
+  .filter(({x})=>{
+   const hasVal = x.komputer!==null && Number.isFinite(Number(x.komputer));
+   if(compFilter==="UNFILLED" && hasVal) return false;
+   return !q || String(x.plu||"").toLowerCase().includes(q) || String(x.nama||"").toLowerCase().includes(q);
+  });
+ const body = $("auditTableBody");
+ if(!body) return;
+ body.className = "comp-cards";
+ body.innerHTML = items.map(({x, origIdx})=>{
+  const hasVal = x.komputer!==null && Number.isFinite(Number(x.komputer));
+  const isM = hasVal && Number(x.komputer)<0;
+  const ice = isIceItem(x);
+  return `<div class="comp-card ${cat==='KONVERSI'?'is-konv':''} ${hasVal?'filled':''}" data-comp-card="${x.id}">
+   <div>
+    <div class="comp-card-top"><span class="comp-seq">#${origIdx+1}</span><span class="plu-highlight">PLU: ${esc(x.plu)}</span><span class="tag ${cat==='RAW'?'raw':'konversi'}">${esc(cat)}</span>${ice?'<span class="tag ice-tag">🧊 Es Batu 10kg/5kg</span>':''}</div>
+    <div class="comp-name">${esc(x.nama)}</div>
+    <div class="comp-sub">Satuan: <b>${esc(x.satuan)}</b>${x.isiBersih!=null?` · Rasio Master PLU: 1 RAW = ${fmt(x.isiBersih)} ${esc(x.satuan)}${ice&&x.isiBersih5!=null?` (5kg = ${fmt(x.isiBersih5)} ${esc(x.satuan)})`:''}`:""}</div>
+   </div>
+   <div class="comp-input-wrap">
+    <label for="comp-inp-${x.id}">Stok Komputer (${esc(x.satuan)})</label>
+    <div class="comp-input-row">
+     <input id="comp-inp-${x.id}" type="number" inputmode="decimal" step="any" autocomplete="off" placeholder="Ketik angka..." value="${x.komputer??""}" oninput="updateComputerValue(${x.id},this.value)">
+     <button type="button" id="minus-btn-${x.id}" class="minus-toggle-btn ${isM?'is-minus':''}" onclick="toggleComputerMinus(${x.id})">${isM?'− MINUS':'+/− Minus'}</button>
+    </div>
+   </div>
+  </div>`;
+ }).join("") || `<div class="empty">Tidak ada PLU kategori ${cat} yang cocok.</div>`;
 }
 
 function buildPairedGroups(){
@@ -1950,8 +2171,16 @@ function buildPairedGroups(){
 }
 
 function calcConvNet(x){
- const q = Number(x.qtySegel)||0;
- const sealed = x.isiBersih!=null ? q*Number(x.isiBersih) : (Number(x.isiSegel)||0);
+ const q10 = Number(x.qtySegel)||0;
+ const q5 = isIceItem(x) ? (Number(x.qtySegel5)||0) : 0;
+ let sealed = 0;
+ if(isIceItem(x)){
+  const r10 = x.isiBersih!=null ? Number(x.isiBersih) : 0;
+  const r5 = x.isiBersih5!=null ? Number(x.isiBersih5) : (r10>0 ? r10/2 : 0);
+  sealed = (r10>0 || r5>0) ? (q10*r10 + q5*r5) : (Number(x.isiSegel)||0);
+ } else {
+  sealed = x.isiBersih!=null ? q10*Number(x.isiBersih) : (Number(x.isiSegel)||0);
+ }
  const gross = Number(x.fisikKotorTerbuka)||0;
  const openCount = x.jumlahTerbuka!==null&&x.jumlahTerbuka!==undefined ? (Number(x.jumlahTerbuka)||0) : (gross>0?1:0);
  const opened = openCount>0 ? Math.max(0, gross - (Number(x.berat)||0)*openCount) : 0;
@@ -1960,7 +2189,6 @@ function calcConvNet(x){
 
 function renderPhysicalAll(){
  const isWh = audit.combinedZone==="GUDANG";
- $("compTopNav")?.classList.add("hidden");
  if($("auditTableBody")) $("auditTableBody").className = "audit-list";
  if($("auditHeading")) $("auditHeading").textContent = isWh ? "Catat Fisik GUDANG (RAW)" : "Catat Fisik KABINET / BOOTH";
  const tb = $("auditToolbar");
@@ -1984,6 +2212,20 @@ function updateAuditValue(id, key, val){
  const x = audit.items.find(a=>a.id===id); if(!x) return;
  const n = Number(val);
  x[key] = val==="" ? null : (Number.isFinite(n)&&n>=0 ? n : null);
+ if(isIceItem(x) && x.kategori==="RAW"){
+  if(key==="gudangIce10" || key==="gudangIce5"){
+   const hasG = (x.gudangIce10!==null&&x.gudangIce10!==undefined) || (x.gudangIce5!==null&&x.gudangIce5!==undefined);
+   x.gudangRaw = hasG ? ((Number(x.gudangIce10)||0) + (Number(x.gudangIce5)||0)) : null;
+   const prevG = $("prev-ice-wh-"+id);
+   if(prevG) prevG.innerHTML = `Total Gudang: <b>${fmt(x.gudangRaw??0)} ${esc(x.satuan)}</b> (10kg: ${fmt(x.gudangIce10??0)} + 5kg: ${fmt(x.gudangIce5??0)})`;
+  }
+  if(key==="boothIce10" || key==="boothIce5"){
+   const hasB = (x.boothIce10!==null&&x.boothIce10!==undefined) || (x.boothIce5!==null&&x.boothIce5!==undefined);
+   x.boothRaw = hasB ? ((Number(x.boothIce10)||0) + (Number(x.boothIce5)||0)) : null;
+   const prevB = $("prev-ice-bt-"+id);
+   if(prevB) prevB.innerHTML = `Total Booth: <b>${fmt(x.boothRaw??0)} ${esc(x.satuan)}</b> (10kg: ${fmt(x.boothIce10??0)} + 5kg: ${fmt(x.boothIce5??0)})`;
+  }
+ }
  saveAudit(); renderFloatingBarContent();
  const gr = buildPairedGroups().find(g=>g.raw?.id===id||g.convs.some(c=>c.id===id));
  if(gr) document.querySelector(`[data-group-item="${gr.raw?gr.raw.id:gr.convs[0].id}"]`)?.classList.toggle("done",[gr.raw,...gr.convs].filter(Boolean).every(isItemPhysicalDone));
@@ -1993,15 +2235,25 @@ function updateConvSatset(id, key, val){
  if(!audit||isCompleted(audit)) return;
  const x = audit.items.find(a=>a.id===id); if(!x) return;
  if(val==="") x[key]=null;
- else { const n=Number(val); if(!Number.isFinite(n)||n<0) return; x[key]=(key==="qtySegel"||key==="jumlahTerbuka")?Math.floor(n):n; }
- if(key==="qtySegel" && x.isiBersih!=null && Number(x.isiBersih)>0) x.isiSegel=(Number(x.qtySegel)||0)*Number(x.isiBersih);
+ else { const n=Number(val); if(!Number.isFinite(n)||n<0) return; x[key]=(key==="qtySegel"||key==="qtySegel5"||key==="jumlahTerbuka")?Math.floor(n):n; }
+ if(key==="qtySegel" && !isIceItem(x) && x.isiBersih!=null && Number(x.isiBersih)>0) x.isiSegel=(Number(x.qtySegel)||0)*Number(x.isiBersih);
  saveAudit(); renderFloatingBarContent();
  const prev = $("prev-"+id);
  if(prev) prev.innerHTML = `Total: <b>${fmt(calcConvNet(x).total)} ${esc(x.satuan)}</b>`;
 }
 
-function setRawZero(id){ const x=audit.items.find(a=>a.id===id); if(!x)return; if(audit.combinedZone==="GUDANG")x.gudangRaw=0; else x.boothRaw=0; saveAudit(); renderFloatingBarContent(); renderPairedCards(); }
-function setConvZero(id){ const x=audit.items.find(a=>a.id===id); if(!x)return; Object.assign(x,{qtySegel:0,isiSegel:0,jumlahTerbuka:0,fisikKotorTerbuka:0,modeFisik:"KOSONG"}); saveAudit(); renderFloatingBarContent(); renderPairedCards(); }
+function setRawZero(id){
+ const x=audit.items.find(a=>a.id===id); if(!x)return;
+ if(audit.combinedZone==="GUDANG"){
+  x.gudangRaw=0;
+  if(isIceItem(x)){ x.gudangIce10=0; x.gudangIce5=0; }
+ } else {
+  x.boothRaw=0;
+  if(isIceItem(x)){ x.boothIce10=0; x.boothIce5=0; }
+ }
+ saveAudit(); renderFloatingBarContent(); renderPairedCards();
+}
+function setConvZero(id){ const x=audit.items.find(a=>a.id===id); if(!x)return; Object.assign(x,{qtySegel:0,qtySegel5:0,isiSegel:0,jumlahTerbuka:0,fisikKotorTerbuka:0,modeFisik:"KOSONG"}); saveAudit(); renderFloatingBarContent(); renderPairedCards(); }
 
 function renderPairedCards(){
  const isWh = audit.combinedZone==="GUDANG";
@@ -2021,20 +2273,57 @@ function renderPairedCards(){
   let rawHtml = "";
   if(g.raw){
    const r = g.raw;
-   rawHtml = isWh
-    ? `<div class="box-wh"><div class="box-title"><span>📦 GUDANG · RAW (${esc(r.satuan)})</span><button type="button" class="zero-btn" onclick="setRawZero(${r.id})">0</button></div><div class="field"><label>Jumlah Segel</label><input type="number" inputmode="decimal" min="0" step="any" placeholder="0" value="${r.gudangRaw??""}" oninput="updateAuditValue(${r.id},'gudangRaw',this.value)"></div></div>`
-    : `<div class="box-raw"><div class="box-title"><span>🏪 BOOTH · RAW (${esc(r.satuan)})</span><button type="button" class="zero-btn" onclick="setRawZero(${r.id})">0</button></div><div class="field"><label>Jumlah Utuh</label><input type="number" inputmode="decimal" min="0" step="any" placeholder="0" value="${r.boothRaw??""}" oninput="updateAuditValue(${r.id},'boothRaw',this.value)"></div></div>`;
+   const iceRaw = isIceItem(r);
+   if(isWh){
+    if(iceRaw){
+     const totG = (Number(r.gudangIce10)||0) + (Number(r.gudangIce5)||0);
+     rawHtml = `<div class="box-wh"><div class="box-title"><span>🧊 GUDANG · RAW ES BATU (${esc(r.satuan)})</span><button type="button" class="zero-btn" onclick="setRawZero(${r.id})">0</button></div>
+      <div class="satset-row">
+       <div class="field"><label>Sak Berat 10kg</label><input type="number" inputmode="decimal" min="0" step="any" placeholder="0" value="${r.gudangIce10??""}" oninput="updateAuditValue(${r.id},'gudangIce10',this.value)"></div>
+       <div class="field"><label>Sak Berat 5kg</label><input type="number" inputmode="decimal" min="0" step="any" placeholder="0" value="${r.gudangIce5??""}" oninput="updateAuditValue(${r.id},'gudangIce5',this.value)"></div>
+      </div>
+      <div class="calc-preview" id="prev-ice-wh-${r.id}">Total Gudang: <b>${fmt(totG)} ${esc(r.satuan)}</b> (10kg: ${fmt(r.gudangIce10??0)} + 5kg: ${fmt(r.gudangIce5??0)})</div>
+     </div>`;
+    } else {
+     rawHtml = `<div class="box-wh"><div class="box-title"><span>📦 GUDANG · RAW (${esc(r.satuan)})</span><button type="button" class="zero-btn" onclick="setRawZero(${r.id})">0</button></div><div class="field"><label>Jumlah Segel</label><input type="number" inputmode="decimal" min="0" step="any" placeholder="0" value="${r.gudangRaw??""}" oninput="updateAuditValue(${r.id},'gudangRaw',this.value)"></div></div>`;
+    }
+   } else {
+    if(iceRaw){
+     const totB = (Number(r.boothIce10)||0) + (Number(r.boothIce5)||0);
+     rawHtml = `<div class="box-raw"><div class="box-title"><span>🧊 BOOTH · RAW ES BATU (${esc(r.satuan)})</span><button type="button" class="zero-btn" onclick="setRawZero(${r.id})">0</button></div>
+      <div class="satset-row">
+       <div class="field"><label>Sak Berat 10kg</label><input type="number" inputmode="decimal" min="0" step="any" placeholder="0" value="${r.boothIce10??""}" oninput="updateAuditValue(${r.id},'boothIce10',this.value)"></div>
+       <div class="field"><label>Sak Berat 5kg</label><input type="number" inputmode="decimal" min="0" step="any" placeholder="0" value="${r.boothIce5??""}" oninput="updateAuditValue(${r.id},'boothIce5',this.value)"></div>
+      </div>
+      <div class="calc-preview" id="prev-ice-bt-${r.id}">Total Booth: <b>${fmt(totB)} ${esc(r.satuan)}</b> (10kg: ${fmt(r.boothIce10??0)} + 5kg: ${fmt(r.boothIce5??0)})</div>
+     </div>`;
+    } else {
+     rawHtml = `<div class="box-raw"><div class="box-title"><span>🏪 BOOTH · RAW (${esc(r.satuan)})</span><button type="button" class="zero-btn" onclick="setRawZero(${r.id})">0</button></div><div class="field"><label>Jumlah Utuh</label><input type="number" inputmode="decimal" min="0" step="any" placeholder="0" value="${r.boothRaw??""}" oninput="updateAuditValue(${r.id},'boothRaw',this.value)"></div></div>`;
+    }
+   }
   }
   const convHtml = isWh ? "" : g.convs.map(c=>{
+   const iceConv = isIceItem(c);
    const hasIsi = c.isiBersih!=null && Number(c.isiBersih)>0;
+   const r5Disp = c.isiBersih5!=null ? Number(c.isiBersih5) : (hasIsi ? Number(c.isiBersih)/2 : null);
    const calc = calcConvNet(c);
    const openDisp = c.jumlahTerbuka!==null&&c.jumlahTerbuka!==undefined ? c.jumlahTerbuka : (Number(c.fisikKotorTerbuka)>0?1:"");
+   if(iceConv){
+    return `<div class="box-konv"><div class="box-title"><span>🧊 BOOTH · KONVERSI ES BATU (${esc(c.satuan)})</span><button type="button" class="zero-btn" onclick="setConvZero(${c.id})">0</button></div>
+     <div class="satset-row">
+      <div class="field"><label>Sak 10kg ${hasIsi?`(× ${fmt(c.isiBersih)} ${esc(c.satuan)})`:''}</label><input type="number" inputmode="numeric" min="0" step="1" placeholder="0" value="${c.qtySegel??""}" oninput="updateConvSatset(${c.id},'qtySegel',this.value)"></div>
+      <div class="field"><label>Sak 5kg ${r5Disp!=null?`(× ${fmt(r5Disp)} ${esc(c.satuan)})`:''}</label><input type="number" inputmode="numeric" min="0" step="1" placeholder="0" value="${c.qtySegel5??""}" oninput="updateConvSatset(${c.id},'qtySegel5',this.value)"></div>
+     </div>
+     <div class="satset-row triple"><div class="field"><label>Sisa Terbuka (${esc(c.satuan)})</label><input type="number" inputmode="decimal" min="0" step="any" placeholder="0" value="${c.fisikKotorTerbuka??""}" oninput="updateConvSatset(${c.id},'fisikKotorTerbuka',this.value)"></div><div class="field open-qty-col"><label>Jml Bin Terbuka</label><input type="number" inputmode="numeric" min="0" step="1" placeholder="1" value="${openDisp}" oninput="updateConvSatset(${c.id},'jumlahTerbuka',this.value)"></div></div>
+     <div class="calc-preview" id="prev-${c.id}">Total: <b>${fmt(calc.total)} ${esc(c.satuan)}</b></div></div>`;
+   }
    return `<div class="box-konv"><div class="box-title"><span>⚡ BOOTH · KONVERSI (${esc(c.satuan)})</span><button type="button" class="zero-btn" onclick="setConvZero(${c.id})">0</button></div>
     <div class="satset-row ${hasIsi?'single':''}"><div class="field"><label>${hasIsi?`Wadah Segel (× ${fmt(c.isiBersih)} ${esc(c.satuan)})`:"Wadah Segel"}</label><input type="number" inputmode="numeric" min="0" step="1" placeholder="0" value="${c.qtySegel??""}" oninput="updateConvSatset(${c.id},'qtySegel',this.value)"></div>${!hasIsi?`<div class="field"><label>Total Isi Segel</label><input type="number" inputmode="decimal" min="0" step="any" placeholder="0" value="${c.isiSegel??""}" oninput="updateConvSatset(${c.id},'isiSegel',this.value)"></div>`:""}</div>
     <div class="satset-row triple"><div class="field"><label>Berat Kotor Terbuka</label><input type="number" inputmode="decimal" min="0" step="any" placeholder="0" value="${c.fisikKotorTerbuka??""}" oninput="updateConvSatset(${c.id},'fisikKotorTerbuka',this.value)"></div><div class="field open-qty-col"><label>Jml Wadah Terbuka</label><input type="number" inputmode="numeric" min="0" step="1" placeholder="1" value="${openDisp}" oninput="updateConvSatset(${c.id},'jumlahTerbuka',this.value)"></div></div>
     <div class="calc-preview" id="prev-${c.id}">Total: <b>${fmt(calc.total)} ${esc(c.satuan)}</b></div></div>`;
   }).join("");
-  return `<div class="paired-card ${done?'done':''}" data-group-item="${mainId}"><div class="paired-header"><div><div class="paired-title">${idx+1}. ${esc(g.title)}</div><div class="paired-sub">${g.raw?`<span class="tag raw">RAW: ${esc(g.raw.plu)}</span>`:""}</div></div></div><div class="paired-grid">${rawHtml}${convHtml}</div></div>`;
+  const anyIce = [g.raw,...g.convs].filter(Boolean).some(isIceItem);
+  return `<div class="paired-card ${done?'done':''}" data-group-item="${mainId}"><div class="paired-header"><div><div class="paired-title">${idx+1}. ${esc(g.title)}</div><div class="paired-sub">${g.raw?`<span class="tag raw">RAW: ${esc(g.raw.plu)}</span>`:""}${anyIce?`<span class="tag ice-tag">🧊 Es Batu 10kg &amp; 5kg</span>`:""}</div></div></div><div class="paired-grid">${rawHtml}${convHtml}</div></div>`;
  }).join("");
 }
 
@@ -2047,8 +2336,8 @@ function collectUnfilled(){
    if(x.boothFisik===null||x.boothFisik===undefined) reasons.push("Fisik Booth");
    return reasons.length ? {plu:x.plu,nama:x.nama,kategori:x.kategori,reasons:reasons.join(", ")} : null;
   }
-  if(x.kategori==="RAW"&&(x.gudangRaw===null||x.gudangRaw===undefined)) reasons.push("Fisik Gudang");
-  if(x.kategori==="RAW"?(x.boothRaw===null||x.boothRaw===undefined):!isConvBoothFilled(x)) reasons.push("Fisik Booth");
+  if(x.kategori==="RAW"&&!isRawWarehouseFilled(x)) reasons.push("Fisik Gudang");
+  if(x.kategori==="RAW"?!isRawBoothFilled(x):!isConvBoothFilled(x)) reasons.push("Fisik Booth");
   return reasons.length ? {plu:x.plu,nama:x.nama,kategori:x.kategori,reasons:reasons.join(", ")} : null;
  }).filter(Boolean);
 }
@@ -2070,8 +2359,20 @@ function applyZeroDefaults(){
    if(x.boothFisik===null||x.boothFisik===undefined) x.boothFisik=0;
    return;
   }
-  if(x.kategori==="RAW"){ if(x.gudangRaw==null)x.gudangRaw=0; if(x.boothRaw==null)x.boothRaw=0; }
-  else if(!isConvBoothFilled(x)){ Object.assign(x,{qtySegel:x.qtySegel??0,isiSegel:x.isiSegel??0,jumlahTerbuka:x.jumlahTerbuka??0,fisikKotorTerbuka:x.fisikKotorTerbuka??0,modeFisik:"KOSONG"}); }
+  if(x.kategori==="RAW"){
+   if(isIceItem(x)){
+    if(x.gudangIce10==null) x.gudangIce10=0;
+    if(x.gudangIce5==null) x.gudangIce5=0;
+    x.gudangRaw = (Number(x.gudangIce10)||0) + (Number(x.gudangIce5)||0);
+    if(x.boothIce10==null) x.boothIce10=0;
+    if(x.boothIce5==null) x.boothIce5=0;
+    x.boothRaw = (Number(x.boothIce10)||0) + (Number(x.boothIce5)||0);
+   } else {
+    if(x.gudangRaw==null)x.gudangRaw=0;
+    if(x.boothRaw==null)x.boothRaw=0;
+   }
+  }
+  else if(!isConvBoothFilled(x)){ Object.assign(x,{qtySegel:x.qtySegel??0,qtySegel5:x.qtySegel5??0,isiSegel:x.isiSegel??0,jumlahTerbuka:x.jumlahTerbuka??0,fisikKotorTerbuka:x.fisikKotorTerbuka??0,modeFisik:"KOSONG"}); }
  });
 }
 
@@ -2116,15 +2417,36 @@ function finishAudit(){
  } else {
   audit.items.forEach(x=>{
    const m = masterPLU.find(k=>(x.id!=null&&k.id!=null&&String(k.id)===String(x.id))||k.plu===x.plu);
-   if(m){ x.plu=m.plu; x.nama=m.nama; x.kategori=m.kategori; x.satuan=m.satuan; x.berat=(m.berat!=null&&m.berat!=="")?Number(m.berat):null; if(x.kategori==="KONVERSI"){ if(m.isiBersih!=null&&Number(m.isiBersih)>0)x.isiBersih=Number(m.isiBersih); if(m.rawLink)x.rawLink=m.rawLink; } }
+   if(m){
+    x.plu=m.plu; x.nama=m.nama; x.kategori=m.kategori; x.satuan=m.satuan; x.isIceCube=isIceItem(m);
+    x.berat=(m.berat!=null&&m.berat!=="")?Number(m.berat):null;
+    if(x.kategori==="KONVERSI"){
+     if(m.isiBersih!=null&&Number(m.isiBersih)>0) x.isiBersih=Number(m.isiBersih);
+     if(m.isiBersih5!=null&&Number(m.isiBersih5)>0) x.isiBersih5=Number(m.isiBersih5);
+     if(m.rawLink) x.rawLink=m.rawLink;
+    }
+   }
    if(x.komputer===null||!Number.isFinite(Number(x.komputer))) x.komputer=0;
    if(x.kategori==="RAW"){
-    x.gudangRaw=Number(x.gudangRaw)||0; x.boothRaw=Number(x.boothRaw)||0;
-    const tot=x.gudangRaw+x.boothRaw; x.fisikKotor=tot; x.fisikBersih=tot; x.modeFisik=`Gudang: ${fmt(x.gudangRaw)} + Booth: ${fmt(x.boothRaw)}`;
+    if(isIceItem(x)){
+     x.gudangIce10 = Number(x.gudangIce10)||0;
+     x.gudangIce5 = Number(x.gudangIce5)||0;
+     x.boothIce10 = Number(x.boothIce10)||0;
+     x.boothIce5 = Number(x.boothIce5)||0;
+     x.gudangRaw = x.gudangIce10 + x.gudangIce5;
+     x.boothRaw = x.boothIce10 + x.boothIce5;
+     x.modeFisik = `Gudang: ${fmt(x.gudangRaw)} (10kg:${fmt(x.gudangIce10)}, 5kg:${fmt(x.gudangIce5)}) + Booth: ${fmt(x.boothRaw)} (10kg:${fmt(x.boothIce10)}, 5kg:${fmt(x.boothIce5)})`;
+    } else {
+     x.gudangRaw=Number(x.gudangRaw)||0; x.boothRaw=Number(x.boothRaw)||0;
+     x.modeFisik=`Gudang: ${fmt(x.gudangRaw)} + Booth: ${fmt(x.boothRaw)}`;
+    }
+    x.gudangRawAsli=x.gudangRaw; x.boothRawAsli=x.boothRaw;
+    x.gudangRawAkhir=x.gudangRaw; x.boothRawAkhir=x.boothRaw;
+    const tot=x.gudangRaw+x.boothRaw; x.fisikKotor=tot; x.fisikBersih=tot;
    } else {
-    const calc=calcConvNet(x); x.qtySegel=Number(x.qtySegel)||0; x.isiSegel=calc.sealed; x.jumlahTerbuka=calc.openCount; x.fisikKotorTerbuka=Number(x.fisikKotorTerbuka)||0;
-    x.fisikBersih=calc.total; x.fisikKotor=calc.sealed+x.fisikKotorTerbuka;
-    x.modeFisik = (x.qtySegel>0&&calc.openCount>0)?"BOOTH CAMPURAN":x.qtySegel>0?"BOOTH SEGEL":calc.openCount>0?"BOOTH TERBUKA":"KOSONG";
+    const calc=calcConvNet(x); x.qtySegel=Number(x.qtySegel)||0; x.qtySegel5=Number(x.qtySegel5)||0; x.isiSegel=calc.sealed; x.jumlahTerbuka=calc.openCount; x.fisikKotorTerbuka=Number(x.fisikKotorTerbuka)||0;
+    x.fisikBersih=calc.total; x.boothKonvAkhir=calc.total; x.fisikKotor=calc.sealed+x.fisikKotorTerbuka;
+    x.modeFisik = ((x.qtySegel>0||x.qtySegel5>0)&&calc.openCount>0)?"BOOTH CAMPURAN":(x.qtySegel>0||x.qtySegel5>0)?"BOOTH SEGEL":calc.openCount>0?"BOOTH TERBUKA":"KOSONG";
    }
    x.fisikBersihAsli=x.fisikBersih;
    x.selisihAsli=Math.round((x.fisikBersihAsli-Number(x.komputer))*1000)/1000;
@@ -2145,7 +2467,7 @@ function finishAudit(){
  saveAudit(); renderAudit(); window.scrollTo({top:0,behavior:"smooth"});
 }
 
-// SMART KOMPAIR + SKENARIO 5 + EVALUASI PASCA-KOMPAIR PENANDA (X) & PENEMPATAN BOOTH
+// SMART KOMPAIR (SKENARIO 1 - 5 DETAIL & KETAT) + SUMBER AMBIL & PENATAAN FISIK GUDANG/BOOTH
 function resolvePairRatio(conv, isDone){
  const d = Number(conv?.isiBersih);
  if(Number.isFinite(d)&&d>0) return d;
@@ -2159,6 +2481,27 @@ function findLinkedRaws(conv, rawItems, isDone){
  if(matched.length) return matched;
  const ck = normKey(conv?.nama);
  return ck ? rawItems.filter(r=>{ const rk=normKey(r.nama); return rk&&(rk===ck||rk.includes(ck)||ck.includes(rk)); }) : [];
+}
+
+function formatConvPlusEquivalent(convDiff, ratio, satuan){
+ const diff = Math.max(0, Number(convDiff) || 0);
+ if(!ratio || ratio <= 0) return `Plus ${fmt(diff)} ${satuan}`;
+ const units = Math.floor((diff + 1e-9) / ratio);
+ const rem = Math.round((diff - units * ratio) * 1000) / 1000;
+ if(units > 0 && rem > 0) return `Plus ${fmt(diff)} ${satuan} (Plus ${units} + sisa ${fmt(rem)} ${satuan})`;
+ if(units > 0) return `Plus ${fmt(diff)} ${satuan} (Plus ${units})`;
+ return `Plus ${fmt(diff)} ${satuan} (kurang dari 1 rasio ${fmt(ratio)} ${satuan})`;
+}
+
+function computeRawTakeBreakdown(raw, unitsToTake){
+ const bAwal = Number(raw.boothRawAsli ?? raw.boothRaw) || 0;
+ const gAwal = Number(raw.gudangRawAsli ?? raw.gudangRaw) || 0;
+ const need = Math.max(0, Number(unitsToTake) || 0);
+ const fromBooth = Math.min(bAwal, need);
+ const remNeed = Math.max(0, Math.round((need - fromBooth) * 1000) / 1000);
+ const fromGudang = Math.min(gAwal, remNeed);
+ const unallocated = Math.max(0, Math.round((remNeed - fromGudang) * 1000) / 1000);
+ return { bAwal, gAwal, fromBooth, fromGudang, unallocated };
 }
 
 function evaluatePostKompairBoothPlacement(report){
@@ -2186,7 +2529,7 @@ function evaluatePostKompairBoothPlacement(report){
 
   const usedForUnits = Math.round(unitCount * ratio * 1000) / 1000;
   const keepBuffer = Math.round((finalConvDiff - usedForUnits) * 1000) / 1000;
-  const rawNames = linkedRaws.map(r=>`${r.nama} (PLU ${r.plu}, Akhir: ${fmtSigned(Number(r.selisih)||0)})`).join(", ");
+  const rawNames = linkedRaws.map(r=>`${r.nama} (RAW PLU ${r.plu}, Akhir: ${fmtSigned(Number(r.selisih)||0)})`).join(", ");
 
   convBadgeMap.set(conv.id, unitCount);
   alerts.push({
@@ -2198,6 +2541,51 @@ function evaluatePostKompairBoothPlacement(report){
  return { convBadgeMap, alerts };
 }
 
+function buildPhysicalMoveInstructions(report){
+ if(isSpecialAuditMode(report?.lokasi)) return [];
+ const {plans} = evaluateSmartKompair(report||{});
+ const appliedPlans = plans.filter(p => p.isApplied);
+ const sourcePlans = appliedPlans.length ? appliedPlans : plans;
+ if(!sourcePlans.length) return [];
+
+ return sourcePlans.map(p=>{
+  if(p.scenario === 2){
+   const units = Math.abs(Number(p.rawDelta) || 0);
+   const take = computeRawTakeBreakdown(p.raw, units);
+   const takeParts = [];
+   if(take.fromBooth > 0) takeParts.push(`${fmt(take.fromBooth)} ${p.raw.satuan} dari Booth`);
+   if(take.fromGudang > 0) takeParts.push(`${fmt(take.fromGudang)} ${p.raw.satuan} dari Gudang`);
+   if(take.unallocated > 0) takeParts.push(`sisa ${fmt(take.unallocated)} ${p.raw.satuan} belum terpetakan di fisik`);
+   const takeText = takeParts.length ? takeParts.join(" + ") : `0 ${p.raw.satuan}`;
+   return {
+    id: p.key,
+    isApplied: p.isApplied,
+    badge: p.isApplied ? "DITERAPKAN · SKENARIO 2" : "RENCANA · SKENARIO 2",
+    title: `[RAW] ${p.raw.nama} (PLU ${p.raw.plu}) → [KONVERSI] ${p.conv.nama} (PLU ${p.conv.plu})`,
+    steps: [
+     `Sumber pengambilan stok [RAW] (${fmt(units)} ${p.raw.satuan}): ambil ${takeText} (stok awal tercatat: Gudang ${fmt(take.gAwal)}, Booth ${fmt(take.bAwal)}).`,
+     `Penataan ulang: pindahkan/tetapkan ${fmt(units)} ${p.raw.satuan} tersebut di area BOOTH sebagai stok [KONVERSI] (+${fmt(p.convDelta)} ${p.conv.satuan}), sehingga stok fisik [RAW] menjadi ${fmt(Math.max(0, take.gAwal - take.fromGudang + take.bAwal - take.fromBooth))} (Gudang: ${fmt(Math.max(0, take.gAwal - take.fromGudang))}, Booth: ${fmt(Math.max(0, take.bAwal - take.fromBooth))}).`
+    ]
+   };
+  }
+
+  const units = Math.abs(Number(p.rawDelta) || 0);
+  const convVol = Math.abs(Number(p.convDelta) || 0);
+  const gAwal = Number(p.raw.gudangRawAsli ?? p.raw.gudangRaw) || 0;
+  const bAwal = Number(p.raw.boothRawAsli ?? p.raw.boothRaw) || 0;
+  return {
+   id: p.key,
+   isApplied: p.isApplied,
+   badge: p.isApplied ? "DITERAPKAN · SKENARIO 4" : "RENCANA · SKENARIO 4",
+   title: `[KONVERSI] ${p.conv.nama} (PLU ${p.conv.plu}) → [RAW] ${p.raw.nama} (PLU ${p.raw.plu})`,
+   steps: [
+    `Sumber penarikan kelebihan [KONVERSI] di BOOTH: ${fmt(convVol)} ${p.conv.satuan} (setara ${fmt(units)} unit [RAW] dengan rasio 1 RAW = ${fmt(p.ratio)} ${p.conv.satuan}) ditarik untuk menutup minus [RAW] (${fmtSigned(p.rawDiffAwal)}).`,
+    `Penataan ulang: cek fisik/wadah setara ${fmt(units)} unit di BOOTH; jika ada kemasan utuh yang sebelumnya tercatat di Booth/[KONVERSI], pindahkan kembali ke rak GUDANG (posisi fisik [RAW] awal: Gudang ${fmt(gAwal)}, Booth ${fmt(bAwal)}; setelah kompair: Gudang ${fmt(gAwal + units)}, Booth ${fmt(bAwal)}).`
+   ]
+  };
+ });
+}
+
 function evaluateSmartKompair(report){
  if(isSpecialAuditMode(report?.lokasi)){
   const items = report?.items || [];
@@ -2207,11 +2595,11 @@ function evaluateSmartKompair(report){
   }));
   const specialMinusNotes = items.filter(x => (baseDiff.get(x.id)||0) < 0).map(x => ({
    kind: "SPECIAL_MINUS",
-   badgeText: `Minus ${x.kategori}`,
-   title: `${x.nama} (${x.kategori} PLU ${x.plu})`,
+   badgeText: `Minus · ${getItemKindLabel(x)}`,
+   title: `[${getItemKindLabel(x)}] ${x.nama} (PLU ${x.plu})`,
    detail: `Stok komputer ${fmt(x.komputer)}, fisik akhir ${fmt(x.fisikBersih)}, selisih minus ${fmt(Math.abs(baseDiff.get(x.id)||0))}.`
   }));
-  return { plans:[], scenario5Alerts:[], specialMinusNotes, baseDiff };
+  return { plans:[], scenario5Alerts:[], scenario5PlusItems:[], specialMinusNotes, baseDiff };
  }
 
  const items = report?.items||[];
@@ -2224,7 +2612,8 @@ function evaluateSmartKompair(report){
  }));
  const simDiff = new Map(baseDiff);
  const applied = new Set(report.appliedKeys||[]);
- const plans=[], scenario5Alerts=[], specialMinusNotes=[], pairedIds=new Set();
+ const plans=[], scenario5Alerts=[], scenario5PlusItems=[], specialMinusNotes=[], pairedIds=new Set();
+ const seenS5PlusPairs = new Set();
 
  convItems.forEach(conv=>{
   const linked = findLinkedRaws(conv,rawItems,isDone);
@@ -2236,69 +2625,186 @@ function evaluateSmartKompair(report){
 
   targets.forEach(raw=>{
    const rDiff = baseDiff.get(raw.id)||0, rKomp = Number(raw.komputer)||0;
-   const isS5 = rKomp===0 && cKomp<0 && cFisik>0;
-   if(rDiff===0 && cDiff===0 && !isS5) return;
+   const rFisik = (raw.fisikBersihAsli!=null)?Number(raw.fisikBersihAsli):(Number(raw.fisikBersih)||0);
+   const isS5Ban = rKomp===0 && cKomp<0 && cFisik>0;
+   if(rDiff===0 && cDiff===0 && !isS5Ban) return;
    pairedIds.add(raw.id); pairedIds.add(conv.id);
 
-   if(isS5){
+   if(isS5Ban){
     scenario5Alerts.push({
-     title:`${conv.nama} (Konv PLU ${conv.plu}) · RAW: ${raw.nama} (PLU ${raw.plu})`,
-     infoText:`Stok komputer RAW = 0 dan stok komputer Konversi minus (${fmt(cKomp)} ${conv.satuan}), sedangkan stok fisik Konversi ada (${fmt(cFisik)} ${conv.satuan}) sehingga barang ngeplus (${fmtSigned(cDiff)} ${conv.satuan}) dan kuantitas komputer minus.`,
+     title:`[KONVERSI] ${conv.nama} (PLU ${conv.plu}) · [RAW] ${raw.nama} (PLU ${raw.plu})`,
+     infoText:`Stok komputer [RAW] = 0 dan stok komputer [KONVERSI] minus (${fmt(cKomp)} ${conv.satuan}), sedangkan stok fisik [KONVERSI] ada (${fmt(cFisik)} ${conv.satuan}) sehingga barang ngeplus (${fmtSigned(cDiff)} ${conv.satuan}) dan kuantitas komputer minus.`,
      banText:"DILARANG MENJUAL BARANG YANG ADA BAHAN BAKU SEPERTI INI."
     });
     return;
    }
-   if(rDiff<0 && cDiff<0){
-    specialMinusNotes.push({kind:"BOTH_MINUS",badgeText:"Skenario 2 · Tanpa Notif Kompair",title:`${raw.nama} — RAW (PLU ${raw.plu}) & Konversi (PLU ${conv.plu}) Sama-Sama Minus`,detail:`Kedua stok minus sehingga tidak dikompair: Minus RAW ${fmt(Math.abs(rDiff))} ${raw.satuan} dan Konversinya Minus ${fmt(Math.abs(cDiff))} ${conv.satuan}${ratio?` (Patokan Rasio: 1 ${raw.satuan} RAW = ${fmt(ratio)} ${conv.satuan} Konversi)`:""}.`});
-    return;
-   }
-   if(!ratio||ratio<=0){
-    if(rDiff<0||cDiff<0) specialMinusNotes.push({kind:"NO_RATIO",badgeText:"Rasio Kosong",title:`${raw.nama} (PLU ${raw.plu}) ↔ ${conv.nama} (PLU ${conv.plu})`,detail:`Selisih awal RAW: ${fmtSigned(rDiff)} ${raw.satuan}, Konversi: ${fmtSigned(cDiff)} ${conv.satuan}. Isi "Isi Bersih per Kemasan Segel" untuk mengaktifkan kompair.`});
-    return;
-   }
 
-   const key = `PAIR_${raw.id}_${conv.id}`;
-   const curR = simDiff.get(raw.id)??rDiff, curC = simDiff.get(conv.id)??cDiff;
-   const isApp = applied.has(key);
-   let rawDelta=0, convDelta=0, scen=4, scenCls="scen-4", scenLbl="SKENARIO 4: RAW PLUS + KONVERSI PLUS", note="";
-
-   if(rDiff<0 && cDiff>0){
-    const need=Math.abs(rDiff), reqC=Math.round(need*ratio*1000)/1000, avail=Math.max(0,curC);
-    const closed = avail>=reqC ? need : Math.min(need,Math.floor(avail/ratio));
-    const usedC = Math.round(closed*ratio*1000)/1000;
-    if(closed<need) note=` Kelebihan konversi (+${fmt(avail)} ${conv.satuan}) hanya menutup ${fmt(closed)} ${raw.satuan} RAW (${fmt(usedC)} ${conv.satuan}).`;
-    rawDelta=closed; convDelta=-usedC; scen=1; scenCls="scen-1"; scenLbl="SKENARIO 1: RAW MINUS + KONVERSI PLUS";
-   } else if(rDiff>0 && cDiff<0){
-    const ex=Math.max(0,curR); rawDelta=-ex; convDelta=Math.round(ex*ratio*1000)/1000; scen=3; scenCls="scen-3"; scenLbl="SKENARIO 3: RAW PLUS + KONVERSI MINUS";
-   } else if(rDiff>0){
-    const ex=Math.max(0,curR); rawDelta=-ex; convDelta=Math.round(ex*ratio*1000)/1000;
-    if(cDiff===0){ scen=5; scenCls="scen-5"; scenLbl="KONVERSI KELEBIHAN RAW KE KONVERSI"; }
-   } else if(rDiff<0){
-    specialMinusNotes.push({kind:"SINGLE_RAW_MINUS",badgeText:"Minus RAW (Konversi Tidak Plus)",title:`${raw.nama} (RAW PLU ${raw.plu})`,detail:`RAW minus ${fmt(Math.abs(rDiff))} ${raw.satuan}, sedangkan Konversi (${conv.nama}) selisih 0.`});
-    return;
-   } else {
-    specialMinusNotes.push({kind:"SINGLE_CONV_MINUS",badgeText:"Minus Konversi (RAW Pas)",title:`${conv.nama} (Konversi PLU ${conv.plu})`,detail:`Konversi minus ${fmt(Math.abs(cDiff))} ${conv.satuan}, sedangkan stok RAW (${raw.nama}) sudah sesuai komputer (0).`});
+   if(rDiff > 0 && cDiff > 0){
+    const pairKey5 = `${raw.id}_${conv.id}`;
+    if(!seenS5PlusPairs.has(pairKey5)){
+     seenS5PlusPairs.add(pairKey5);
+     const convPlusText = formatConvPlusEquivalent(cDiff, ratio, conv.satuan);
+     scenario5PlusItems.push({
+      title: `[RAW] ${raw.nama} (PLU ${raw.plu}) ↔ [KONVERSI] ${conv.nama} (PLU ${conv.plu})`,
+      rawPlusText: `[RAW] Plus ${fmtSigned(rDiff)} ${raw.satuan} (Komputer ${fmt(rKomp)} · Fisik ${fmt(rFisik)})`,
+      convPlusText: `[KONVERSI] ${convPlusText} (Komputer ${fmt(cKomp)} · Fisik ${fmt(cFisik)})`,
+      ratioText: ratio ? `Rasio: 1 ${raw.satuan} [RAW] = ${fmt(ratio)} ${conv.satuan} [KONVERSI]` : "Rasio belum diset"
+     });
+    }
     return;
    }
 
-   const finalR = Math.round((curR+rawDelta)*1000)/1000;
-   const finalC = Math.round((curC+convDelta)*1000)/1000;
-   plans.push({
-    key,scenario:scen,scenarioClass:scenCls,scenarioLabel:scenLbl,raw,conv,ratio,
-    rawDiffAwal:rDiff,convDiffAwal:cDiff,rawDelta,convDelta,finalRawDiff:finalR,finalConvDiff:finalC,isApplied:isApp,
-    summaryText:`RAW ${fmtSigned(rDiff)} ${raw.satuan} & Konversi ${fmtSigned(cDiff)} ${conv.satuan} (Rasio 1 RAW = ${fmt(ratio)} ${conv.satuan}) → RAW ${fmtSigned(rawDelta)} ${raw.satuan} (${finalR===0?"0 (AMAN)":fmtSigned(finalR)}), Konversi ${fmtSigned(convDelta)} ${conv.satuan} (${fmtSigned(finalC)}).${note}`
-   });
-   if(isApp){ simDiff.set(raw.id,finalR); simDiff.set(conv.id,finalC); }
-   if(isApp && finalR<0) specialMinusNotes.push({kind:"AFTER_COMP_RAW_MINUS",badgeText:"Sisa Minus RAW Setelah Kompair",title:`${raw.nama} (RAW PLU ${raw.plu})`,detail:`Setelah dikompair maksimal, stok RAW masih minus ${fmt(Math.abs(finalR))} ${raw.satuan}.`});
-   const chkC = isApp ? finalC : Math.round((cDiff+rDiff*ratio)*1000)/1000;
-   if((scen===3||isApp) && chkC<0) specialMinusNotes.push({kind:"AFTER_COMP_CONV_MINUS",badgeText:"Item Minus Konversi (Setelah Kompair)",title:`${conv.nama} (Konversi PLU ${conv.plu})`,detail:`Setelah dikompair, stok Konversi masih minus ${fmt(Math.abs(chkC))} ${conv.satuan}.`});
+   if(rDiff < 0 && cDiff < 0){
+    specialMinusNotes.push({
+     kind:"BOTH_MINUS",
+     badgeText:"Skenario 2 · Tidak Perlu Kompair",
+     title:`[RAW] & [KONVERSI] ${raw.nama} (RAW PLU ${raw.plu} & KONVERSI PLU ${conv.plu}) Sama-Sama Minus`,
+     detail:`Kedua stok minus sehingga tidak dikompair: Minus [RAW] ${fmt(Math.abs(rDiff))} ${raw.satuan} dan [KONVERSI]-nya Minus ${fmt(Math.abs(cDiff))} ${conv.satuan}${ratio?` (Patokan Rasio: 1 ${raw.satuan} [RAW] = ${fmt(ratio)} ${conv.satuan} [KONVERSI])`:""}.`
+    });
+    return;
+   }
+
+   if(rDiff === 0 && cDiff < 0){
+    specialMinusNotes.push({
+     kind:"SINGLE_CONV_MINUS",
+     badgeText:"Skenario 1 · Tidak Perlu Kompair",
+     title:`[KONVERSI] ${conv.nama} (PLU ${conv.plu})`,
+     detail:`Stok [RAW] (${raw.nama}, PLU ${raw.plu}) aman/klop (0), sehingga selisih murni pada [KONVERSI] yang minus ${fmt(Math.abs(cDiff))} ${conv.satuan}.`
+    });
+    return;
+   }
+
+   if(rDiff < 0 && cDiff === 0){
+    specialMinusNotes.push({
+     kind:"SINGLE_RAW_MINUS",
+     badgeText:"Skenario 3 · Tidak Perlu Kompair",
+     title:`[RAW] ${raw.nama} (PLU ${raw.plu})`,
+     detail:`Stok [KONVERSI] (${conv.nama}, PLU ${conv.plu}) aman/klop (0), sehingga selisih murni pada [RAW] yang minus ${fmt(Math.abs(rDiff))} ${raw.satuan}.`
+    });
+    return;
+   }
+
+   if(!ratio || ratio <= 0){
+    specialMinusNotes.push({
+     kind:"NO_RATIO",
+     badgeText:"Rasio Kosong",
+     title:`[RAW] ${raw.nama} (PLU ${raw.plu}) ↔ [KONVERSI] ${conv.nama} (PLU ${conv.plu})`,
+     detail:`Selisih awal [RAW]: ${fmtSigned(rDiff)} ${raw.satuan}, [KONVERSI]: ${fmtSigned(cDiff)} ${conv.satuan}. Isi "Isi Bersih per Kemasan Segel" untuk mengaktifkan kompair.`
+    });
+    return;
+   }
+
+   if(rDiff < 0 && cDiff > 0){
+    const curR = simDiff.get(raw.id) ?? rDiff;
+    const curC = simDiff.get(conv.id) ?? cDiff;
+    const needRaw = Math.abs(curR);
+    const maxUnitsByConv = Math.floor((Math.max(0, curC) + 1e-9) / ratio);
+    const closedUnits = Math.min(needRaw, maxUnitsByConv);
+
+    if(closedUnits <= 0){
+     specialMinusNotes.push({
+      kind:"SCEN4_INSUFFICIENT_CONV",
+      badgeText:"Skenario 4 · Belum Cukup 1 RAW",
+      title:`[RAW] ${raw.nama} (PLU ${raw.plu}) ↔ [KONVERSI] ${conv.nama} (PLU ${conv.plu})`,
+      detail:`[RAW] minus ${fmt(Math.abs(rDiff))} ${raw.satuan}, [KONVERSI] plus +${fmt(cDiff)} ${conv.satuan}. Kelebihan fisik [KONVERSI] belum mencukupi 1 satuan [RAW] (butuh minimal ${fmt(ratio)} ${conv.satuan}), sehingga tidak dikompair.`
+     });
+     return;
+    }
+
+    const key = `PAIR_${raw.id}_${conv.id}`;
+    const isApp = applied.has(key);
+    const usedC = Math.round(closedUnits * ratio * 1000) / 1000;
+    const rawDelta = closedUnits;
+    const convDelta = -usedC;
+    const finalR = Math.round((curR + rawDelta) * 1000) / 1000;
+    const finalC = Math.round((curC + convDelta) * 1000) / 1000;
+    const remNote = closedUnits < needRaw
+     ? ` Kelebihan [KONVERSI] hanya cukup untuk menutup ${fmt(closedUnits)} ${raw.satuan} [RAW] (sisa minus [RAW] ${fmt(Math.abs(finalR))} ${raw.satuan}).`
+     : ` Fisik [KONVERSI] berkurang ${fmt(usedC)} ${conv.satuan} sehingga klop (selisih [KONVERSI] menjadi ${fmtSigned(finalC)} ${conv.satuan}) dan [RAW] menjadi ${finalR===0?"0 (AMAN)":fmtSigned(finalR)}.`;
+
+    plans.push({
+     key,
+     scenario: 4,
+     scenarioClass: "scen-4",
+     scenarioLabel: "SKENARIO 4: KONVERSI → RAW",
+     raw, conv, ratio,
+     rawDiffAwal: rDiff, convDiffAwal: cDiff,
+     rawDelta, convDelta,
+     finalRawDiff: finalR, finalConvDiff: finalC,
+     isApplied: isApp,
+     summaryText: `[RAW] ${fmtSigned(rDiff)} ${raw.satuan} & [KONVERSI] ${fmtSigned(cDiff)} ${conv.satuan} (1 RAW = ${fmt(ratio)} ${conv.satuan}) → Kompair ${fmt(closedUnits)} RAW: [RAW] ${fmtSigned(rawDelta)} ${raw.satuan} (${finalR===0?"0 KLOP":fmtSigned(finalR)}), [KONVERSI] ${fmtSigned(convDelta)} ${conv.satuan}.${remNote}`
+    });
+
+    if(isApp){
+     simDiff.set(raw.id, finalR);
+     simDiff.set(conv.id, finalC);
+     if(finalR < 0){
+      specialMinusNotes.push({
+       kind:"AFTER_COMP_RAW_MINUS",
+       badgeText:"Sisa Minus RAW Setelah Kompair",
+       title:`[RAW] ${raw.nama} (PLU ${raw.plu})`,
+       detail:`Setelah dikompair maksimal dengan [KONVERSI], stok [RAW] masih minus ${fmt(Math.abs(finalR))} ${raw.satuan}.`
+      });
+     }
+    }
+    return;
+   }
+
+   if(rDiff > 0 && cDiff < 0){
+    const curR = simDiff.get(raw.id) ?? rDiff;
+    const curC = simDiff.get(conv.id) ?? cDiff;
+    if(curR <= 0) return;
+
+    const key = `PAIR_${raw.id}_${conv.id}`;
+    const isApp = applied.has(key);
+    const exRaw = Math.round(curR * 1000) / 1000;
+    const rawDelta = -exRaw;
+    const convDelta = Math.round(exRaw * ratio * 1000) / 1000;
+    const finalR = Math.round((curR + rawDelta) * 1000) / 1000;
+    const finalC = Math.round((curC + convDelta) * 1000) / 1000;
+
+    let convOutcomeNote = "";
+    if(finalC === 0){
+     convOutcomeNote = ` [KONVERSI] pas menutupi minus dan menjadi 0 (AMAN).`;
+    } else if(finalC < 0){
+     convOutcomeNote = ` Surplus [RAW] habis untuk menutupi [KONVERSI]; sisa minus [KONVERSI] ${fmt(Math.abs(finalC))} ${conv.satuan}.`;
+    } else {
+     convOutcomeNote = ` Surplus [RAW] menutupi minus [KONVERSI] dan menyisakan selisih [KONVERSI] +${fmt(finalC)} ${conv.satuan} ([RAW] tetap 0 / tidak boleh lebih).`;
+    }
+
+    plans.push({
+     key,
+     scenario: 2,
+     scenarioClass: "scen-3",
+     scenarioLabel: "SKENARIO 2: RAW PLUS → KONVERSI MINUS (RAW WAJIB 0)",
+     raw, conv, ratio,
+     rawDiffAwal: rDiff, convDiffAwal: cDiff,
+     rawDelta, convDelta,
+     finalRawDiff: finalR, finalConvDiff: finalC,
+     isApplied: isApp,
+     summaryText: `[RAW] ${fmtSigned(rDiff)} ${raw.satuan} & [KONVERSI] ${fmtSigned(cDiff)} ${conv.satuan} (1 RAW = ${fmt(ratio)} ${conv.satuan}) → [RAW] dikompair ${fmtSigned(rawDelta)} ${raw.satuan} sehingga [RAW] = 0 (tidak kurang & tidak lebih), [KONVERSI] bertambah ${fmtSigned(convDelta)} ${conv.satuan}.${convOutcomeNote}`
+    });
+
+    if(isApp){
+     simDiff.set(raw.id, finalR);
+     simDiff.set(conv.id, finalC);
+     if(finalC < 0){
+      specialMinusNotes.push({
+       kind:"AFTER_COMP_CONV_MINUS",
+       badgeText:"Sisa Minus Konversi Setelah Kompair",
+       title:`[KONVERSI] ${conv.nama} (PLU ${conv.plu})`,
+       detail:`Setelah dikompair dengan seluruh surplus [RAW] (${raw.nama}), stok [KONVERSI] masih minus ${fmt(Math.abs(finalC))} ${conv.satuan}.`
+      });
+     }
+    }
+   }
   });
  });
 
  items.forEach(x=>{
-  if((baseDiff.get(x.id)||0)<0 && !pairedIds.has(x.id)) specialMinusNotes.push({kind:"UNPAIRED_MINUS",badgeText:`Minus ${x.kategori}`,title:`${x.nama} (${x.kategori} PLU ${x.plu})`,detail:`Item mengalami minus ${fmt(Math.abs(baseDiff.get(x.id)))} ${x.satuan} dan belum memiliki tautan pasangan kompair.`});
+  if((baseDiff.get(x.id)||0)<0 && !pairedIds.has(x.id)) specialMinusNotes.push({kind:"UNPAIRED_MINUS",badgeText:`Minus · ${getItemKindLabel(x)}`,title:`[${getItemKindLabel(x)}] ${x.nama} (PLU ${x.plu})`,detail:`Item [${getItemKindLabel(x)}] mengalami minus ${fmt(Math.abs(baseDiff.get(x.id)))} ${x.satuan} dan belum memiliki tautan pasangan kompair.`});
  });
- return {plans,scenario5Alerts,specialMinusNotes,baseDiff};
+ return {plans,scenario5Alerts,scenario5PlusItems,specialMinusNotes,baseDiff};
 }
 
 function recalculateReport(report){
@@ -2318,15 +2824,36 @@ function recalculateReport(report){
  report.items.forEach(x=>{
   const f = (x.fisikBersihAsli!=null)?Number(x.fisikBersihAsli):(Number(x.fisikBersih)||0);
   const d = baseDiff.get(x.id)??(f-(Number(x.komputer)||0));
+  if(x.kategori==="RAW"){
+   const gA = (x.gudangRawAsli!=null)?Number(x.gudangRawAsli):(Number(x.gudangRaw)||0);
+   const bA = (x.boothRawAsli!=null)?Number(x.boothRawAsli):(Number(x.boothRaw)||0);
+   x.gudangRawAsli = gA; x.boothRawAsli = bA;
+   x.gudangRawAkhir = gA; x.boothRawAkhir = bA;
+  } else {
+   x.boothKonvAkhir = f;
+  }
   Object.assign(x,{fisikBersihAsli:f,selisihAsli:d,hasilStatusAsli:d>0?"PLUS":d<0?"MINUS":"SESUAI",penyeimbangRAW:0,kompairKeterangan:"",fisikBersih:f,selisih:d,hasilStatus:d>0?"PLUS":d<0?"MINUS":"SESUAI"});
  });
  const logs = [];
  plans.forEach(p=>{
   if(!applied.has(p.key)) return;
+  const rawObj = report.items.find(i=>i.id===p.raw.id);
+
+  if(rawObj){
+   if(p.scenario === 2){
+    const take = computeRawTakeBreakdown(rawObj, Math.abs(Number(p.rawDelta)||0));
+    rawObj.gudangRawAkhir = Math.max(0, Math.round((Number(rawObj.gudangRawAkhir ?? rawObj.gudangRawAsli ?? 0) - take.fromGudang)*1000)/1000);
+    rawObj.boothRawAkhir = Math.max(0, Math.round((Number(rawObj.boothRawAkhir ?? rawObj.boothRawAsli ?? 0) - take.fromBooth)*1000)/1000);
+   } else if(p.scenario === 4){
+    rawObj.gudangRawAkhir = Math.round(((Number(rawObj.gudangRawAkhir ?? rawObj.gudangRawAsli ?? 0) + Math.abs(Number(p.rawDelta)||0)))*1000)/1000;
+   }
+  }
+
   [[p.raw.id,p.rawDelta],[p.conv.id,p.convDelta]].forEach(([id,delta])=>{
    const obj = report.items.find(i=>i.id===id); if(!obj) return;
    obj.penyeimbangRAW = Math.round(((obj.penyeimbangRAW||0)+delta)*1000)/1000;
    obj.fisikBersih = Math.round(((obj.fisikBersihAsli||0)+obj.penyeimbangRAW)*1000)/1000;
+   if(obj.kategori==="KONVERSI") obj.boothKonvAkhir = obj.fisikBersih;
    obj.selisih = Math.round((obj.fisikBersih-(Number(obj.komputer)||0))*1000)/1000;
    obj.hasilStatus = obj.selisih>0?"PLUS":obj.selisih<0?"MINUS":"SESUAI";
    obj.kompairKeterangan = `${p.scenarioLabel}: ${fmtSigned(delta)} ${obj.satuan}`;
@@ -2352,7 +2879,7 @@ function applyCompareBalance(all){
  if(!targets.length) return alert(all?"Tidak ada notifikasi kompair aktif.":"Centang minimal 1 notifikasi kompair terlebih dahulu.");
  audit.appliedKeys = Array.from(new Set([...(audit.appliedKeys||[]),...targets]));
  recalculateReport(audit); audit.saved=false; saveAudit(); renderCurrentResult();
- alert(`Berhasil menerapkan ${targets.length} kompair berdasarkan rasio audit.`);
+ alert(`Berhasil menerapkan ${targets.length} kompair beserta penyesuaian posisi Gudang & Booth.`);
 }
 
 function undoCompareBalance(){
@@ -2360,22 +2887,56 @@ function undoCompareBalance(){
  audit.appliedKeys=[]; selectedCompareKeys.clear(); recalculateReport(audit); audit.saved=false; saveAudit(); renderCurrentResult();
 }
 
+function physicalMovePanelHTML(report){
+ const moves = buildPhysicalMoveInstructions(report||{});
+ if(!moves.length) return "";
+ return `<div class="phys-move-box">
+  <h4>🚚 Panduan Sumber Pengambilan &amp; Penataan Ulang Fisik (Gudang ↔ Booth)</h4>
+  <div class="muted" style="margin-bottom:4px">Menunjukkan asal unit fisik yang dikompair dan cara menata ulang penempatan barang antara Gudang dan Booth agar stok fisik di lapangan selaras dengan hasil kompair.</div>
+  ${moves.map((m,i)=>`<div class="phys-move-card">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+    <b>#${i+1} ${esc(m.title)}</b>
+    <span class="phys-move-badge">${esc(m.badge)}</span>
+   </div>
+   <ul class="phys-move-steps">${m.steps.map(st=>`<li>${esc(st)}</li>`).join("")}</ul>
+  </div>`).join("")}
+ </div>`;
+}
+
 function boothPlacementPanelHTML(report){
  if(isSpecialAuditMode(report?.lokasi)) return "";
  const {alerts} = evaluatePostKompairBoothPlacement(report||{});
  if(!alerts.length) return "";
  return `<div class="booth-place-box">
-  <h4>🏪 Notifikasi Penempatan ke BOOTH — Barang Konversi Plus Setelah Kompair (${alerts.length})</h4>
-  <div class="muted" style="margin-bottom:4px">Nilai plus konversi dihitung dan dikonversikan terhadap rasio RAW dengan menyisakan buffer agar tidak mepet ke stok komputer. Tempatkan barang berikut di <b>BOOTH semua</b> supaya pada audit berikutnya langsung diinput sebagai produk <b>KONVERSI</b>.</div>
+  <h4>🏪 Notifikasi Penempatan ke BOOTH — Barang [KONVERSI] Plus Setelah Kompair (${alerts.length})</h4>
+  <div class="muted" style="margin-bottom:4px">Nilai plus [KONVERSI] dihitung dan dikonversikan terhadap rasio [RAW] dengan menyisakan buffer agar tidak mepet ke stok komputer. Tempatkan barang berikut di <b>BOOTH semua</b> supaya pada audit berikutnya langsung diinput sebagai produk <b>[KONVERSI]</b>.</div>
   ${alerts.map((a,i)=>`<div class="booth-place-card">
    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-    <b>#${i+1} ${esc(a.convName)} (Konv PLU ${esc(a.convPlu)}) <span class="conv-unit-mark">(${a.unitCount})</span></b>
+    <b>#${i+1} [KONVERSI] ${esc(a.convName)} (PLU ${esc(a.convPlu)}) <span class="conv-unit-mark">(${a.unitCount})</span></b>
     <span class="booth-place-badge">TEMPATKAN DI BOOTH SEMUA · (${a.unitCount})</span>
    </div>
    <div style="margin-top:4px">
-    Selisih akhir Konversi: <b class="plus">${fmtSigned(a.finalConvDiff)} ${esc(a.convSatuan)}</b> · Rasio: <b>1 RAW = ${fmt(a.ratio)} ${esc(a.convSatuan)}</b> → setara <b>(${a.unitCount})</b> kemasan/unit (<b>${fmt(a.usedForUnits)} ${esc(a.convSatuan)}</b>), menyisakan buffer <b class="plus">+${fmt(a.keepBuffer)} ${esc(a.convSatuan)}</b> agar tidak mepet ke stok komputer.
+    Selisih akhir [KONVERSI]: <b class="plus">${fmtSigned(a.finalConvDiff)} ${esc(a.convSatuan)}</b> · Rasio: <b>1 [RAW] = ${fmt(a.ratio)} ${esc(a.convSatuan)}</b> → setara <b>(${a.unitCount})</b> kemasan/unit (<b>${fmt(a.usedForUnits)} ${esc(a.convSatuan)}</b>), menyisakan buffer <b class="plus">+${fmt(a.keepBuffer)} ${esc(a.convSatuan)}</b> agar tidak mepet ke stok komputer.
    </div>
-   <div class="muted" style="margin-top:3px">RAW terkait: ${esc(a.rawNames)}</div>
+   <div class="muted" style="margin-top:3px">[RAW] terkait: ${esc(a.rawNames)}</div>
+  </div>`).join("")}
+ </div>`;
+}
+
+function scenario5PlusPanelHTML(report){
+ if(isSpecialAuditMode(report?.lokasi)) return "";
+ const {scenario5PlusItems} = evaluateSmartKompair(report||{});
+ if(!scenario5PlusItems.length) return "";
+ return `<div class="scen5-plus-box">
+  <h4>📈 Skenario 5 — [RAW] Plus &amp; [KONVERSI] Juga Plus (${scenario5PlusItems.length})</h4>
+  <div class="muted" style="margin-bottom:4px">Tidak perlu dikompair karena keduanya sama-sama plus. Sistem menghitung selisih plus [RAW] dan penyetaraan plus [KONVERSI] terhadap rasio kemasan.</div>
+  ${scenario5PlusItems.map((it,i)=>`<div class="scen5-plus-card">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+    <b>#${i+1} ${esc(it.title)}</b>
+    <span class="scen-badge scen-1">SKENARIO 5 · TANPA KOMPAIR</span>
+   </div>
+   <div style="margin-top:4px"><b class="plus">${esc(it.rawPlusText)}</b> · <b class="plus">${esc(it.convPlusText)}</b></div>
+   <div class="muted" style="margin-top:2px">${esc(it.ratioText)}</div>
   </div>`).join("")}
  </div>`;
 }
@@ -2398,7 +2959,7 @@ function comparePanelHTML(report){
   ${plans.map((p,i)=>`<div class="compare-item ${applied.has(p.key)?'is-applied':''}">
    <input type="checkbox" ${selectedCompareKeys.has(p.key)?'checked':''} onchange="checked?selectedCompareKeys.add('${esc(p.key)}'):selectedCompareKeys.delete('${esc(p.key)}')">
    <div class="compare-item-body">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div><b>#${i+1} ${esc(p.raw.nama)}</b> <span class="muted">(RAW ${esc(p.raw.plu)} ↔ KONV ${esc(p.conv.plu)})</span><span class="scen-badge ${p.scenarioClass}">${esc(p.scenarioLabel)}</span></div><span class="tag bal-tag">Rasio: 1 RAW = ${fmt(p.ratio)} ${esc(p.conv.satuan)}</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div><b>#${i+1} ${esc(p.raw.nama)}</b> <span class="muted">([RAW] ${esc(p.raw.plu)} ↔ [KONVERSI] ${esc(p.conv.plu)})</span><span class="scen-badge ${p.scenarioClass}">${esc(p.scenarioLabel)}</span></div><span class="tag bal-tag">Rasio: 1 [RAW] = ${fmt(p.ratio)} ${esc(p.conv.satuan)}</span></div>
     <div style="margin-top:6px">${esc(p.summaryText)}</div>
     <div class="no-print" style="margin-top:8px"><button type="button" class="btn ${applied.has(p.key)?'cancel':'primary'}" style="padding:6px 11px;font-size:11px" onclick="applySingleKompair('${esc(p.key)}')">${applied.has(p.key)?'↩ Batalkan Kompair Ini':'⚖️ Terapkan Kompair Ini'}</button></div>
    </div>
@@ -2437,7 +2998,7 @@ function openSaveAuditNotesModal(){
  $("rawMinusNotesList").innerHTML = largeMinusRaws.map((x,i)=>`
   <div class="raw-note-card">
    <div class="raw-note-top">
-    <div class="raw-note-title">${i+1}. [${esc(x.plu)}] ${esc(x.nama)}</div>
+    <div class="raw-note-title">${i+1}. [${esc(getItemKindLabel(x))}] [${esc(x.plu)}] ${esc(x.nama)}</div>
     <span class="res-mini-badge minus">Minus ${fmt(Math.abs(Number(x.selisih)))} ${esc(x.satuan)}</span>
    </div>
    <div class="muted" style="margin-bottom:6px">Komputer: <b>${fmt(x.komputer)}</b> · Fisik Akhir: <b>${fmt(x.fisikBersih)}</b> · Selisih: <b class="minus">${fmtSigned(x.selisih)}</b></div>
@@ -2497,7 +3058,7 @@ function finalizeAndSaveAuditToDatabase(notesMap){
 function rawMinusNotesDisplayHTML(report){
  const items = (report?.items || []).filter(x => x.kategori === "RAW" && String(x.catatanMinusRAW || "").trim() !== "");
  if(!items.length) return "";
- return `<div class="raw-notes-box"><h4>🗒️ Catatan Keterangan Barang RAW Minus Besar (${items.length})</h4>${items.map((x,i)=>`<div class="raw-note-display-item"><div class="special-minus-head"><b>${i+1}. [${esc(x.plu)}] ${esc(x.nama)}</b><span class="res-mini-badge minus">Minus ${fmt(Math.abs(Number(x.selisih)))} ${esc(x.satuan)}</span></div><div class="raw-note-text">${esc(x.catatanMinusRAW)}</div></div>`).join("")}</div>`;
+ return `<div class="raw-notes-box"><h4>🗒️ Catatan Keterangan Barang [RAW] Minus Besar (${items.length})</h4>${items.map((x,i)=>`<div class="raw-note-display-item"><div class="special-minus-head"><b>${i+1}. [RAW] [${esc(x.plu)}] ${esc(x.nama)}</b><span class="res-mini-badge minus">Minus ${fmt(Math.abs(Number(x.selisih)))} ${esc(x.satuan)}</span></div><div class="raw-note-text">${esc(x.catatanMinusRAW)}</div></div>`).join("")}</div>`;
 }
 
 // EDIT DATA AUDIT DI DATABASE (MAKSIMAL 2X KESEMPATAN)
@@ -2524,12 +3085,23 @@ function editHistoryAuditById(histId){
  cloned.editingHistoryEditCount = nextEditNumber;
  cloned.items = (cloned.items || []).map(it => ({
   ...it,
+  isIceCube: isIceItem(it),
   komputer: it.komputer ?? null,
   gudangRaw: it.gudangRaw ?? null,
   boothRaw: it.boothRaw ?? null,
+  gudangIce10: it.gudangIce10 ?? null,
+  gudangIce5: it.gudangIce5 ?? null,
+  boothIce10: it.boothIce10 ?? null,
+  boothIce5: it.boothIce5 ?? null,
+  gudangRawAsli: null,
+  boothRawAsli: null,
+  gudangRawAkhir: null,
+  boothRawAkhir: null,
+  boothKonvAkhir: null,
   gudangFisik: it.gudangFisik ?? null,
   boothFisik: it.boothFisik ?? null,
   qtySegel: it.qtySegel ?? null,
+  qtySegel5: it.qtySegel5 ?? null,
   isiSegel: it.isiSegel ?? null,
   jumlahTerbuka: it.jumlahTerbuka ?? null,
   fisikKotorTerbuka: it.fisikKotorTerbuka ?? null,
@@ -2539,6 +3111,8 @@ function editHistoryAuditById(histId){
  }));
 
  audit = cloned;
+ compSearch = "";
+ compFilter = "ALL";
  physicalSearch = "";
  physicalFilter = "ALL";
  selectedCompareKeys.clear();
@@ -2554,14 +3128,15 @@ function editHistoryAuditFromDetail(){
  editHistoryAuditById(historyViewing.historyId);
 }
 
-// RENDER HASIL & RIWAYAT
+// RENDER HASIL & RIWAYAT (TERMASUK POSISI GUDANG & BOOTH AKHIR PASCA-KOMPAIR)
 function resultTopHeaderHTML(r){
  const items = r.items||[];
  const stage = Number(r.recheckStage || 0);
  const editCount = Number(r.editCount || 0);
  const recheckInfo = stage > 0 ? `<span><b>Cek Terpakai:</b> Cek 1–${stage}</span>` : "";
  const editInfo = editCount > 0 ? `<span><b>Diedit:</b> ${editCount}/${MAX_HISTORY_EDITS}x</span>` : "";
- return `<div class="res-header-center"><h2 class="res-main-title">${esc(locationLabel(r.lokasi))}</h2><div class="res-meta-inline"><span><b>Auditor:</b> ${esc(r.auditor)}</span><span><b>Tgl SO:</b> ${esc(r.tanggal||"-")}</span><span><b>Durasi:</b> ${esc(formatDuration(r.mulaiPada,r.selesaiPada))}</span>${recheckInfo}${editInfo}</div><div class="res-counts-inline"><span class="res-count-pill">PLU Diaudit: <b>${items.length}</b></span><span class="res-count-pill">Minus: <b class="minus">${items.filter(x=>x.selisih<0).length}</b></span><span class="res-count-pill">Plus: <b class="plus">${items.filter(x=>x.selisih>0).length}</b></span></div></div>`;
+ const minesQttCount = items.filter(x => isMinesQttItem(x)).length;
+ return `<div class="res-header-center"><h2 class="res-main-title">${esc(locationLabel(r.lokasi))}</h2><div class="res-meta-inline"><span><b>Auditor:</b> ${esc(r.auditor)}</span><span><b>Tgl SO:</b> ${esc(r.tanggal||"-")}</span><span><b>Durasi:</b> ${esc(formatDuration(r.mulaiPada,r.selesaiPada))}</span>${recheckInfo}${editInfo}</div><div class="res-counts-inline"><span class="res-count-pill">PLU Diaudit: <b>${items.length}</b></span><span class="res-count-pill">Item Minus: <b class="minus">${items.filter(x=>x.selisih<0).length}</b></span><span class="res-count-pill">Item Plus: <b class="plus">${items.filter(x=>x.selisih>0).length}</b></span><span class="res-count-pill">Item Mines Qtt: <b class="minus">${minesQttCount}</b></span></div></div>`;
 }
 
 function locationSplitHTML(r){
@@ -2570,18 +3145,57 @@ function locationSplitHTML(r){
   const isBaper = r.lokasi === "SO_KOPI_BAPER";
   const whRows = isBaper
    ? `<tr><td colspan="3" class="empty" style="padding:12px">SO Kopi Baper khusus cek fisik Booth</td></tr>`
-   : (items.filter(x=>(Number(x.gudangFisik)||0)>0).map(x=>`<tr><td><b>${esc(x.plu)}</b></td><td>${esc(x.nama)}</td><td style="text-align:right;white-space:nowrap"><b>${fmt(x.gudangFisik)}</b></td></tr>`).join("") || `<tr><td colspan="3" class="empty" style="padding:12px">Tidak ada stok di Gudang</td></tr>`);
-  const btRows = items.filter(x=>(Number(x.boothFisik)||0)>0).map(x=>`<tr><td><b>${esc(x.plu)}</b></td><td>${esc(x.nama)}</td><td style="text-align:right;white-space:nowrap"><b>${fmt(x.boothFisik)}</b></td></tr>`).join("") || `<tr><td colspan="3" class="empty" style="padding:12px">Tidak ada stok di Booth</td></tr>`;
+   : (items.filter(x=>(Number(x.gudangFisik)||0)>0).map(x=>`<tr><td><b>${esc(x.plu)}</b></td><td>[${esc(getItemKindLabel(x))}] ${esc(x.nama)}</td><td style="text-align:right;white-space:nowrap"><b>${fmt(x.gudangFisik)}</b></td></tr>`).join("") || `<tr><td colspan="3" class="empty" style="padding:12px">Tidak ada stok di Gudang</td></tr>`);
+  const btRows = items.filter(x=>(Number(x.boothFisik)||0)>0).map(x=>`<tr><td><b>${esc(x.plu)}</b></td><td>[${esc(getItemKindLabel(x))}] ${esc(x.nama)}</td><td style="text-align:right;white-space:nowrap"><b>${fmt(x.boothFisik)}</b></td></tr>`).join("") || `<tr><td colspan="3" class="empty" style="padding:12px">Tidak ada stok di Booth</td></tr>`;
   return `<div class="loc-split-grid"><div class="loc-split-box"><h4>📦 Posisi Barang Gudang</h4><table class="loc-compact-table"><thead><tr><th>PLU</th><th>Nama Barang</th><th style="text-align:right">Stok</th></tr></thead><tbody>${whRows}</tbody></table></div><div class="loc-split-box booth-col"><h4>🏪 Posisi Barang Booth</h4><table class="loc-compact-table"><thead><tr><th>PLU</th><th>Nama Barang</th><th style="text-align:right">Stok</th></tr></thead><tbody>${btRows}</tbody></table></div></div>`;
  }
  const items = r.items||[];
- const whRows = items.filter(x=>x.kategori==="RAW"&&(Number(x.gudangRaw)||0)>0).map(x=>`<tr><td><b>${esc(x.plu)}</b></td><td>${esc(x.nama)}</td><td style="text-align:right;white-space:nowrap"><b>${fmt(x.gudangRaw)} ${esc(x.satuan)}</b></td></tr>`).join("") || `<tr><td colspan="3" class="empty" style="padding:12px">Tidak ada stok di Gudang</td></tr>`;
- const btRows = items.filter(x=>{ const v=x.kategori==="RAW"?Number(x.boothRaw):Number(x.fisikBersihAsli??x.fisikBersih); return (Number(v)||0)>0; }).map(x=>{ const v=x.kategori==="RAW"?Number(x.boothRaw):Number(x.fisikBersihAsli??x.fisikBersih); return `<tr><td><b>${esc(x.plu)}</b></td><td>${esc(x.nama)}</td><td style="text-align:right;white-space:nowrap"><b>${fmt(v)} ${esc(x.satuan)}</b></td></tr>`; }).join("") || `<tr><td colspan="3" class="empty" style="padding:12px">Tidak ada stok di Booth</td></tr>`;
- return `<div class="loc-split-grid"><div class="loc-split-box"><h4>📦 Posisi Barang Gudang</h4><table class="loc-compact-table"><thead><tr><th>PLU</th><th>Nama Barang</th><th style="text-align:right">Stok</th></tr></thead><tbody>${whRows}</tbody></table></div><div class="loc-split-box booth-col"><h4>🏪 Posisi Barang Booth</h4><table class="loc-compact-table"><thead><tr><th>PLU</th><th>Nama Barang</th><th style="text-align:right">Stok</th></tr></thead><tbody>${btRows}</tbody></table></div></div>`;
+ const whRows = items.filter(x=>{
+  if(x.kategori!=="RAW") return false;
+  const gAkhir = x.gudangRawAkhir != null ? Number(x.gudangRawAkhir) : (Number(x.gudangRaw)||0);
+  const gAwal = x.gudangRawAsli != null ? Number(x.gudangRawAsli) : (Number(x.gudangRaw)||0);
+  return gAkhir > 0 || gAwal > 0;
+ }).map(x=>{
+  const gAkhir = x.gudangRawAkhir != null ? Number(x.gudangRawAkhir) : (Number(x.gudangRaw)||0);
+  const gAwal = x.gudangRawAsli != null ? Number(x.gudangRawAsli) : (Number(x.gudangRaw)||0);
+  const diffG = Math.round((gAkhir - gAwal)*1000)/1000;
+  const pill = diffG !== 0 ? `<span class="loc-delta-pill">Awal ${fmt(gAwal)} → ${fmtSigned(diffG)}</span>` : "";
+  const iceDetail = isIceItem(x) ? ` <span class="muted">(10kg: ${fmt(x.gudangIce10??0)}, 5kg: ${fmt(x.gudangIce5??0)})</span>` : "";
+  return `<tr><td><b>${esc(x.plu)}</b></td><td>[RAW] ${esc(x.nama)}${iceDetail}${pill}</td><td style="text-align:right;white-space:nowrap"><b>${fmt(gAkhir)} ${esc(x.satuan)}</b></td></tr>`;
+ }).join("") || `<tr><td colspan="3" class="empty" style="padding:12px">Tidak ada stok di Gudang</td></tr>`;
+
+ const btRows = items.filter(x=>{
+  if(x.kategori==="RAW"){
+   const bAkhir = x.boothRawAkhir != null ? Number(x.boothRawAkhir) : (Number(x.boothRaw)||0);
+   const bAwal = x.boothRawAsli != null ? Number(x.boothRawAsli) : (Number(x.boothRaw)||0);
+   return bAkhir > 0 || bAwal > 0;
+  }
+  const v = x.boothKonvAkhir != null ? Number(x.boothKonvAkhir) : Number(x.fisikBersihAsli ?? x.fisikBersih);
+  return (Number(v)||0) > 0;
+ }).map(x=>{
+  if(x.kategori==="RAW"){
+   const bAkhir = x.boothRawAkhir != null ? Number(x.boothRawAkhir) : (Number(x.boothRaw)||0);
+   const bAwal = x.boothRawAsli != null ? Number(x.boothRawAsli) : (Number(x.boothRaw)||0);
+   const diffB = Math.round((bAkhir - bAwal)*1000)/1000;
+   const pill = diffB !== 0 ? `<span class="loc-delta-pill">Awal ${fmt(bAwal)} → ${fmtSigned(diffB)}</span>` : "";
+   const iceDetail = isIceItem(x) ? ` <span class="muted">(10kg: ${fmt(x.boothIce10??0)}, 5kg: ${fmt(x.boothIce5??0)})</span>` : "";
+   return `<tr><td><b>${esc(x.plu)}</b></td><td>[RAW] ${esc(x.nama)} <span class="tag raw">RAW</span>${iceDetail}${pill}</td><td style="text-align:right;white-space:nowrap"><b>${fmt(bAkhir)} ${esc(x.satuan)}</b></td></tr>`;
+  }
+  const vAkhir = x.boothKonvAkhir != null ? Number(x.boothKonvAkhir) : Number(x.fisikBersihAsli ?? x.fisikBersih);
+  const vAwal = Number(x.fisikBersihAsli ?? x.fisikBersih) || 0;
+  const diffC = Math.round((vAkhir - vAwal)*1000)/1000;
+  const pill = diffC !== 0 ? `<span class="loc-delta-pill">Awal ${fmt(vAwal)} → ${fmtSigned(diffC)}</span>` : "";
+  return `<tr><td><b>${esc(x.plu)}</b></td><td>[KONVERSI] ${esc(x.nama)} <span class="tag konversi">KONVERSI</span>${pill}</td><td style="text-align:right;white-space:nowrap"><b>${fmt(vAkhir)} ${esc(x.satuan)}</b></td></tr>`;
+ }).join("") || `<tr><td colspan="3" class="empty" style="padding:12px">Tidak ada stok di Booth</td></tr>`;
+
+ return `<div class="loc-split-grid"><div class="loc-split-box"><h4>📦 Posisi Barang Gudang (Terupdate)</h4><table class="loc-compact-table"><thead><tr><th>PLU</th><th>Nama Barang</th><th style="text-align:right">Stok</th></tr></thead><tbody>${whRows}</tbody></table></div><div class="loc-split-box booth-col"><h4>🏪 Posisi Barang Booth (Terupdate)</h4><table class="loc-compact-table"><thead><tr><th>PLU</th><th>Nama Barang</th><th style="text-align:right">Stok</th></tr></thead><tbody>${btRows}</tbody></table></div></div>`;
 }
 
 function sortAndFilter(items, order, statusFilter){
- const f = statusFilter==="MINUS"?items.filter(x=>Number(x.selisih)<0):statusFilter==="PLUS"?items.filter(x=>Number(x.selisih)>0):statusFilter==="SAME"?items.filter(x=>Number(x.selisih)===0):items;
+ const f = statusFilter==="MINUS"?items.filter(x=>Number(x.selisih)<0)
+  :statusFilter==="PLUS"?items.filter(x=>Number(x.selisih)>0)
+  :statusFilter==="MINES_QTT"?items.filter(x=>isMinesQttItem(x))
+  :statusFilter==="SAME"?items.filter(x=>Number(x.selisih)===0):items;
  const a = [...f];
  if(order==="minus") a.sort((x,y)=>x.selisih-y.selisih);
  else if(order==="plus") a.sort((x,y)=>y.selisih-x.selisih);
@@ -2590,178 +3204,232 @@ function sortAndFilter(items, order, statusFilter){
  return a;
 }
 
-const summaryHTML = items => `<div class="mini-stat"><span>PLUS</span><strong class="plus">${items.filter(x=>x.selisih>0).length}</strong></div><div class="mini-stat"><span>MINUS</span><strong class="minus">${items.filter(x=>x.selisih<0).length}</strong></div><div class="mini-stat"><span>SESUAI</span><strong class="same">${items.filter(x=>x.selisih===0).length}</strong></div>`;
+const summaryHTML = items => `<div class="mini-stat"><span>PLUS</span><strong class="plus">${items.filter(x=>x.selisih>0).length}</strong></div><div class="mini-stat"><span>MINUS</span><strong class="minus">${items.filter(x=>x.selisih<0).length}</strong></div><div class="mini-stat"><span>MINES QTT</span><strong class="minus">${items.filter(x=>isMinesQttItem(x)).length}</strong></div>`;
 
 function resultCard(x, convBadgeMap){
  const cls = x.selisih>0?"plus":x.selisih<0?"minus":"same";
+ const kind = getItemKindLabel(x);
+ const kindBadgeCls = kind === "RAW" ? "raw" : (kind === "KONVERSI" ? "konversi" : "loc-tag");
+ const minesQtt = isMinesQttItem(x);
  const bal = Number(x.penyeimbangRAW)||0;
  const fAwal = (x.fisikBersihAsli!=null)?Number(x.fisikBersihAsli):(Number(x.fisikBersih)||0);
  const fAkhir = bal!==0 ? Math.round((fAwal+bal)*1000)/1000 : (Number(x.fisikBersih)||0);
  const note = String(x.catatanMinusRAW||"").trim();
  const unitMark = x.kategori==="KONVERSI" && convBadgeMap ? convBadgeMap.get(x.id) : null;
+ const ratioNum = Number(x.isiBersih);
+ const plusUnitHint = (x.kategori==="KONVERSI" && Number(x.selisih)>0 && bal===0 && Number.isFinite(ratioNum) && ratioNum>0 && Math.floor((Number(x.selisih)+1e-9)/ratioNum)>0)
+  ? `Plus ${Math.floor((Number(x.selisih)+1e-9)/ratioNum)}` : null;
+ const iceRawInfo = (x.kategori==="RAW" && isIceItem(x))
+  ? `<div class="bal-note" style="background:#f0f9ff;border-color:#bfe3f7;color:#114b6e">🧊 Gudang: 10kg (${fmt(x.gudangIce10??0)}) + 5kg (${fmt(x.gudangIce5??0)}) · Booth: 10kg (${fmt(x.boothIce10??0)}) + 5kg (${fmt(x.boothIce5??0)})</div>` : "";
  return `<div class="res-mini-card ${x.selisih>0?"is-plus":x.selisih<0?"is-minus":""}">
-  <div class="res-mini-top"><div><div class="res-mini-name">${esc(x.nama)}${unitMark?`<span class="conv-unit-mark">(${unitMark})</span>`:''}</div><div class="res-mini-plu">PLU ${esc(x.plu)} · ${esc(x.kategori)}</div></div><span class="res-mini-badge ${cls}">${x.selisih>0?"+":""}${fmt(x.selisih)}</span></div>
-  <div class="res-mini-metrics"><div><span>Komputer</span><strong>${fmt(x.komputer)}</strong></div><div><span>${bal!==0?"Fisik Akhir":"Fisik"}</span><strong>${fmt(fAkhir)}</strong></div><div><span>Status</span><strong class="${cls}">${x.hasilStatus}</strong></div></div>
-  ${unitMark?`<div class="bal-note" style="background:#eef6ff;border-color:#b4d0f3;color:#174782">🏪 (${unitMark}) Setara ${unitMark} unit konversi → tempatkan di BOOTH semua</div>`:""}
-  ${bal!==0?`<div class="bal-note">⚖️ Kompair: <b>${fmtSigned(bal)}</b> (Awal: ${fmt(fAwal)} | Sel: ${fmtSigned(x.selisihAsli??x.selisih)})</div>`:""}
-  ${note?`<div class="bal-note" style="background:#fff4f3;border-color:#ebbcb7;color:#8a201a">🗒️ ${esc(note)}</div>`:""}
+  <div class="res-mini-top"><div><div class="res-mini-name">[${esc(kind)}] ${esc(x.nama)}${unitMark!=null?`<span class="conv-unit-mark" title="Tempatkan di Booth (${unitMark})">(${unitMark})</span>`:""}</div><div class="res-mini-plu"><span class="tag ${kindBadgeCls}">${esc(kind)}</span> · PLU ${esc(x.plu)} · ${esc(x.satuan)}${minesQtt?` · <span class="tag qtt-tag">Mines Qtt</span>`:""}</div></div><span class="res-mini-badge ${cls}">${fmtSigned(x.selisih)}</span></div>
+  <div class="res-mini-metrics"><div><span>Komputer</span><strong class="${minesQtt?'minus':''}">${fmt(x.komputer)}</strong></div><div><span>Fisik</span><strong>${fmt(fAkhir)}</strong></div><div><span>Selisih</span><strong class="${cls}">${fmtSigned(x.selisih)}</strong></div></div>
+  ${iceRawInfo}
+  ${plusUnitHint?`<div class="bal-note" style="background:#eef9f2;border-color:#b7dfc6;color:#1b6839">Setara: <b>${esc(plusUnitHint)}</b> (1 RAW = ${fmt(ratioNum)} ${esc(x.satuan)})</div>`:""}
+  ${bal!==0?`<div class="bal-note">Awal: <b>${fmt(fAwal)}</b> → Kompair: <b>${fmtSigned(bal)}</b> → Akhir: <b>${fmt(fAkhir)}</b></div>`:""}
+  ${note?`<div class="bal-note" style="border-color:#e9b9b3;background:#fff4f3;color:#8e201a"><b>Catatan RAW:</b> ${esc(note)}</div>`:""}
  </div>`;
 }
 
-function renderAlignedRowsHTML(items, order, statusFilter, isDone, convBadgeMap){
- if(isSpecialAuditMode(audit?.lokasi) || isSpecialAuditMode(historyViewing?.lokasi)){
-  const sorted = sortAndFilter(items, order, statusFilter);
-  if(!sorted.length) return '<div class="empty">Tidak ada item sesuai filter.</div>';
-  return `<div class="result-cards-grid">${sorted.map(x=>resultCard(x,convBadgeMap)).join("")}</div>`;
- }
- const rawPool = sortAndFilter(items.filter(x=>x.kategori==="RAW"),order,statusFilter);
- const convPool = sortAndFilter(items.filter(x=>x.kategori==="KONVERSI"),order,statusFilter);
- const usedR=new Set(), usedC=new Set(), rows=[];
- rawPool.forEach(r=>{
-  if(usedR.has(r.id)) return;
-  const pls = Array.from(new Set([...parseRawLinks(r.rawLink), ...(!isDone?getLinkedConvs(r.plu).map(c=>c.plu):[])]));
-  const matched = convPool.filter(c=>!usedC.has(c.id)&&(parseRawLinks(c.rawLink).some(lk=>lk.toLowerCase()===r.plu.toLowerCase())||pls.some(p=>p.toLowerCase()===c.plu.toLowerCase())));
-  matched.forEach((c,i)=>{ usedR.add(r.id); usedC.add(c.id); rows.push({raw:i===0?r:null,conv:c}); });
+function renderAlignedPairs(items, order, statusFilter, containerId, convBadgeMap){
+ const raws = items.filter(x=>x.kategori==="RAW"), convs = items.filter(x=>x.kategori==="KONVERSI");
+ const rawByPlu = new Map(raws.map(r=>[String(r.plu).trim(),r]));
+ const convsByRaw = new Map(), orphanConvs = [];
+ convs.forEach(c=>{
+  const lks = parseRawLinks(c.rawLink).filter(p=>rawByPlu.has(p));
+  if(lks.length){ if(!convsByRaw.has(lks[0])) convsByRaw.set(lks[0],[]); convsByRaw.get(lks[0]).push(c); }
+  else orphanConvs.push(c);
  });
- rawPool.forEach(r=>{
-  if(usedR.has(r.id)) return;
-  const rn = normKey(r.nama);
-  const c = convPool.find(x=>!usedC.has(x.id)&&(x.nama.trim().toLowerCase()===r.nama.trim().toLowerCase()||(rn&&normKey(x.nama)&&(normKey(x.nama)===rn||normKey(x.nama).includes(rn)||rn.includes(normKey(x.nama))))));
-  if(c){ usedR.add(r.id); usedC.add(c.id); rows.push({raw:r,conv:c}); }
+ const rows = [];
+ raws.forEach(r=>{
+  const lc = convsByRaw.get(String(r.plu).trim())||[];
+  if(!lc.length) rows.push({raw:r,conv:null});
+  else lc.forEach((c,i)=>rows.push({raw:i===0?r:null,conv:c}));
  });
- rawPool.forEach(r=>{ if(!usedR.has(r.id)){ usedR.add(r.id); rows.push({raw:r,conv:null}); } });
- convPool.forEach(c=>{ if(!usedC.has(c.id)){ usedC.add(c.id); rows.push({raw:null,conv:c}); } });
- if(!rows.length) return '<div class="empty">Tidak ada item sesuai filter.</div>';
- return rows.map(p=>`<div class="aligned-pair-row"><div class="aligned-col-wrap">${p.raw?`<span class="aligned-col-head raw-lbl">📦 RAW</span>${resultCard(p.raw,convBadgeMap)}`:`<div class="aligned-empty-slot">— Tidak ada pasangan RAW —</div>`}</div><div class="aligned-col-wrap">${p.conv?`<span class="aligned-col-head konv-lbl">⚡ KONVERSI</span>${resultCard(p.conv,convBadgeMap)}`:`<div class="aligned-empty-slot">— Tidak ada pasangan Konversi —</div>`}</div></div>`).join("");
+ orphanConvs.forEach(c=>rows.push({raw:null,conv:c}));
+ const matchS = x => !x || (statusFilter==="ALL"?true:statusFilter==="MINUS"?Number(x.selisih)<0:statusFilter==="PLUS"?Number(x.selisih)>0:statusFilter==="MINES_QTT"?isMinesQttItem(x):Number(x.selisih)===0);
+ const filt = rows.filter(rw=>{
+  if(statusFilter==="ALL") return true;
+  return (rw.raw&&matchS(rw.raw))||(rw.conv&&matchS(rw.conv));
+ });
+ filt.sort((a,b)=>{
+  const va=a.raw||a.conv, vb=b.raw||b.conv;
+  if(order==="minus") return Math.min(a.raw?Number(a.raw.selisih):0,a.conv?Number(a.conv.selisih):0)-Math.min(b.raw?Number(b.raw.selisih):0,b.conv?Number(b.conv.selisih):0);
+  if(order==="plus") return Math.max(b.raw?Number(b.raw.selisih):0,b.conv?Number(b.conv.selisih):0)-Math.max(a.raw?Number(a.raw.selisih):0,a.conv?Number(a.conv.selisih):0);
+  if(order==="plu") return String(va.plu).localeCompare(String(vb.plu),undefined,{numeric:true});
+  return String(va.nama).localeCompare(String(vb.nama));
+ });
+ $(containerId).innerHTML = filt.length ? filt.map(rw=>`
+  <div class="aligned-pair-row">
+   <div class="aligned-col-wrap"><span class="aligned-col-head raw-lbl">📦 RAW</span>${rw.raw?resultCard(rw.raw,convBadgeMap):'<div class="aligned-empty-slot">Tidak ada PLU RAW</div>'}</div>
+   <div class="aligned-col-wrap"><span class="aligned-col-head konv-lbl">⚡ KONVERSI</span>${rw.conv?resultCard(rw.conv,convBadgeMap):'<div class="aligned-empty-slot">Belum tertaut ke Konversi</div>'}</div>
+  </div>`).join("") : '<div class="empty">Tidak ada item yang sesuai filter.</div>';
 }
 
-function setCatTab(scope, tab){
- if(scope==="result") resultCatTab=tab; else historyCatTab=tab;
- const p = scope==="result"?"res":"hist", q = scope==="result"?"result":"history";
- ["BOTH","RAW","KONVERSI"].forEach(k=>{
-  const el=$(p+"Tab"+k); if(!el) return;
+function setCatTab(scope, mode){
+ if(scope==="result"){ resultCatTab=mode; renderCurrentResult(); }
+ else { historyCatTab=mode; renderHistoryDetail(); }
+}
+
+function renderResultBlocks(report, opts){
+ const { prefix, catTab, alignedId, dualId, rawSecId, convSecId, rawSumId, convSumId, rawListId, convListId, statusFilterId, sortId } = opts;
+ const isSpecial = isSpecialAuditMode(report.lokasi);
+ const tabsWrap = $(prefix+"TabBOTH")?.parentElement;
+ if(tabsWrap) tabsWrap.classList.toggle("hidden", isSpecial);
+
+ const statusFilter = $(statusFilterId)?.value||"ALL";
+ const order = $(sortId)?.value||"minus";
+
+ if(isSpecial){
+  $(alignedId)?.classList.add("hidden");
+  $(dualId)?.classList.remove("hidden");
+  $(dualId)?.classList.add("single-mode");
+  $(convSecId)?.classList.add("hidden");
+  $(rawSecId)?.classList.remove("hidden");
+  const allItems = report.items||[];
+  const fItems = sortAndFilter(allItems, order, statusFilter);
+  const titleEl = $(rawSecId)?.querySelector("h3 span:first-child");
+  if(titleEl) titleEl.textContent = `📋 HASIL AUDIT — ${locationLabel(report.lokasi).toUpperCase()}`;
+  if($("rawCount")) $("rawCount").textContent = `${allItems.length} PLU`;
+  $(rawSumId).innerHTML = summaryHTML(allItems);
+  $(rawListId).innerHTML = fItems.map(x=>resultCard(x,null)).join("")||'<div class="empty">Tidak ada data</div>';
+  return;
+ }
+
+ const {convBadgeMap} = evaluatePostKompairBoothPlacement(report);
+ const titleEl = $(rawSecId)?.querySelector("h3 span:first-child");
+ if(titleEl) titleEl.textContent = "📦 HASIL AUDIT RAW";
+
+ ["BOTH","RAW","KONVERSI"].forEach(m=>{
+  const el = $(prefix+"Tab"+m); if(!el) return;
   el.classList.remove("active-both","active-raw","active-konv");
-  if(k===tab) el.classList.add(k==="RAW"?"active-raw":k==="KONVERSI"?"active-konv":"active-both");
+  if(catTab===m) el.classList.add(m==="BOTH"?"active-both":m==="RAW"?"active-raw":"active-konv");
  });
- $(q+"AlignedContainer")?.classList.toggle("hidden",tab!=="BOTH");
- $(q+"DualContainer")?.classList.toggle("hidden",tab==="BOTH");
- $(q+"RawSection")?.classList.toggle("hidden",tab==="KONVERSI");
- $(q+"ConvSection")?.classList.toggle("hidden",tab==="RAW");
+ const raws = (report.items||[]).filter(x=>x.kategori==="RAW"), convs = (report.items||[]).filter(x=>x.kategori==="KONVERSI");
+ if(catTab==="BOTH"){
+  $(alignedId)?.classList.remove("hidden"); $(dualId)?.classList.add("hidden");
+  renderAlignedPairs(report.items||[],order,statusFilter,alignedId,convBadgeMap);
+ } else {
+  $(alignedId)?.classList.add("hidden"); $(dualId)?.classList.remove("hidden");
+  $(rawSecId)?.classList.toggle("hidden",catTab!=="RAW");
+  $(convSecId)?.classList.toggle("hidden",catTab!=="KONVERSI");
+  const fR = sortAndFilter(raws,order,statusFilter), fC = sortAndFilter(convs,order,statusFilter);
+  $(rawSumId).innerHTML = summaryHTML(raws); $(convSumId).innerHTML = summaryHTML(convs);
+  $(rawListId).innerHTML = fR.map(x=>resultCard(x,convBadgeMap)).join("")||'<div class="empty">Tidak ada data RAW</div>';
+  $(convListId).innerHTML = fC.map(x=>resultCard(x,convBadgeMap)).join("")||'<div class="empty">Tidak ada data Konversi</div>';
+ }
 }
 
 function renderCurrentResult(){
- if(!audit||!isCompleted(audit)) return;
+ if(!audit) return;
  recalculateReport(audit);
  renderRecheckControls();
- const order = $("sortOrder")?.value||"minus", sf = $("resultStatusFilter")?.value||"ALL";
- const rawAll = audit.items.filter(x=>x.kategori==="RAW"), convAll = audit.items.filter(x=>x.kategori==="KONVERSI");
- const raw = sortAndFilter(rawAll,order,sf), conv = sortAndFilter(convAll,order,sf);
- const {convBadgeMap} = evaluatePostKompairBoothPlacement(audit);
- if($("resultTopSummary")) $("resultTopSummary").innerHTML = resultTopHeaderHTML(audit);
- if($("locationSplitPanel")) $("locationSplitPanel").innerHTML = locationSplitHTML(audit);
- if($("boothPlacementPanel")) $("boothPlacementPanel").innerHTML = boothPlacementPanelHTML(audit);
- if($("scenario5AlertPanel")) $("scenario5AlertPanel").innerHTML = scenario5AlertHTML(audit);
- if($("menuRecommendationPanel")) $("menuRecommendationPanel").innerHTML = menuRecommendationHTML(audit);
- if($("comparePanel")) $("comparePanel").innerHTML = comparePanelHTML(audit);
- if($("specialMinusPanel")) $("specialMinusPanel").innerHTML = specialMinusPanelHTML(audit);
- if($("resultRawNotesPanel")) $("resultRawNotesPanel").innerHTML = rawMinusNotesDisplayHTML(audit);
- if($("rawCount")) $("rawCount").textContent = rawAll.length+" PLU";
- if($("konversiCount")) $("konversiCount").textContent = convAll.length+" PLU";
- if($("rawTabBadge")) $("rawTabBadge").textContent = `(${rawAll.length})`;
- if($("konvTabBadge")) $("konvTabBadge").textContent = `(${convAll.length})`;
- if($("rawSummary")) $("rawSummary").innerHTML = summaryHTML(rawAll);
- if($("konversiSummary")) $("konversiSummary").innerHTML = summaryHTML(convAll);
- if($("resultAlignedContainer")) $("resultAlignedContainer").innerHTML = renderAlignedRowsHTML(audit.items,order,sf,true,convBadgeMap);
- if($("rawResults")) $("rawResults").innerHTML = raw.map(x=>resultCard(x,convBadgeMap)).join("")||'<div class="empty" style="grid-column:1/-1">Tidak ada item sesuai filter.</div>';
- if($("konversiResults")) $("konversiResults").innerHTML = conv.map(x=>resultCard(x,convBadgeMap)).join("")||'<div class="empty" style="grid-column:1/-1">Tidak ada item sesuai filter.</div>';
- setCatTab("result",resultCatTab);
+ const raws = audit.items.filter(x=>x.kategori==="RAW"), convs = audit.items.filter(x=>x.kategori==="KONVERSI");
+ if($("rawTabBadge")) $("rawTabBadge").textContent = `(${raws.length})`;
+ if($("konvTabBadge")) $("konvTabBadge").textContent = `(${convs.length})`;
+ if($("rawCount")) $("rawCount").textContent = raws.length+" PLU";
+ if($("konversiCount")) $("konversiCount").textContent = convs.length+" PLU";
+ $("resultTopSummary").innerHTML = resultTopHeaderHTML(audit);
+ $("reportTriSummaryPanel").innerHTML = reportTriSummaryHTML(audit);
+ $("locationSplitPanel").innerHTML = locationSplitHTML(audit);
+ $("physicalMovePanel").innerHTML = physicalMovePanelHTML(audit);
+ $("boothPlacementPanel").innerHTML = boothPlacementPanelHTML(audit);
+ $("scenario5PlusPanel").innerHTML = scenario5PlusPanelHTML(audit);
+ $("scenario5AlertPanel").innerHTML = scenario5AlertHTML(audit);
+ $("menuRecommendationPanel").innerHTML = isSpecialAuditMode(audit.lokasi) ? "" : menuRecommendationHTML(audit);
+ $("comparePanel").innerHTML = comparePanelHTML(audit);
+ $("specialMinusPanel").innerHTML = specialMinusPanelHTML(audit);
+ $("resultRawNotesPanel").innerHTML = rawMinusNotesDisplayHTML(audit);
+ renderResultBlocks(audit,{
+  prefix:"res",catTab:resultCatTab,alignedId:"resultAlignedContainer",dualId:"resultDualContainer",
+  rawSecId:"resultRawSection",convSecId:"resultConvSection",rawSumId:"rawSummary",convSumId:"konversiSummary",
+  rawListId:"rawResults",convListId:"konversiResults",statusFilterId:"resultStatusFilter",sortId:"sortOrder"
+ });
 }
 
+// HISTORY & EXPORT
 function renderHistory(){
- auditHistory = sortHistoryBySoDateDesc(auditHistory);
- const el = $("historyList"); if(!el) return;
- if(!auditHistory.length){ el.innerHTML='<div class="empty">Belum ada riwayat audit tersimpan.</div>'; return; }
- el.innerHTML = auditHistory.map((h,i)=>{
-  const items = h.items||[], remEdits = getRemainingHistoryEdits(h), usedEdits = Number(h.editCount||0);
-  const editLabel = remEdits > 0 ? `✏️ Edit (${remEdits}/${MAX_HISTORY_EDITS} sisa)` : `🔒 Edit Habis (${MAX_HISTORY_EDITS}/${MAX_HISTORY_EDITS})`;
-  const editBadge = usedEdits > 0 ? ` · <span class="tag edit-quota-tag">Diedit ${usedEdits}/${MAX_HISTORY_EDITS}x</span>` : "";
+ const sorted = sortHistoryBySoDateDesc(auditHistory);
+ $("historyList").innerHTML = sorted.map(h=>{
+  const origIdx = auditHistory.findIndex(x => String(x.historyId) === String(h.historyId));
+  const m = (h.items||[]).filter(x=>x.selisih<0).length;
+  const p = (h.items||[]).filter(x=>x.selisih>0).length;
+  const qtt = (h.items||[]).filter(x=>isMinesQttItem(x)).length;
+  const stage = Number(h.recheckStage || 0);
+  const remEdits = getRemainingHistoryEdits(h);
+  const usedEdits = Number(h.editCount || 0);
+  const editBadge = `<span class="tag edit-quota-tag">Sisa Edit: ${remEdits}/${MAX_HISTORY_EDITS}</span>`;
+  const recheckBadge = stage > 0 ? `<span class="tag bal-tag">Cek 1–${stage}</span>` : "";
+  const editBtnHtml = remEdits > 0
+   ? `<button class="btn edit" onclick="editHistoryAuditById('${esc(String(h.historyId))}')">✏️ Edit (${remEdits}x)</button>`
+   : `<button class="btn cancel" disabled title="Batas edit 2x sudah tercapai">🔒 Edit Habis</button>`;
   return `<div class="history-card">
-   <div>
-    <strong>${esc(locationLabel(h.lokasi))}</strong> · <span>Auditor: ${esc(h.auditor)}</span>${editBadge}
-    <p>Jam: ${esc(timeText(h.mulaiPada))} - ${esc(timeText(h.selesaiPada))} · Durasi: ${esc(formatDuration(h.mulaiPada,h.selesaiPada))} · ${items.length} PLU · Minus: <span class="minus">${items.filter(x=>x.selisih<0).length}</span> · Plus: <span class="plus">${items.filter(x=>x.selisih>0).length}</span></p>
-    <div class="actions" style="margin-top:10px">
-     <button type="button" class="btn edit" onclick="viewHistory(${i})">Buka Detail</button>
-     <button type="button" class="btn wa-btn" onclick="makeWaReportFromHistoryIndex(${i})">💬 Buat Laporan WA</button>
-     <button type="button" class="btn warn-btn" onclick="editHistoryAuditById('${esc(String(h.historyId))}')" ${remEdits<=0?'disabled':''}>${editLabel}</button>
-     <button type="button" class="btn delete" onclick="deleteHistory(${i})">Hapus</button>
+   <div style="display:flex;align-items:center;gap:13px;flex:1;min-width:0">
+    <div class="history-date-big"><small>Tanggal SO</small><span>${esc(h.tanggal||"-")}</span></div>
+    <div style="min-width:0">
+     <strong>${esc(locationLabel(h.lokasi))}</strong> ${recheckBadge} ${editBadge}
+     <p>Auditor: <b>${esc(h.auditor)}</b> · Minus: <b class="minus">${m}</b> · Plus: <b class="plus">${p}</b> · Mines Qtt: <b class="minus">${qtt}</b>${usedEdits>0?` · Diedit ${usedEdits}x`:""}</p>
     </div>
    </div>
-   <div class="history-date-big"><small>TANGGAL SO</small><span>${esc(h.tanggal||"-")}</span></div>
+   <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <button class="btn wa-btn" onclick="makeWaReportFromHistoryIndex(${origIdx})">💬 Laporan WA</button>
+    ${editBtnHtml}
+    <button class="btn primary" onclick="viewHistory(${origIdx})">Detail</button>
+    <button class="btn blue" onclick="exportSingleHistory(${origIdx})">CSV</button>
+    <button class="btn delete" onclick="deleteHistory(${origIdx})">Hapus</button>
+   </div>
   </div>`;
- }).join("");
+ }).join("") || '<div class="empty">Belum ada riwayat audit.</div>';
 }
 
 function viewHistory(i){
  historyViewing = JSON.parse(JSON.stringify(auditHistory[i]));
  recalculateReport(historyViewing);
- historyCatTab = "BOTH";
- $("historyDetail")?.classList.remove("hidden");
+ historyCatTab="BOTH";
+ $("historyDetail").classList.remove("hidden");
  renderHistoryDetail();
- $("historyDetail")?.scrollIntoView({behavior:"smooth"});
+ $("historyDetail").scrollIntoView({behavior:"smooth"});
 }
+function closeHistoryDetail(){ historyViewing=null; $("historyDetail").classList.add("hidden"); }
 
 function renderHistoryDetail(){
  if(!historyViewing) return;
- recalculateReport(historyViewing);
- const order = $("historySort")?.value||"minus", sf = $("historyStatusFilter")?.value||"ALL";
- const rawAll = (historyViewing.items||[]).filter(x=>x.kategori==="RAW"), convAll = (historyViewing.items||[]).filter(x=>x.kategori==="KONVERSI");
- const raw = sortAndFilter(rawAll,order,sf), conv = sortAndFilter(convAll,order,sf);
- const {convBadgeMap} = evaluatePostKompairBoothPlacement(historyViewing);
-
  const remEdits = getRemainingHistoryEdits(historyViewing);
- const editBtn = $("historyDetailEditBtn");
- if(editBtn){
-  editBtn.disabled = remEdits <= 0;
-  editBtn.textContent = remEdits > 0 ? `✏️ Edit Audit (${remEdits}/${MAX_HISTORY_EDITS} sisa)` : `🔒 Edit Habis (${MAX_HISTORY_EDITS}/${MAX_HISTORY_EDITS})`;
+ const detailEditBtn = $("historyDetailEditBtn");
+ if(detailEditBtn){
+  detailEditBtn.disabled = remEdits <= 0;
+  detailEditBtn.textContent = remEdits > 0 ? `✏️ Edit Audit (Sisa ${remEdits}/${MAX_HISTORY_EDITS}x)` : "🔒 Batas Edit 2x Habis";
  }
-
- if($("historyResultInfo")) $("historyResultInfo").innerHTML = resultTopHeaderHTML(historyViewing);
- if($("historyLocationSplit")) $("historyLocationSplit").innerHTML = locationSplitHTML(historyViewing);
- if($("historyBoothPlacement")) $("historyBoothPlacement").innerHTML = boothPlacementPanelHTML(historyViewing);
- if($("historyScenario5Alert")) $("historyScenario5Alert").innerHTML = scenario5AlertHTML(historyViewing);
- if($("historyMenuRecommendation")) $("historyMenuRecommendation").innerHTML = menuRecommendationHTML(historyViewing);
- if($("historyComparePanel")) $("historyComparePanel").innerHTML = comparePanelHTML(historyViewing);
- if($("historySpecialMinusPanel")) $("historySpecialMinusPanel").innerHTML = specialMinusPanelHTML(historyViewing);
- if($("historyRawNotesPanel")) $("historyRawNotesPanel").innerHTML = rawMinusNotesDisplayHTML(historyViewing);
- if($("historyAlignedContainer")) $("historyAlignedContainer").innerHTML = renderAlignedRowsHTML(historyViewing.items||[],order,sf,true,convBadgeMap);
- if($("historyRawSummary")) $("historyRawSummary").innerHTML = summaryHTML(rawAll);
- if($("historyKonversiSummary")) $("historyKonversiSummary").innerHTML = summaryHTML(convAll);
- if($("historyRawResults")) $("historyRawResults").innerHTML = raw.map(x=>resultCard(x,convBadgeMap)).join("")||'<div class="empty" style="grid-column:1/-1">Tidak ada item sesuai filter.</div>';
- if($("historyKonversiResults")) $("historyKonversiResults").innerHTML = conv.map(x=>resultCard(x,convBadgeMap)).join("")||'<div class="empty" style="grid-column:1/-1">Tidak ada item sesuai filter.</div>';
- setCatTab("history",historyCatTab);
+ $("historyResultInfo").innerHTML = resultTopHeaderHTML(historyViewing);
+ $("historyReportTriSummary").innerHTML = reportTriSummaryHTML(historyViewing);
+ $("historyLocationSplit").innerHTML = locationSplitHTML(historyViewing);
+ $("historyPhysicalMove").innerHTML = physicalMovePanelHTML(historyViewing);
+ $("historyBoothPlacement").innerHTML = boothPlacementPanelHTML(historyViewing);
+ $("historyScenario5Plus").innerHTML = scenario5PlusPanelHTML(historyViewing);
+ $("historyScenario5Alert").innerHTML = scenario5AlertHTML(historyViewing);
+ $("historyMenuRecommendation").innerHTML = isSpecialAuditMode(historyViewing.lokasi) ? "" : menuRecommendationHTML(historyViewing);
+ $("historyComparePanel").innerHTML = comparePanelHTML(historyViewing);
+ $("historySpecialMinusPanel").innerHTML = specialMinusPanelHTML(historyViewing);
+ $("historyRawNotesPanel").innerHTML = rawMinusNotesDisplayHTML(historyViewing);
+ renderResultBlocks(historyViewing,{
+  prefix:"hist",catTab:historyCatTab,alignedId:"historyAlignedContainer",dualId:"historyDualContainer",
+  rawSecId:"historyRawSection",convSecId:"historyConvSection",rawSumId:"historyRawSummary",convSumId:"historyKonversiSummary",
+  rawListId:"historyRawResults",convListId:"historyKonversiResults",statusFilterId:"historyStatusFilter",sortId:"historySort"
+ });
 }
 
-function closeHistoryDetail(){ historyViewing=null; $("historyDetail")?.classList.add("hidden"); }
-function deleteHistory(i){ if(!confirm("Hapus riwayat audit ini?")) return; auditHistory.splice(i,1); saveHistory(); renderHistory(); closeHistoryDetail(); }
-
-function exportPDF(fromHistory=false){
- const src = fromHistory ? historyViewing : audit;
- if(!src) return;
- if(fromHistory){
-  const prev = audit; audit = src; renderCurrentResult();
-  window.addEventListener("afterprint",()=>{ audit=prev; if(audit&&isCompleted(audit))renderCurrentResult(); renderHistoryDetail(); },{once:true});
-  window.print();
- } else { renderCurrentResult(); window.print(); }
+function deleteHistory(i){
+ if(!confirm("Hapus riwayat audit ini?")) return;
+ const delId = auditHistory[i]?.historyId;
+ auditHistory.splice(i,1); saveHistory();
+ if(historyViewing?.historyId===delId) closeHistoryDetail();
+ renderHistory();
 }
 
-function exportAllHistory(){
- if(!auditHistory.length) return alert("Belum ada riwayat audit.");
- const rows = [["No","Tanggal SO","Jam Mulai","Jam Selesai","Durasi","Mode Audit","Auditor","Jumlah Diedit","Total PLU","Minus","Plus","Sesuai"]];
- auditHistory.forEach((h,i)=>{ const it=h.items||[]; rows.push([i+1,h.tanggal||"",timeText(h.mulaiPada),timeText(h.selesaiPada),formatDuration(h.mulaiPada,h.selesaiPada),locationLabel(h.lokasi),h.auditor,`${Number(h.editCount||0)}/${MAX_HISTORY_EDITS}`,it.length,it.filter(x=>x.selisih<0).length,it.filter(x=>x.selisih>0).length,it.filter(x=>x.selisih===0).length]); });
- const a = document.createElement("a");
- a.href = URL.createObjectURL(new Blob([rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\n")],{type:"text/csv;charset=utf-8;"}));
- a.download = `riwayat-audit-poin-coffee-${today()}.csv`; a.click();
-}
+function exportPDF(){ window.print(); }
+function exportSingleHistory(i){ const r=auditHistory[i]; if(r) downloadCSV(`audit_${r.lokasi}_${r.tanggal}.csv`,[["Lokasi","Tanggal","Auditor","PLU","Nama","Kategori","Satuan","Komputer","Mines_Qtt","Fisik_Akhir","Selisih","Catatan_RAW_Minus"],...r.items.map(x=>[locationLabel(r.lokasi),r.tanggal,r.auditor,x.plu,x.nama,getItemKindLabel(x),x.satuan,x.komputer,isMinesQttItem(x)?"YA":"TIDAK",x.fisikBersih,x.selisih,x.catatanMinusRAW||""])]); }
+function exportAllHistory(){ if(!auditHistory.length)return alert("Belum ada riwayat."); downloadCSV("semua_riwayat_audit.csv",[["Lokasi","Tanggal","Auditor","PLU","Nama","Kategori","Satuan","Komputer","Mines_Qtt","Fisik_Akhir","Selisih","Catatan_RAW_Minus"],...auditHistory.flatMap(r=>r.items.map(x=>[locationLabel(r.lokasi),r.tanggal,r.auditor,x.plu,x.nama,getItemKindLabel(x),x.satuan,x.komputer,isMinesQttItem(x)?"YA":"TIDAK",x.fisikBersih,x.selisih,x.catatanMinusRAW||""]))]); }
+function downloadCSV(name, rows){ const csv=rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\n"); const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8;"})); a.download=name; a.click(); }
 </script>
 </body>
 </html>
