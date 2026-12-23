@@ -9,9 +9,10 @@
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:var(--bg);color:var(--text)}
 header{background:var(--green);color:#fff;padding:18px 28px}
-.brand-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 header h2{margin:0;letter-spacing:1px;font-size:21px;white-space:nowrap}
 header p{margin:5px 0 0;color:#bdcec2;font-size:10.5px;letter-spacing:1.8px;white-space:nowrap}
+.header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .live-badge{display:inline-flex;align-items:center;gap:8px;background:#11271e;border:1px solid #355d49;padding:7px 13px;border-radius:999px;font-size:11px;color:#d6e6dc;white-space:nowrap}
 .spinner{width:14px;height:14px;border:2px solid #ffffff38;border-top-color:var(--gold);border-radius:50%;animation:spin .75s linear infinite;display:none}
 .live-badge.syncing .spinner{display:inline-block}
@@ -19,6 +20,17 @@ header p{margin:5px 0 0;color:#bdcec2;font-size:10.5px;letter-spacing:1.8px;whit
 .live-badge.syncing .live-dot{display:none}
 .live-badge.error .live-dot{background:#e05a52}
 @keyframes spin{to{transform:rotate(360deg)}}
+.hdr-btn{border:1px solid #48735d;background:#153126;color:#fff;padding:7px 11px;border-radius:8px;font-size:11px;font-weight:bold;cursor:pointer}
+.hdr-btn:hover{background:var(--gold);color:var(--green);border-color:var(--gold)}
+
+/* AUTH GATE */
+.auth-gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#132b21 0%,#244b36 100%)}
+.auth-card{width:100%;max-width:420px;background:#fff;border-radius:16px;padding:24px;box-shadow:0 22px 55px rgba(0,0,0,.28);border:1px solid #e6ece8}
+.auth-card h2{margin:0 0 4px;color:var(--green);font-size:21px}
+.auth-card p{margin:0 0 16px;color:var(--muted);font-size:12px;line-height:1.5}
+.auth-field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.auth-field label{font-size:11px;font-weight:bold;color:#44564b}
+.auth-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 
 .layout{display:flex;min-height:calc(100vh - 78px)}
 .sidebar{width:225px;flex-shrink:0;background:#244334;padding:20px 14px;color:#fff}
@@ -331,7 +343,7 @@ th{background:#f3f6f3;color:#526357}
 @media print{
  @page{size:A4 portrait;margin:9mm}
  body{background:#fff;color:#111;font-size:10px}
- header,.sidebar,.no-print,#pageMaster,#pageRecipes,#pageAuditStart,#pageHistory,.page-title,.modal-overlay,.floating-audit-bar,.result-floating-bar,.res-controls-bar{display:none!important}
+ header,.sidebar,.no-print,#pageMaster,#pageRecipes,#pageAuditStart,#pageHistory,.page-title,.modal-overlay,.floating-audit-bar,.result-floating-bar,.res-controls-bar,#authGate{display:none!important}
  .layout{display:block;min-height:0}main{padding:0}#pageAudit{display:block!important}
  #auditStart,#auditWorkspace{display:none!important}#auditResult{display:block!important}
  .panel{box-shadow:none;border:0;padding:0;margin:0 0 8px}
@@ -341,16 +353,36 @@ th{background:#f3f6f3;color:#526357}
 </style>
 </head>
 <body>
+
+<!-- AUTH GATE: EMAIL & PASSWORD FIREBASE SAJA -->
+<div id="authGate" class="auth-gate">
+ <div class="auth-card">
+  <h2>☕ POIN COFFEE</h2>
+  <p>Masuk menggunakan Email dan Password akun Firebase yang terdaftar.</p>
+  <form id="emailLoginForm">
+   <div class="auth-field"><label>Email Firebase</label><input id="authEmail" type="email" required autocomplete="username" placeholder="nama@domain.com"></div>
+   <div class="auth-field"><label>Password</label><input id="authPass" type="password" required autocomplete="current-password" placeholder="Masukkan password"></div>
+   <div class="auth-actions"><button class="btn primary" style="width:100%" type="submit">Masuk</button></div>
+  </form>
+ </div>
+</div>
+
+<!-- APLIKASI UTAMA -->
+<div id="appShell" class="hidden">
 <header>
  <div class="brand-row">
   <div>
    <h2>☕ POIN COFFEE</h2>
    <p>RAW MATERIAL AUDIT SYSTEM</p>
   </div>
-  <div id="headerLiveBadge" class="live-badge syncing" title="Status sinkronisasi real-time Firebase">
-   <span class="spinner"></span>
-   <span class="live-dot"></span>
-   <span id="headerSyncLabel">Menghubungkan...</span>
+  <div class="header-right">
+   <span id="activeUserBadge" class="live-badge">Akun: -</span>
+   <button type="button" class="hdr-btn" onclick="logoutFirebase()">Keluar</button>
+   <div id="headerLiveBadge" class="live-badge syncing" title="Status sinkronisasi real-time Firebase">
+    <span class="spinner"></span>
+    <span class="live-dot"></span>
+    <span id="headerSyncLabel">Menghubungkan...</span>
+   </div>
   </div>
  </div>
 </header>
@@ -679,6 +711,7 @@ th{background:#f3f6f3;color:#526357}
 </div>
 </main>
 </div>
+</div>
 
 <!-- MODAL EDIT MASTER PLU SARANA / KOPI BAPER -->
 <div id="editSaranaBaperModal" class="modal-overlay hidden" onclick="if(event.target===this) closeModal('editSaranaBaperModal')">
@@ -810,6 +843,7 @@ th{background:#f3f6f3;color:#526357}
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-database-compat.js"></script>
 <script>
 const $ = id => document.getElementById(id);
@@ -828,8 +862,9 @@ let editId = null, editSbId = null, editRecipeId = null, recipeFilterVarian = "A
 let compSearch = "", compFilter = "ALL", physicalSearch = "", physicalFilter = "ALL", selectedCompareKeys = new Set();
 let isRemoteApplying = false, resultCatTab = "BOTH", historyCatTab = "BOTH";
 let draftRecipeRows = [], modalRecipeRows = [], draftRawMinusNotes = {};
+let firebaseListenersAttached = false;
 
-// FIREBASE REALTIME
+// FIREBASE REALTIME + AUTH (EMAIL & PASSWORD SAJA)
 firebase.initializeApp({
  apiKey: "AIzaSyCyHTZUxx3C4zL4ef1wXth6JsD8BME2JOY",
  authDomain: "point-coffee-audit.firebaseapp.com",
@@ -839,11 +874,61 @@ firebase.initializeApp({
  messagingSenderId: "325832398615",
  appId: "1:325832398615:web:c4b864109fcf7cc8930952"
 });
+const auth = firebase.auth();
 const db = firebase.database();
 const refMaster = db.ref("poinCoffee/masterPLU");
 const refSaranaBaper = db.ref("poinCoffee/saranaBaperPLU");
 const refRecipes = db.ref("poinCoffee/menuRecipes");
 const refHistory = db.ref("poinCoffee/auditHistory");
+
+const isAuthenticated = () => Boolean(auth.currentUser);
+
+function defaultAuditorNameFromEmail(email){
+ const prefix = String(email || "").split("@")[0] || "";
+ return prefix.replace(/[._-]+/g, " ").trim();
+}
+
+function renderAuthGate(){
+ const user = auth.currentUser;
+ const unlocked = Boolean(user);
+
+ $("authGate")?.classList.toggle("hidden", unlocked);
+ $("appShell")?.classList.toggle("hidden", !unlocked);
+
+ if(!unlocked){
+  updateFloatingBarVisibility();
+  return;
+ }
+
+ if($("activeUserBadge")) $("activeUserBadge").textContent = `Akun: ${user.email || "-"}`;
+ if($("auditPerson") && !String($("auditPerson").value||"").trim()){
+  $("auditPerson").value = defaultAuditorNameFromEmail(user.email);
+ }
+ initFirebaseRealtime();
+ renderMaster();
+ renderSaranaBaperMaster();
+ renderRecipeRows("draft");
+ renderRecipes();
+ onAuditModeChange();
+ if(audit) renderAudit();
+ updateFloatingBarVisibility();
+}
+
+$("emailLoginForm")?.addEventListener("submit", async e=>{
+ e.preventDefault();
+ const email = ($("authEmail")?.value||"").trim();
+ const pass = $("authPass")?.value || "";
+ try{
+  await auth.signInWithEmailAndPassword(email, pass);
+  if($("authPass")) $("authPass").value = "";
+ }catch(err){
+  alert("Login gagal: " + err.message);
+ }
+});
+
+async function logoutFirebase(){
+ await auth.signOut();
+}
 
 const arrayToMap = (arr, k) => Object.fromEntries((arr||[]).filter(Boolean).map((x,i)=>[String(x[k]??`i_${i}`),x]));
 const mapToArray = v => !v ? [] : (Array.isArray(v) ? v.filter(Boolean) : Object.values(v).filter(Boolean));
@@ -865,9 +950,12 @@ function stampLive(label = "Realtime", kind = "ok"){
  if(lbl) lbl.textContent = `${label} · ${jam}`;
 }
 
-function pushToFirebase(ref, arr, idField){
- if(isRemoteApplying) return;
- ref.set(arrayToMap(arr, idField)).then(()=>stampLive("Realtime")).catch(()=>stampLive("Error Push","bad"));
+function pushToFirebase(targetRef, arr, idField){
+ if(isRemoteApplying || !auth.currentUser) return;
+ targetRef.set(arrayToMap(arr, idField)).then(()=>stampLive("Realtime")).catch(err=>{
+  const isPerm = String(err?.code||"").includes("PERMISSION") || String(err?.message||"").toLowerCase().includes("permission");
+  stampLive(isPerm ? "Rules Ditolak" : "Error Push", "bad");
+ });
 }
 function saveMaster(){ localStorage.setItem("masterPLU", JSON.stringify(masterPLU)); pushToFirebase(refMaster, masterPLU, "id"); }
 function saveSaranaBaper(){ localStorage.setItem("poinSaranaBaperPLU", JSON.stringify(saranaBaperPLU)); pushToFirebase(refSaranaBaper, saranaBaperPLU, "id"); }
@@ -875,7 +963,15 @@ function saveRecipes(){ localStorage.setItem("poinMenuRecipes", JSON.stringify(m
 function saveAudit(){ localStorage.setItem("poinAuditMandiri", JSON.stringify(audit)); }
 function saveHistory(){ localStorage.setItem("poinAuditHistory", JSON.stringify(auditHistory)); pushToFirebase(refHistory, auditHistory, "historyId"); }
 
+function handleDbError(err){
+ const msg = String(err?.message||"").toLowerCase();
+ stampLive(msg.includes("permission") ? "Rules Ditolak" : "Error Sync", "bad");
+}
+
 function initFirebaseRealtime(){
+ if(firebaseListenersAttached || !auth.currentUser) return;
+ firebaseListenersAttached = true;
+
  refMaster.on("value", snap => {
   isRemoteApplying = true;
   try{
@@ -886,7 +982,8 @@ function initFirebaseRealtime(){
    renderMaster(); renderRecipeRows("draft"); renderRecipes();
    stampLive("Realtime");
   } finally { isRemoteApplying = false; }
- });
+ }, handleDbError);
+
  refSaranaBaper.on("value", snap => {
   isRemoteApplying = true;
   try{
@@ -896,7 +993,8 @@ function initFirebaseRealtime(){
    renderSaranaBaperMaster();
    stampLive("Realtime");
   } finally { isRemoteApplying = false; }
- });
+ }, handleDbError);
+
  refRecipes.on("value", snap => {
   isRemoteApplying = true;
   try{
@@ -905,7 +1003,8 @@ function initFirebaseRealtime(){
    localStorage.setItem("poinMenuRecipes", JSON.stringify(menuRecipes));
    renderRecipes(); stampLive("Realtime");
   } finally { isRemoteApplying = false; }
- });
+ }, handleDbError);
+
  refHistory.on("value", snap => {
   isRemoteApplying = true;
   try{
@@ -918,7 +1017,8 @@ function initFirebaseRealtime(){
    }
    stampLive("Realtime");
   } finally { isRemoteApplying = false; }
- });
+ }, handleDbError);
+
  db.ref(".info/connected").on("value", snap => {
   const ok = Boolean(snap.val());
   stampLive(ok ? "Realtime" : "Offline", ok ? "ok" : "bad");
@@ -963,7 +1063,7 @@ function getItemKindLabel(item){
 const isMinesQttItem = item => Number(item?.komputer) < 0;
 const getRemainingHistoryEdits = h => Math.max(0, MAX_HISTORY_EDITS - Number(h?.editCount || 0));
 
-// LAPORAN WHATSAPP & LINK HALAMAN DETAIL (MEMUAT ITEM MINUS, ITEM PLUS, ITEM MINES QTT + LABEL RAW/KONVERSI)
+// LAPORAN WHATSAPP & LINK HALAMAN DETAIL
 function buildDetailPageUrl(historyId){
  const basePath = window.location.pathname.replace(/[^/]*$/, "");
  return `${window.location.origin}${basePath}detail.html?id=${encodeURIComponent(String(historyId))}`;
@@ -1024,10 +1124,12 @@ function sendReportToWa(report){
 
 function ensureReportSavedForWa(reportObj){
  recalculateReport(reportObj);
+ const userEmail = auth.currentUser?.email || "";
  if(reportObj.historyId != null){
   const existingIdx = auditHistory.findIndex(h => String(h.historyId) === String(reportObj.historyId));
   const copy = JSON.parse(JSON.stringify(reportObj));
   copy.saved = true;
+  if(userEmail) copy.auditedBy = copy.auditedBy || userEmail;
   if(existingIdx >= 0) auditHistory[existingIdx] = copy;
   else auditHistory.unshift(copy);
   auditHistory = sortHistoryBySoDateDesc(auditHistory);
@@ -1038,6 +1140,7 @@ function ensureReportSavedForWa(reportObj){
  copy.historyId = Date.now();
  copy.editCount = copy.editCount || 0;
  copy.saved = true;
+ if(userEmail) copy.auditedBy = userEmail;
  auditHistory.unshift(copy);
  auditHistory = sortHistoryBySoDateDesc(auditHistory);
  saveHistory();
@@ -1066,7 +1169,7 @@ function makeWaReportFromHistoryDetail(){
  sendReportToWa(historyViewing);
 }
 
-// RINGKASAN 3 KELOMPOK LAPORAN (ITEM MINUS, ITEM PLUS, ITEM MINES QTT) DENGAN LABEL RAW / KONVERSI
+// RINGKASAN 3 KELOMPOK LAPORAN (ITEM MINUS, ITEM PLUS, ITEM MINES QTT)
 function reportTriSummaryHTML(report){
  const items = report?.items || [];
  const minusList = [...items.filter(x => Number(x.selisih) < 0)].sort((a,b)=>Number(a.selisih)-Number(b.selisih));
@@ -1126,12 +1229,8 @@ document.addEventListener("DOMContentLoaded",()=>{
  if($("auditDate")) $("auditDate").value = today();
  $("kategori")?.addEventListener("change",categoryChanged);
  $("mKategori")?.addEventListener("change",modalCategoryChanged);
- syncRecipesWithMaster();
- syncActiveAuditWithMaster();
- renderMaster(); renderSaranaBaperMaster(); renderRecipeRows("draft"); renderRecipes();
- initFirebaseRealtime();
- onAuditModeChange();
- if(audit) renderAudit();
+ auth.onAuthStateChanged(renderAuthGate);
+ renderAuthGate();
 });
 window.addEventListener("scroll",updateFloatingBarVisibility,{passive:true});
 window.addEventListener("resize",updateFloatingBarVisibility,{passive:true});
@@ -1675,7 +1774,8 @@ function onAuditModeChange(){
 
 function startAudit(){
  const loc = $("auditLocation")?.value || "SO_BAHAN_BAKU";
- const person = ($("auditPerson")?.value||"").trim();
+ const userEmail = auth.currentUser?.email || "";
+ const person = ($("auditPerson")?.value||"").trim() || defaultAuditorNameFromEmail(userEmail) || userEmail;
  if(!person) return alert("Masukkan nama auditor!");
 
  let sourceItems = [];
@@ -1695,7 +1795,9 @@ function startAudit(){
 
  const isSpecial = isSpecialAuditMode(loc);
  audit = {
-  lokasi:loc, tanggal:$("auditDate")?.value||today(), auditor:person, mulaiPada:new Date().toISOString(),
+  lokasi:loc, tanggal:$("auditDate")?.value||today(), auditor:person,
+  auditedBy: userEmail || person,
+  mulaiPada:new Date().toISOString(),
   status:isSpecial ? "computer_special" : "computer_raw",
   combinedZone: loc === "SO_KOPI_BAPER" ? "BOOTH" : "GUDANG",
   balanced:false, appliedKeys:[], compareLogs:[], saved:false,
@@ -1709,9 +1811,10 @@ function startAudit(){
 function resetAuditToInitial(){
  audit=null; saveAudit(); selectedCompareKeys.clear(); resultCatTab="BOTH"; draftRawMinusNotes={};
  compSearch=""; compFilter="ALL"; physicalSearch=""; physicalFilter="ALL";
- if($("auditPerson")) $("auditPerson").value="";
- if($("auditDate")) $("auditDate").value=today();
- if($("auditLocation")) $("auditLocation").value="SO_BAHAN_BAKU";
+ const userEmail = auth.currentUser?.email || "";
+ if($("auditPerson")) $("auditPerson").value = defaultAuditorNameFromEmail(userEmail);
+ if($("auditDate")) $("auditDate").value = today();
+ if($("auditLocation")) $("auditLocation").value = "SO_BAHAN_BAKU";
  onAuditModeChange(); renderAudit(); window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -1904,7 +2007,7 @@ function renderFloatingBarContent(){
 
 function updateFloatingBarVisibility(){
  const bar = $("floatingAuditBar"), ws = $("auditWorkspace"), pA = $("pageAudit");
- if(!bar||!ws||!pA||pA.classList.contains("hidden")||ws.classList.contains("hidden")||!audit||isCompleted(audit)){ bar?.classList.remove("is-floating"); return; }
+ if(!isAuthenticated()||!bar||!ws||!pA||pA.classList.contains("hidden")||ws.classList.contains("hidden")||!audit||isCompleted(audit)){ bar?.classList.remove("is-floating"); return; }
  const r = ws.getBoundingClientRect();
  const show = r.top<12 && r.bottom>120;
  bar.classList.toggle("is-floating",show);
@@ -3022,8 +3125,10 @@ function finalizeAndSaveAuditToDatabase(notesMap){
    x.catatanMinusRAW = "";
   }
  });
+ const userEmail = auth.currentUser?.email || "";
  const copy = JSON.parse(JSON.stringify(audit));
  copy.saved = true;
+ if(userEmail) copy.auditedBy = copy.auditedBy || userEmail;
 
  if(copy.editingHistoryId != null){
   const targetHistId = String(copy.editingHistoryId);
@@ -3128,15 +3233,16 @@ function editHistoryAuditFromDetail(){
  editHistoryAuditById(historyViewing.historyId);
 }
 
-// RENDER HASIL & RIWAYAT (TERMASUK POSISI GUDANG & BOOTH AKHIR PASCA-KOMPAIR)
+// RENDER HASIL & RIWAYAT
 function resultTopHeaderHTML(r){
  const items = r.items||[];
  const stage = Number(r.recheckStage || 0);
  const editCount = Number(r.editCount || 0);
  const recheckInfo = stage > 0 ? `<span><b>Cek Terpakai:</b> Cek 1–${stage}</span>` : "";
  const editInfo = editCount > 0 ? `<span><b>Diedit:</b> ${editCount}/${MAX_HISTORY_EDITS}x</span>` : "";
+ const accInfo = r.auditedBy ? `<span><b>Akun:</b> ${esc(r.auditedBy)}</span>` : "";
  const minesQttCount = items.filter(x => isMinesQttItem(x)).length;
- return `<div class="res-header-center"><h2 class="res-main-title">${esc(locationLabel(r.lokasi))}</h2><div class="res-meta-inline"><span><b>Auditor:</b> ${esc(r.auditor)}</span><span><b>Tgl SO:</b> ${esc(r.tanggal||"-")}</span><span><b>Durasi:</b> ${esc(formatDuration(r.mulaiPada,r.selesaiPada))}</span>${recheckInfo}${editInfo}</div><div class="res-counts-inline"><span class="res-count-pill">PLU Diaudit: <b>${items.length}</b></span><span class="res-count-pill">Item Minus: <b class="minus">${items.filter(x=>x.selisih<0).length}</b></span><span class="res-count-pill">Item Plus: <b class="plus">${items.filter(x=>x.selisih>0).length}</b></span><span class="res-count-pill">Item Mines Qtt: <b class="minus">${minesQttCount}</b></span></div></div>`;
+ return `<div class="res-header-center"><h2 class="res-main-title">${esc(locationLabel(r.lokasi))}</h2><div class="res-meta-inline"><span><b>Auditor:</b> ${esc(r.auditor)}</span>${accInfo}<span><b>Tgl SO:</b> ${esc(r.tanggal||"-")}</span><span><b>Durasi:</b> ${esc(formatDuration(r.mulaiPada,r.selesaiPada))}</span>${recheckInfo}${editInfo}</div><div class="res-counts-inline"><span class="res-count-pill">PLU Diaudit: <b>${items.length}</b></span><span class="res-count-pill">Item Minus: <b class="minus">${items.filter(x=>x.selisih<0).length}</b></span><span class="res-count-pill">Item Plus: <b class="plus">${items.filter(x=>x.selisih>0).length}</b></span><span class="res-count-pill">Item Mines Qtt: <b class="minus">${minesQttCount}</b></span></div></div>`;
 }
 
 function locationSplitHTML(r){
@@ -3170,8 +3276,9 @@ function locationSplitHTML(r){
    const bAwal = x.boothRawAsli != null ? Number(x.boothRawAsli) : (Number(x.boothRaw)||0);
    return bAkhir > 0 || bAwal > 0;
   }
-  const v = x.boothKonvAkhir != null ? Number(x.boothKonvAkhir) : Number(x.fisikBersihAsli ?? x.fisikBersih);
-  return (Number(v)||0) > 0;
+  const cAkhir = x.boothKonvAkhir != null ? Number(x.boothKonvAkhir) : (Number(x.fisikBersih)||0);
+  const cAwal = x.fisikBersihAsli != null ? Number(x.fisikBersihAsli) : (Number(x.fisikBersih)||0);
+  return cAkhir > 0 || cAwal > 0;
  }).map(x=>{
   if(x.kategori==="RAW"){
    const bAkhir = x.boothRawAkhir != null ? Number(x.boothRawAkhir) : (Number(x.boothRaw)||0);
@@ -3179,144 +3286,124 @@ function locationSplitHTML(r){
    const diffB = Math.round((bAkhir - bAwal)*1000)/1000;
    const pill = diffB !== 0 ? `<span class="loc-delta-pill">Awal ${fmt(bAwal)} → ${fmtSigned(diffB)}</span>` : "";
    const iceDetail = isIceItem(x) ? ` <span class="muted">(10kg: ${fmt(x.boothIce10??0)}, 5kg: ${fmt(x.boothIce5??0)})</span>` : "";
-   return `<tr><td><b>${esc(x.plu)}</b></td><td>[RAW] ${esc(x.nama)} <span class="tag raw">RAW</span>${iceDetail}${pill}</td><td style="text-align:right;white-space:nowrap"><b>${fmt(bAkhir)} ${esc(x.satuan)}</b></td></tr>`;
+   return `<tr><td><b>${esc(x.plu)}</b></td><td>[RAW] ${esc(x.nama)}${iceDetail}${pill}</td><td style="text-align:right;white-space:nowrap"><b>${fmt(bAkhir)} ${esc(x.satuan)}</b></td></tr>`;
   }
-  const vAkhir = x.boothKonvAkhir != null ? Number(x.boothKonvAkhir) : Number(x.fisikBersihAsli ?? x.fisikBersih);
-  const vAwal = Number(x.fisikBersihAsli ?? x.fisikBersih) || 0;
-  const diffC = Math.round((vAkhir - vAwal)*1000)/1000;
-  const pill = diffC !== 0 ? `<span class="loc-delta-pill">Awal ${fmt(vAwal)} → ${fmtSigned(diffC)}</span>` : "";
-  return `<tr><td><b>${esc(x.plu)}</b></td><td>[KONVERSI] ${esc(x.nama)} <span class="tag konversi">KONVERSI</span>${pill}</td><td style="text-align:right;white-space:nowrap"><b>${fmt(vAkhir)} ${esc(x.satuan)}</b></td></tr>`;
+  const cAkhir = x.boothKonvAkhir != null ? Number(x.boothKonvAkhir) : (Number(x.fisikBersih)||0);
+  const cAwal = x.fisikBersihAsli != null ? Number(x.fisikBersihAsli) : (Number(x.fisikBersih)||0);
+  const diffC = Math.round((cAkhir - cAwal)*1000)/1000;
+  const pill = diffC !== 0 ? `<span class="loc-delta-pill">Awal ${fmt(cAwal)} → ${fmtSigned(diffC)}</span>` : "";
+  return `<tr><td><b>${esc(x.plu)}</b></td><td>[KONVERSI] ${esc(x.nama)}${pill}</td><td style="text-align:right;white-space:nowrap"><b>${fmt(cAkhir)} ${esc(x.satuan)}</b></td></tr>`;
  }).join("") || `<tr><td colspan="3" class="empty" style="padding:12px">Tidak ada stok di Booth</td></tr>`;
 
- return `<div class="loc-split-grid"><div class="loc-split-box"><h4>📦 Posisi Barang Gudang (Terupdate)</h4><table class="loc-compact-table"><thead><tr><th>PLU</th><th>Nama Barang</th><th style="text-align:right">Stok</th></tr></thead><tbody>${whRows}</tbody></table></div><div class="loc-split-box booth-col"><h4>🏪 Posisi Barang Booth (Terupdate)</h4><table class="loc-compact-table"><thead><tr><th>PLU</th><th>Nama Barang</th><th style="text-align:right">Stok</th></tr></thead><tbody>${btRows}</tbody></table></div></div>`;
+ return `<div class="loc-split-grid"><div class="loc-split-box"><h4>📦 Posisi Barang Gudang (Setelah Kompair)</h4><table class="loc-compact-table"><thead><tr><th>PLU</th><th>Nama Barang</th><th style="text-align:right">Stok</th></tr></thead><tbody>${whRows}</tbody></table></div><div class="loc-split-box booth-col"><h4>🏪 Posisi Barang Booth (Setelah Kompair)</h4><table class="loc-compact-table"><thead><tr><th>PLU</th><th>Nama Barang</th><th style="text-align:right">Stok</th></tr></thead><tbody>${btRows}</tbody></table></div></div>`;
 }
 
-function sortAndFilter(items, order, statusFilter){
- const f = statusFilter==="MINUS"?items.filter(x=>Number(x.selisih)<0)
-  :statusFilter==="PLUS"?items.filter(x=>Number(x.selisih)>0)
-  :statusFilter==="MINES_QTT"?items.filter(x=>isMinesQttItem(x))
-  :statusFilter==="SAME"?items.filter(x=>Number(x.selisih)===0):items;
- const a = [...f];
- if(order==="minus") a.sort((x,y)=>x.selisih-y.selisih);
- else if(order==="plus") a.sort((x,y)=>y.selisih-x.selisih);
- else if(order==="plu") a.sort((x,y)=>x.plu.localeCompare(y.plu,undefined,{numeric:true}));
- else if(order==="name") a.sort((x,y)=>x.nama.localeCompare(y.nama));
- return a;
+function sortItems(list, mode){
+ const arr=[...list];
+ if(mode==="minus") return arr.sort((a,b)=>(a.selisih<0&&b.selisih>=0)?-1:(b.selisih<0&&a.selisih>=0)?1:a.selisih-b.selisih);
+ if(mode==="plus") return arr.sort((a,b)=>(a.selisih>0&&b.selisih<=0)?-1:(b.selisih>0&&a.selisih<=0)?1:b.selisih-a.selisih);
+ if(mode==="plu") return arr.sort((a,b)=>String(a.plu).localeCompare(String(b.plu),undefined,{numeric:true}));
+ return arr.sort((a,b)=>String(a.nama).localeCompare(String(b.nama)));
 }
 
-const summaryHTML = items => `<div class="mini-stat"><span>PLUS</span><strong class="plus">${items.filter(x=>x.selisih>0).length}</strong></div><div class="mini-stat"><span>MINUS</span><strong class="minus">${items.filter(x=>x.selisih<0).length}</strong></div><div class="mini-stat"><span>MINES QTT</span><strong class="minus">${items.filter(x=>isMinesQttItem(x)).length}</strong></div>`;
-
-function resultCard(x, convBadgeMap){
- const cls = x.selisih>0?"plus":x.selisih<0?"minus":"same";
- const kind = getItemKindLabel(x);
- const kindBadgeCls = kind === "RAW" ? "raw" : (kind === "KONVERSI" ? "konversi" : "loc-tag");
- const minesQtt = isMinesQttItem(x);
- const bal = Number(x.penyeimbangRAW)||0;
- const fAwal = (x.fisikBersihAsli!=null)?Number(x.fisikBersihAsli):(Number(x.fisikBersih)||0);
- const fAkhir = bal!==0 ? Math.round((fAwal+bal)*1000)/1000 : (Number(x.fisikBersih)||0);
- const note = String(x.catatanMinusRAW||"").trim();
- const unitMark = x.kategori==="KONVERSI" && convBadgeMap ? convBadgeMap.get(x.id) : null;
- const ratioNum = Number(x.isiBersih);
- const plusUnitHint = (x.kategori==="KONVERSI" && Number(x.selisih)>0 && bal===0 && Number.isFinite(ratioNum) && ratioNum>0 && Math.floor((Number(x.selisih)+1e-9)/ratioNum)>0)
-  ? `Plus ${Math.floor((Number(x.selisih)+1e-9)/ratioNum)}` : null;
- const iceRawInfo = (x.kategori==="RAW" && isIceItem(x))
-  ? `<div class="bal-note" style="background:#f0f9ff;border-color:#bfe3f7;color:#114b6e">🧊 Gudang: 10kg (${fmt(x.gudangIce10??0)}) + 5kg (${fmt(x.gudangIce5??0)}) · Booth: 10kg (${fmt(x.boothIce10??0)}) + 5kg (${fmt(x.boothIce5??0)})</div>` : "";
- return `<div class="res-mini-card ${x.selisih>0?"is-plus":x.selisih<0?"is-minus":""}">
-  <div class="res-mini-top"><div><div class="res-mini-name">[${esc(kind)}] ${esc(x.nama)}${unitMark!=null?`<span class="conv-unit-mark" title="Tempatkan di Booth (${unitMark})">(${unitMark})</span>`:""}</div><div class="res-mini-plu"><span class="tag ${kindBadgeCls}">${esc(kind)}</span> · PLU ${esc(x.plu)} · ${esc(x.satuan)}${minesQtt?` · <span class="tag qtt-tag">Mines Qtt</span>`:""}</div></div><span class="res-mini-badge ${cls}">${fmtSigned(x.selisih)}</span></div>
-  <div class="res-mini-metrics"><div><span>Komputer</span><strong class="${minesQtt?'minus':''}">${fmt(x.komputer)}</strong></div><div><span>Fisik</span><strong>${fmt(fAkhir)}</strong></div><div><span>Selisih</span><strong class="${cls}">${fmtSigned(x.selisih)}</strong></div></div>
-  ${iceRawInfo}
-  ${plusUnitHint?`<div class="bal-note" style="background:#eef9f2;border-color:#b7dfc6;color:#1b6839">Setara: <b>${esc(plusUnitHint)}</b> (1 RAW = ${fmt(ratioNum)} ${esc(x.satuan)})</div>`:""}
-  ${bal!==0?`<div class="bal-note">Awal: <b>${fmt(fAwal)}</b> → Kompair: <b>${fmtSigned(bal)}</b> → Akhir: <b>${fmt(fAkhir)}</b></div>`:""}
-  ${note?`<div class="bal-note" style="border-color:#e9b9b3;background:#fff4f3;color:#8e201a"><b>Catatan RAW:</b> ${esc(note)}</div>`:""}
- </div>`;
+function filterItemsByStatus(list, statusFilter){
+ if(statusFilter==="MINUS") return list.filter(x=>Number(x.selisih)<0);
+ if(statusFilter==="PLUS") return list.filter(x=>Number(x.selisih)>0);
+ if(statusFilter==="MINES_QTT") return list.filter(x=>isMinesQttItem(x));
+ if(statusFilter==="SAME") return list.filter(x=>Number(x.selisih)===0);
+ return list;
 }
 
-function renderAlignedPairs(items, order, statusFilter, containerId, convBadgeMap){
- const raws = items.filter(x=>x.kategori==="RAW"), convs = items.filter(x=>x.kategori==="KONVERSI");
- const rawByPlu = new Map(raws.map(r=>[String(r.plu).trim(),r]));
- const convsByRaw = new Map(), orphanConvs = [];
- convs.forEach(c=>{
-  const lks = parseRawLinks(c.rawLink).filter(p=>rawByPlu.has(p));
-  if(lks.length){ if(!convsByRaw.has(lks[0])) convsByRaw.set(lks[0],[]); convsByRaw.get(lks[0]).push(c); }
-  else orphanConvs.push(c);
+function summaryHTML(list){
+ const s=list.filter(x=>x.selisih===0).length,p=list.filter(x=>x.selisih>0).length,m=list.filter(x=>x.selisih<0).length;
+ return `<div class="mini-stat"><span>SESUAI</span><strong class="same">${s}</strong></div><div class="mini-stat"><span>PLUS</span><strong class="plus">${p}</strong></div><div class="mini-stat"><span>MINUS</span><strong class="minus">${m}</strong></div>`;
+}
+
+function resultCardHTML(x, convBadgeMap=null){
+ const st=x.hasilStatus||(x.selisih>0?"PLUS":x.selisih<0?"MINUS":"SESUAI");
+ const cls=st==="MINUS"?"is-minus":st==="PLUS"?"is-plus":"";
+ const bCls=st==="MINUS"?"minus":st==="PLUS"?"plus":"same";
+ const isQttMinus = isMinesQttItem(x);
+ const unitMark = (convBadgeMap && x.kategori==="KONVERSI" && convBadgeMap.get(x.id))
+  ? `<span class="conv-unit-mark">(${convBadgeMap.get(x.id)})</span>` : "";
+ const qttTag = isQttMinus ? ` <span class="tag qtt-tag">MINES QTT</span>` : "";
+ const noteHtml = (x.kategori==="RAW" && String(x.catatanMinusRAW||"").trim())
+  ? `<div class="bal-note" style="background:#fff4f3;border-color:#e9b7b2;color:#8e1e18"><b>Catatan RAW:</b> ${esc(x.catatanMinusRAW)}</div>` : "";
+ return `<div class="res-mini-card ${cls}"><div class="res-mini-top"><div><div class="res-mini-name">${esc(x.nama)}${unitMark}${qttTag}</div><div class="res-mini-plu">PLU ${esc(x.plu)} · ${esc(getItemKindLabel(x))} · ${esc(x.satuan)}</div></div><span class="res-mini-badge ${bCls}">${st==="MINUS"?"−":st==="PLUS"?"+":"="} ${fmtSigned(x.selisih)}</span></div><div class="res-mini-metrics"><div><span>Komputer</span><strong class="${isQttMinus?'minus':''}">${fmt(x.komputer)}</strong></div><div><span>Fisik</span><strong>${fmt(x.fisikBersih)}</strong></div><div><span>Selisih</span><strong class="${bCls}">${fmtSigned(x.selisih)}</strong></div></div>${x.penyeimbangRAW?`<div class="bal-note"><b>Kompair:</b> ${esc(x.kompairKeterangan)}</div>`:""}${noteHtml}</div>`;
+}
+
+function buildAlignedPairs(rawList, convList){
+ const rows=[], usedConv=new Set(), convByRaw=new Map();
+ convList.forEach(c=>parseRawLinks(c.rawLink).forEach(rp=>{if(!convByRaw.has(rp))convByRaw.set(rp,[]);convByRaw.get(rp).push(c);}));
+ rawList.forEach(r=>{
+  const linked=(convByRaw.get(r.plu)||[]).filter(c=>!usedConv.has(c.id));
+  if(linked.length){linked.forEach(c=>usedConv.add(c.id));rows.push({raw:r,convs:linked});}
+  else rows.push({raw:r,convs:[]});
  });
- const rows = [];
- raws.forEach(r=>{
-  const lc = convsByRaw.get(String(r.plu).trim())||[];
-  if(!lc.length) rows.push({raw:r,conv:null});
-  else lc.forEach((c,i)=>rows.push({raw:i===0?r:null,conv:c}));
- });
- orphanConvs.forEach(c=>rows.push({raw:null,conv:c}));
- const matchS = x => !x || (statusFilter==="ALL"?true:statusFilter==="MINUS"?Number(x.selisih)<0:statusFilter==="PLUS"?Number(x.selisih)>0:statusFilter==="MINES_QTT"?isMinesQttItem(x):Number(x.selisih)===0);
- const filt = rows.filter(rw=>{
-  if(statusFilter==="ALL") return true;
-  return (rw.raw&&matchS(rw.raw))||(rw.conv&&matchS(rw.conv));
- });
- filt.sort((a,b)=>{
-  const va=a.raw||a.conv, vb=b.raw||b.conv;
-  if(order==="minus") return Math.min(a.raw?Number(a.raw.selisih):0,a.conv?Number(a.conv.selisih):0)-Math.min(b.raw?Number(b.raw.selisih):0,b.conv?Number(b.conv.selisih):0);
-  if(order==="plus") return Math.max(b.raw?Number(b.raw.selisih):0,b.conv?Number(b.conv.selisih):0)-Math.max(a.raw?Number(a.raw.selisih):0,a.conv?Number(a.conv.selisih):0);
-  if(order==="plu") return String(va.plu).localeCompare(String(vb.plu),undefined,{numeric:true});
-  return String(va.nama).localeCompare(String(vb.nama));
- });
- $(containerId).innerHTML = filt.length ? filt.map(rw=>`
-  <div class="aligned-pair-row">
-   <div class="aligned-col-wrap"><span class="aligned-col-head raw-lbl">📦 RAW</span>${rw.raw?resultCard(rw.raw,convBadgeMap):'<div class="aligned-empty-slot">Tidak ada PLU RAW</div>'}</div>
-   <div class="aligned-col-wrap"><span class="aligned-col-head konv-lbl">⚡ KONVERSI</span>${rw.conv?resultCard(rw.conv,convBadgeMap):'<div class="aligned-empty-slot">Belum tertaut ke Konversi</div>'}</div>
-  </div>`).join("") : '<div class="empty">Tidak ada item yang sesuai filter.</div>';
+ convList.filter(c=>!usedConv.has(c.id)).forEach(c=>rows.push({raw:null,convs:[c]}));
+ return rows;
 }
 
-function setCatTab(scope, mode){
- if(scope==="result"){ resultCatTab=mode; renderCurrentResult(); }
- else { historyCatTab=mode; renderHistoryDetail(); }
+function setCatTab(scope, tab){
+ if(scope==="result"){
+  resultCatTab=tab;
+  ["BOTH","RAW","KONVERSI"].forEach(k=>{const el=$("resTab"+k);if(el)el.className="res-cat-tab"+(k===tab?(k==="RAW"?" active-raw":k==="KONVERSI"?" active-konv":" active-both"):"");});
+  renderCurrentResult();
+ } else {
+  historyCatTab=tab;
+  ["BOTH","RAW","KONVERSI"].forEach(k=>{const el=$("histTab"+k);if(el)el.className="res-cat-tab"+(k===tab?(k==="RAW"?" active-raw":k==="KONVERSI"?" active-konv":" active-both"):"");});
+  renderHistoryDetail();
+ }
 }
 
-function renderResultBlocks(report, opts){
- const { prefix, catTab, alignedId, dualId, rawSecId, convSecId, rawSumId, convSumId, rawListId, convListId, statusFilterId, sortId } = opts;
+function renderSplitResults(report, opts){
+ const items = report.items||[];
+ const {convBadgeMap} = evaluatePostKompairBoothPlacement(report);
+ const statusFilter = $(opts.statusFilterId)?.value || "ALL";
+ const filteredItems = filterItemsByStatus(items, statusFilter);
  const isSpecial = isSpecialAuditMode(report.lokasi);
- const tabsWrap = $(prefix+"TabBOTH")?.parentElement;
- if(tabsWrap) tabsWrap.classList.toggle("hidden", isSpecial);
-
- const statusFilter = $(statusFilterId)?.value||"ALL";
- const order = $(sortId)?.value||"minus";
 
  if(isSpecial){
-  $(alignedId)?.classList.add("hidden");
-  $(dualId)?.classList.remove("hidden");
-  $(dualId)?.classList.add("single-mode");
-  $(convSecId)?.classList.add("hidden");
-  $(rawSecId)?.classList.remove("hidden");
-  const allItems = report.items||[];
-  const fItems = sortAndFilter(allItems, order, statusFilter);
-  const titleEl = $(rawSecId)?.querySelector("h3 span:first-child");
-  if(titleEl) titleEl.textContent = `📋 HASIL AUDIT — ${locationLabel(report.lokasi).toUpperCase()}`;
-  if($("rawCount")) $("rawCount").textContent = `${allItems.length} PLU`;
-  $(rawSumId).innerHTML = summaryHTML(allItems);
-  $(rawListId).innerHTML = fItems.map(x=>resultCard(x,null)).join("")||'<div class="empty">Tidak ada data</div>';
+  if($(opts.alignedId)) $(opts.alignedId).innerHTML = "";
+  $(opts.dualId)?.classList.remove("hidden");
+  $(opts.dualId)?.classList.add("single-mode");
+  $(opts.rawSecId)?.classList.remove("hidden");
+  $(opts.convSecId)?.classList.add("hidden");
+  const list = sortItems(filteredItems, opts.sortMode);
+  if($(opts.rawSummaryId)) $(opts.rawSummaryId).innerHTML = summaryHTML(filteredItems);
+  if($(opts.rawResultsId)) $(opts.rawResultsId).innerHTML = list.map(x=>resultCardHTML(x,convBadgeMap)).join("") || '<div class="empty">Tidak ada item untuk filter ini.</div>';
   return;
  }
 
- const {convBadgeMap} = evaluatePostKompairBoothPlacement(report);
- const titleEl = $(rawSecId)?.querySelector("h3 span:first-child");
- if(titleEl) titleEl.textContent = "📦 HASIL AUDIT RAW";
+ const rawAll = items.filter(x=>x.kategori==="RAW"), convAll = items.filter(x=>x.kategori==="KONVERSI");
+ if(opts.rawBadgeId && $(opts.rawBadgeId)) $(opts.rawBadgeId).textContent = `(${rawAll.length})`;
+ if(opts.konvBadgeId && $(opts.konvBadgeId)) $(opts.konvBadgeId).textContent = `(${convAll.length})`;
+ if(opts.rawCountId && $(opts.rawCountId)) $(opts.rawCountId).textContent = `${rawAll.length} PLU`;
+ if(opts.konvCountId && $(opts.konvCountId)) $(opts.konvCountId).textContent = `${convAll.length} PLU`;
 
- ["BOTH","RAW","KONVERSI"].forEach(m=>{
-  const el = $(prefix+"Tab"+m); if(!el) return;
-  el.classList.remove("active-both","active-raw","active-konv");
-  if(catTab===m) el.classList.add(m==="BOTH"?"active-both":m==="RAW"?"active-raw":"active-konv");
- });
- const raws = (report.items||[]).filter(x=>x.kategori==="RAW"), convs = (report.items||[]).filter(x=>x.kategori==="KONVERSI");
- if(catTab==="BOTH"){
-  $(alignedId)?.classList.remove("hidden"); $(dualId)?.classList.add("hidden");
-  renderAlignedPairs(report.items||[],order,statusFilter,alignedId,convBadgeMap);
- } else {
-  $(alignedId)?.classList.add("hidden"); $(dualId)?.classList.remove("hidden");
-  $(rawSecId)?.classList.toggle("hidden",catTab!=="RAW");
-  $(convSecId)?.classList.toggle("hidden",catTab!=="KONVERSI");
-  const fR = sortAndFilter(raws,order,statusFilter), fC = sortAndFilter(convs,order,statusFilter);
-  $(rawSumId).innerHTML = summaryHTML(raws); $(convSumId).innerHTML = summaryHTML(convs);
-  $(rawListId).innerHTML = fR.map(x=>resultCard(x,convBadgeMap)).join("")||'<div class="empty">Tidak ada data RAW</div>';
-  $(convListId).innerHTML = fC.map(x=>resultCard(x,convBadgeMap)).join("")||'<div class="empty">Tidak ada data Konversi</div>';
+ const rawFiltered = sortItems(filteredItems.filter(x=>x.kategori==="RAW"), opts.sortMode);
+ const convFiltered = sortItems(filteredItems.filter(x=>x.kategori==="KONVERSI"), opts.sortMode);
+
+ if(opts.tab==="BOTH"){
+  $(opts.dualId)?.classList.add("hidden");
+  $(opts.alignedId)?.classList.remove("hidden");
+  const pairs = buildAlignedPairs(rawFiltered, convFiltered);
+  if($(opts.alignedId)) $(opts.alignedId).innerHTML = pairs.map(p=>`<div class="aligned-pair-row"><div class="aligned-col-wrap"><span class="aligned-col-head raw-lbl">📦 RAW</span>${p.raw?resultCardHTML(p.raw,convBadgeMap):'<div class="aligned-empty-slot">Tidak ada RAW (atau terfilter)</div>'}</div><div class="aligned-col-wrap"><span class="aligned-col-head konv-lbl">⚡ KONVERSI</span>${p.convs.length?p.convs.map(c=>resultCardHTML(c,convBadgeMap)).join(""): '<div class="aligned-empty-slot">Tidak ada Konversi (atau terfilter)</div>'}</div></div>`).join("") || '<div class="empty">Tidak ada item untuk filter ini.</div>';
+  return;
+ }
+ $(opts.alignedId)?.classList.add("hidden");
+ $(opts.dualId)?.classList.remove("hidden");
+ $(opts.dualId)?.classList.add("single-mode");
+ const showR = opts.tab==="RAW", showC = opts.tab==="KONVERSI";
+ $(opts.rawSecId)?.classList.toggle("hidden",!showR);
+ $(opts.convSecId)?.classList.toggle("hidden",!showC);
+ if(showR){
+  if($(opts.rawSummaryId)) $(opts.rawSummaryId).innerHTML = summaryHTML(rawFiltered);
+  if($(opts.rawResultsId)) $(opts.rawResultsId).innerHTML = rawFiltered.map(x=>resultCardHTML(x,convBadgeMap)).join("") || '<div class="empty">Tidak ada item RAW untuk filter ini.</div>';
+ }
+ if(showC){
+  if($(opts.konvSummaryId)) $(opts.konvSummaryId).innerHTML = summaryHTML(convFiltered);
+  if($(opts.konvResultsId)) $(opts.konvResultsId).innerHTML = convFiltered.map(x=>resultCardHTML(x,convBadgeMap)).join("") || '<div class="empty">Tidak ada item KONVERSI untuk filter ini.</div>';
  }
 }
 
@@ -3324,112 +3411,112 @@ function renderCurrentResult(){
  if(!audit) return;
  recalculateReport(audit);
  renderRecheckControls();
- const raws = audit.items.filter(x=>x.kategori==="RAW"), convs = audit.items.filter(x=>x.kategori==="KONVERSI");
- if($("rawTabBadge")) $("rawTabBadge").textContent = `(${raws.length})`;
- if($("konvTabBadge")) $("konvTabBadge").textContent = `(${convs.length})`;
- if($("rawCount")) $("rawCount").textContent = raws.length+" PLU";
- if($("konversiCount")) $("konversiCount").textContent = convs.length+" PLU";
- $("resultTopSummary").innerHTML = resultTopHeaderHTML(audit);
- $("reportTriSummaryPanel").innerHTML = reportTriSummaryHTML(audit);
- $("locationSplitPanel").innerHTML = locationSplitHTML(audit);
- $("physicalMovePanel").innerHTML = physicalMovePanelHTML(audit);
- $("boothPlacementPanel").innerHTML = boothPlacementPanelHTML(audit);
- $("scenario5PlusPanel").innerHTML = scenario5PlusPanelHTML(audit);
- $("scenario5AlertPanel").innerHTML = scenario5AlertHTML(audit);
- $("menuRecommendationPanel").innerHTML = isSpecialAuditMode(audit.lokasi) ? "" : menuRecommendationHTML(audit);
- $("comparePanel").innerHTML = comparePanelHTML(audit);
- $("specialMinusPanel").innerHTML = specialMinusPanelHTML(audit);
- $("resultRawNotesPanel").innerHTML = rawMinusNotesDisplayHTML(audit);
- renderResultBlocks(audit,{
-  prefix:"res",catTab:resultCatTab,alignedId:"resultAlignedContainer",dualId:"resultDualContainer",
-  rawSecId:"resultRawSection",convSecId:"resultConvSection",rawSumId:"rawSummary",convSumId:"konversiSummary",
-  rawListId:"rawResults",convListId:"konversiResults",statusFilterId:"resultStatusFilter",sortId:"sortOrder"
+ const isSpecial = isSpecialAuditMode(audit.lokasi);
+ document.querySelectorAll("#auditResult .res-cat-tabs").forEach(el=>el.classList.toggle("hidden",isSpecial));
+ if($("resultTopSummary")) $("resultTopSummary").innerHTML = resultTopHeaderHTML(audit);
+ if($("reportTriSummaryPanel")) $("reportTriSummaryPanel").innerHTML = reportTriSummaryHTML(audit);
+ if($("locationSplitPanel")) $("locationSplitPanel").innerHTML = locationSplitHTML(audit);
+ if($("physicalMovePanel")) $("physicalMovePanel").innerHTML = physicalMovePanelHTML(audit);
+ if($("boothPlacementPanel")) $("boothPlacementPanel").innerHTML = boothPlacementPanelHTML(audit);
+ if($("scenario5PlusPanel")) $("scenario5PlusPanel").innerHTML = scenario5PlusPanelHTML(audit);
+ if($("scenario5AlertPanel")) $("scenario5AlertPanel").innerHTML = scenario5AlertHTML(audit);
+ if($("menuRecommendationPanel")) $("menuRecommendationPanel").innerHTML = menuRecommendationHTML(audit);
+ if($("comparePanel")) $("comparePanel").innerHTML = comparePanelHTML(audit);
+ if($("specialMinusPanel")) $("specialMinusPanel").innerHTML = specialMinusPanelHTML(audit);
+ if($("resultRawNotesPanel")) $("resultRawNotesPanel").innerHTML = rawMinusNotesDisplayHTML(audit);
+ renderSplitResults(audit,{
+  tab:isSpecial?"RAW":resultCatTab, sortMode:$("sortOrder")?.value||"minus", statusFilterId:"resultStatusFilter",
+  alignedId:"resultAlignedContainer", dualId:"resultDualContainer",
+  rawSecId:"resultRawSection", convSecId:"resultConvSection",
+  rawBadgeId:"rawTabBadge", konvBadgeId:"konvTabBadge", rawCountId:"rawCount", konvCountId:"konversiCount",
+  rawSummaryId:"rawSummary", rawResultsId:"rawResults", konversiSummaryId:"konversiSummary", konversiResultsId:"konversiResults"
  });
 }
 
-// HISTORY & EXPORT
 function renderHistory(){
- const sorted = sortHistoryBySoDateDesc(auditHistory);
- $("historyList").innerHTML = sorted.map(h=>{
-  const origIdx = auditHistory.findIndex(x => String(x.historyId) === String(h.historyId));
-  const m = (h.items||[]).filter(x=>x.selisih<0).length;
-  const p = (h.items||[]).filter(x=>x.selisih>0).length;
-  const qtt = (h.items||[]).filter(x=>isMinesQttItem(x)).length;
-  const stage = Number(h.recheckStage || 0);
-  const remEdits = getRemainingHistoryEdits(h);
-  const usedEdits = Number(h.editCount || 0);
-  const editBadge = `<span class="tag edit-quota-tag">Sisa Edit: ${remEdits}/${MAX_HISTORY_EDITS}</span>`;
-  const recheckBadge = stage > 0 ? `<span class="tag bal-tag">Cek 1–${stage}</span>` : "";
-  const editBtnHtml = remEdits > 0
-   ? `<button class="btn edit" onclick="editHistoryAuditById('${esc(String(h.historyId))}')">✏️ Edit (${remEdits}x)</button>`
-   : `<button class="btn cancel" disabled title="Batas edit 2x sudah tercapai">🔒 Edit Habis</button>`;
+ auditHistory = sortHistoryBySoDateDesc(auditHistory);
+ const el = $("historyList"); if(!el) return;
+ el.innerHTML = auditHistory.length ? auditHistory.map((h,i)=>{
+  const items = h.items||[];
+  const minesQtt = items.filter(x=>isMinesQttItem(x)).length;
+  const stage = Number(h.recheckStage||0);
+  const editCount = Number(h.editCount||0);
+  const remainingEdits = getRemainingHistoryEdits(h);
+  const recheckBadge = stage>0 ? ` · <span class="tag bal-tag">Cek 1–${stage}</span>` : "";
+  const editBadge = ` · <span class="tag edit-quota-tag">Edit ${editCount}/${MAX_HISTORY_EDITS}</span>`;
   return `<div class="history-card">
-   <div style="display:flex;align-items:center;gap:13px;flex:1;min-width:0">
-    <div class="history-date-big"><small>Tanggal SO</small><span>${esc(h.tanggal||"-")}</span></div>
-    <div style="min-width:0">
-     <strong>${esc(locationLabel(h.lokasi))}</strong> ${recheckBadge} ${editBadge}
-     <p>Auditor: <b>${esc(h.auditor)}</b> · Minus: <b class="minus">${m}</b> · Plus: <b class="plus">${p}</b> · Mines Qtt: <b class="minus">${qtt}</b>${usedEdits>0?` · Diedit ${usedEdits}x`:""}</p>
-    </div>
+   <div class="history-date-big"><small>Tanggal SO</small><span>${esc(h.tanggal||"-")}</span></div>
+   <div style="flex:1;min-width:0">
+    <strong>${esc(locationLabel(h.lokasi))}</strong>${recheckBadge}${editBadge}
+    <p>Auditor: ${esc(h.auditor)}${h.auditedBy?` · Akun: ${esc(h.auditedBy)}`:""} · Durasi: ${esc(formatDuration(h.mulaiPada,h.selesaiPada))} · Minus: <span class="minus">${items.filter(x=>x.selisih<0).length}</span> · Plus: <span class="plus">${items.filter(x=>x.selisih>0).length}</span> · Mines Qtt: <span class="minus">${minesQtt}</span></p>
    </div>
-   <div style="display:flex;gap:6px;flex-wrap:wrap">
-    <button class="btn wa-btn" onclick="makeWaReportFromHistoryIndex(${origIdx})">💬 Laporan WA</button>
-    ${editBtnHtml}
-    <button class="btn primary" onclick="viewHistory(${origIdx})">Detail</button>
-    <button class="btn blue" onclick="exportSingleHistory(${origIdx})">CSV</button>
-    <button class="btn delete" onclick="deleteHistory(${origIdx})">Hapus</button>
+   <div class="actions no-print" style="margin-top:0">
+    <button class="btn primary" onclick="viewHistory(${i})">Lihat</button>
+    <button class="btn wa-btn" onclick="makeWaReportFromHistoryIndex(${i})">💬 WA</button>
+    <button class="btn edit" onclick="editHistoryAuditById('${esc(String(h.historyId))}')" ${remainingEdits<=0?'disabled title="Batas edit 2x sudah tercapai"':''}>Edit (${remainingEdits})</button>
+    <button class="btn delete" onclick="deleteHistory(${i})">Hapus</button>
    </div>
   </div>`;
- }).join("") || '<div class="empty">Belum ada riwayat audit.</div>';
+ }).join("") : '<div class="empty">Belum ada riwayat audit tersimpan.</div>';
 }
 
 function viewHistory(i){
  historyViewing = JSON.parse(JSON.stringify(auditHistory[i]));
  recalculateReport(historyViewing);
+ $("historyDetail")?.classList.remove("hidden");
  historyCatTab="BOTH";
- $("historyDetail").classList.remove("hidden");
+ ["BOTH","RAW","KONVERSI"].forEach(k=>{const el=$("histTab"+k);if(el)el.className="res-cat-tab"+(k==="BOTH"?" active-both":"");});
  renderHistoryDetail();
- $("historyDetail").scrollIntoView({behavior:"smooth"});
+ $("historyDetail")?.scrollIntoView({behavior:"smooth"});
 }
-function closeHistoryDetail(){ historyViewing=null; $("historyDetail").classList.add("hidden"); }
+function closeHistoryDetail(){ historyViewing=null; $("historyDetail")?.classList.add("hidden"); }
 
 function renderHistoryDetail(){
  if(!historyViewing) return;
- const remEdits = getRemainingHistoryEdits(historyViewing);
- const detailEditBtn = $("historyDetailEditBtn");
- if(detailEditBtn){
-  detailEditBtn.disabled = remEdits <= 0;
-  detailEditBtn.textContent = remEdits > 0 ? `✏️ Edit Audit (Sisa ${remEdits}/${MAX_HISTORY_EDITS}x)` : "🔒 Batas Edit 2x Habis";
+ recalculateReport(historyViewing);
+ const isSpecial = isSpecialAuditMode(historyViewing.lokasi);
+ document.querySelectorAll("#historyDetail .res-cat-tabs").forEach(el=>el.classList.toggle("hidden",isSpecial));
+
+ const remainingEdits = getRemainingHistoryEdits(historyViewing);
+ const editBtn = $("historyDetailEditBtn");
+ if(editBtn){
+  editBtn.disabled = remainingEdits <= 0;
+  editBtn.textContent = remainingEdits > 0 ? `✏️ Edit Audit (Sisa ${remainingEdits}/${MAX_HISTORY_EDITS}x)` : `🔒 Batas Edit Tercapai (${MAX_HISTORY_EDITS}/${MAX_HISTORY_EDITS}x)`;
  }
- $("historyResultInfo").innerHTML = resultTopHeaderHTML(historyViewing);
- $("historyReportTriSummary").innerHTML = reportTriSummaryHTML(historyViewing);
- $("historyLocationSplit").innerHTML = locationSplitHTML(historyViewing);
- $("historyPhysicalMove").innerHTML = physicalMovePanelHTML(historyViewing);
- $("historyBoothPlacement").innerHTML = boothPlacementPanelHTML(historyViewing);
- $("historyScenario5Plus").innerHTML = scenario5PlusPanelHTML(historyViewing);
- $("historyScenario5Alert").innerHTML = scenario5AlertHTML(historyViewing);
- $("historyMenuRecommendation").innerHTML = isSpecialAuditMode(historyViewing.lokasi) ? "" : menuRecommendationHTML(historyViewing);
- $("historyComparePanel").innerHTML = comparePanelHTML(historyViewing);
- $("historySpecialMinusPanel").innerHTML = specialMinusPanelHTML(historyViewing);
- $("historyRawNotesPanel").innerHTML = rawMinusNotesDisplayHTML(historyViewing);
- renderResultBlocks(historyViewing,{
-  prefix:"hist",catTab:historyCatTab,alignedId:"historyAlignedContainer",dualId:"historyDualContainer",
-  rawSecId:"historyRawSection",convSecId:"historyConvSection",rawSumId:"historyRawSummary",convSumId:"historyKonversiSummary",
-  rawListId:"historyRawResults",convListId:"historyKonversiResults",statusFilterId:"historyStatusFilter",sortId:"historySort"
+
+ if($("historyResultInfo")) $("historyResultInfo").innerHTML = resultTopHeaderHTML(historyViewing);
+ if($("historyReportTriSummary")) $("historyReportTriSummary").innerHTML = reportTriSummaryHTML(historyViewing);
+ if($("historyLocationSplit")) $("historyLocationSplit").innerHTML = locationSplitHTML(historyViewing);
+ if($("historyPhysicalMove")) $("historyPhysicalMove").innerHTML = physicalMovePanelHTML(historyViewing);
+ if($("historyBoothPlacement")) $("historyBoothPlacement").innerHTML = boothPlacementPanelHTML(historyViewing);
+ if($("historyScenario5Plus")) $("historyScenario5Plus").innerHTML = scenario5PlusPanelHTML(historyViewing);
+ if($("historyScenario5Alert")) $("historyScenario5Alert").innerHTML = scenario5AlertHTML(historyViewing);
+ if($("historyMenuRecommendation")) $("historyMenuRecommendation").innerHTML = menuRecommendationHTML(historyViewing);
+ if($("historyComparePanel")) $("historyComparePanel").innerHTML = comparePanelHTML(historyViewing);
+ if($("historySpecialMinusPanel")) $("historySpecialMinusPanel").innerHTML = specialMinusPanelHTML(historyViewing);
+ if($("historyRawNotesPanel")) $("historyRawNotesPanel").innerHTML = rawMinusNotesDisplayHTML(historyViewing);
+ renderSplitResults(historyViewing,{
+  tab:isSpecial?"RAW":historyCatTab, sortMode:$("historySort")?.value||"minus", statusFilterId:"historyStatusFilter",
+  alignedId:"historyAlignedContainer", dualId:"historyDualContainer",
+  rawSecId:"historyRawSection", convSecId:"historyConvSection",
+  rawSummaryId:"historyRawSummary", rawResultsId:"historyRawResults", konversiSummaryId:"historyKonversiSummary", konversiResultsId:"historyKonversiResults"
  });
 }
 
 function deleteHistory(i){
  if(!confirm("Hapus riwayat audit ini?")) return;
- const delId = auditHistory[i]?.historyId;
- auditHistory.splice(i,1); saveHistory();
- if(historyViewing?.historyId===delId) closeHistoryDetail();
- renderHistory();
+ auditHistory.splice(i,1); saveHistory(); renderHistory(); closeHistoryDetail();
 }
 
+function exportAllHistory(){
+ if(!auditHistory.length) return alert("Belum ada riwayat audit.");
+ const rows=[["Tanggal SO","Mode Audit","Auditor","Akun","Edit","PLU","Nama","Kategori","Komputer","Fisik Akhir","Selisih","Catatan RAW"]];
+ auditHistory.forEach(h=>(h.items||[]).forEach(x=>rows.push([h.tanggal,locationLabel(h.lokasi),h.auditor,h.auditedBy||"",`${Number(h.editCount||0)}/${MAX_HISTORY_EDITS}`,x.plu,x.nama,getItemKindLabel(x),x.komputer,x.fisikBersih,x.selisih,x.catatanMinusRAW||""])));
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\n")],{type:"text/csv;charset=utf-8;"}));
+ a.download=`riwayat_audit_poin_coffee_${today()}.csv`; a.click();
+}
 function exportPDF(){ window.print(); }
-function exportSingleHistory(i){ const r=auditHistory[i]; if(r) downloadCSV(`audit_${r.lokasi}_${r.tanggal}.csv`,[["Lokasi","Tanggal","Auditor","PLU","Nama","Kategori","Satuan","Komputer","Mines_Qtt","Fisik_Akhir","Selisih","Catatan_RAW_Minus"],...r.items.map(x=>[locationLabel(r.lokasi),r.tanggal,r.auditor,x.plu,x.nama,getItemKindLabel(x),x.satuan,x.komputer,isMinesQttItem(x)?"YA":"TIDAK",x.fisikBersih,x.selisih,x.catatanMinusRAW||""])]); }
-function exportAllHistory(){ if(!auditHistory.length)return alert("Belum ada riwayat."); downloadCSV("semua_riwayat_audit.csv",[["Lokasi","Tanggal","Auditor","PLU","Nama","Kategori","Satuan","Komputer","Mines_Qtt","Fisik_Akhir","Selisih","Catatan_RAW_Minus"],...auditHistory.flatMap(r=>r.items.map(x=>[locationLabel(r.lokasi),r.tanggal,r.auditor,x.plu,x.nama,getItemKindLabel(x),x.satuan,x.komputer,isMinesQttItem(x)?"YA":"TIDAK",x.fisikBersih,x.selisih,x.catatanMinusRAW||""]))]); }
-function downloadCSV(name, rows){ const csv=rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\n"); const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8;"})); a.download=name; a.click(); }
 </script>
 </body>
 </html>
