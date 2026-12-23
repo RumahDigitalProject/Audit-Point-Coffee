@@ -13,7 +13,7 @@ header{background:var(--green);color:#fff;padding:18px 28px}
 header h2{margin:0;letter-spacing:1px;font-size:21px;white-space:nowrap}
 header p{margin:5px 0 0;color:#bdcec2;font-size:10.5px;letter-spacing:1.8px;white-space:nowrap}
 .header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.live-badge{display:inline-flex;align-items:center;gap:8px;background:#11271e;border:1px solid #355d49;padding:7px 13px;border-radius:999px;font-size:11px;color:#d6e6dc;white-space:nowrap}
+.live-badge{display:inline-flex;align-items:center;gap:8px;background:#11271e;border:1px solid #355d49;padding:7px 13px;border-radius:999px;font-size:11px;color:#d6e6dc;white-space:nowrap;font-variant-numeric:tabular-nums}
 .spinner{width:14px;height:14px;border:2px solid #ffffff38;border-top-color:var(--gold);border-radius:50%;animation:spin .75s linear infinite;display:none}
 .live-badge.syncing .spinner{display:inline-block}
 .live-dot{width:8px;height:8px;border-radius:50%;background:#47c178;display:inline-block}
@@ -22,6 +22,18 @@ header p{margin:5px 0 0;color:#bdcec2;font-size:10.5px;letter-spacing:1.8px;whit
 @keyframes spin{to{transform:rotate(360deg)}}
 .hdr-btn{border:1px solid #48735d;background:#153126;color:#fff;padding:7px 11px;border-radius:8px;font-size:11px;font-weight:bold;cursor:pointer}
 .hdr-btn:hover{background:var(--gold);color:var(--green);border-color:var(--gold)}
+
+/* BAR PASSWORD KUNCI EDIT MASTER DATA DI ATAS */
+.edit-lock-bar{margin-top:12px;padding-top:11px;border-top:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.edit-lock-status{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:bold;background:#11271e;border:1px solid #3b634f;color:#e4efe8}
+.edit-lock-status.unlocked{background:#1f4c35;border-color:#6fd196;color:#d9f9e6}
+.edit-lock-form{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.edit-lock-input{width:190px;padding:7px 10px;border-radius:8px;border:1px solid #48735d;background:#10241c;color:#fff;font-size:12px;outline-color:var(--gold)}
+.edit-lock-input::placeholder{color:#9ab2a3}
+.lock-submit-btn{border:0;background:var(--gold);color:var(--green);padding:7px 12px;border-radius:8px;font-size:11px;font-weight:bold;cursor:pointer}
+.lock-submit-btn:hover{filter:brightness(1.05)}
+.lock-relock-btn{border:1px solid #e08d87;background:#4a1b19;color:#ffd8d5;padding:7px 12px;border-radius:8px;font-size:11px;font-weight:bold;cursor:pointer}
+.edit-lock-msg{font-size:11px;color:#ffd29d;font-weight:bold}
 
 /* AUTH GATE */
 .auth-gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#132b21 0%,#244b36 100%)}
@@ -339,6 +351,7 @@ th{background:#f3f6f3;color:#526357}
  .satset-row.triple{grid-template-columns:1fr 1fr}.satset-row.triple .open-qty-col{grid-column:1/-1}
  .result-cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.history-card{align-items:flex-start;flex-direction:column}
  .modal-overlay{padding:10px}.modal-header,.modal-body,.modal-footer{padding:14px 16px}
+ .edit-lock-input{flex:1;min-width:130px;width:auto}
 }
 @media print{
  @page{size:A4 portrait;margin:9mm}
@@ -385,6 +398,19 @@ th{background:#f3f6f3;color:#526357}
    </div>
   </div>
  </div>
+
+ <!-- KUNCI PASSWORD EDIT MASTER PLU & RESEP MENU -->
+ <div class="edit-lock-bar no-print">
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+   <span id="masterEditStatusBadge" class="edit-lock-status">🔒 Mode Lihat (Master PLU &amp; Resep Terkunci)</span>
+   <span id="masterEditMsg" class="edit-lock-msg"></span>
+  </div>
+  <form id="masterEditLockForm" class="edit-lock-form" onsubmit="submitMasterEditPassword(event)">
+   <input id="masterEditPasswordInput" class="edit-lock-input" type="password" autocomplete="off" placeholder="Password edit Master/Resep...">
+   <button id="masterEditUnlockBtn" type="submit" class="lock-submit-btn">Buka Edit</button>
+   <button id="masterEditRelockBtn" type="button" class="lock-relock-btn hidden" onclick="lockMasterEdit()">Kunci</button>
+  </form>
+ </div>
 </header>
 
 <div class="layout">
@@ -407,7 +433,11 @@ th{background:#f3f6f3;color:#526357}
   <div class="stat"><p>Kategori KONVERSI</p><h2 id="totalKonversi">0</h2></div>
  </div>
 
- <section class="panel">
+ <div id="masterReadOnlyNotice" class="notice warn">
+  🔒 <b>Mode Lihat Saja:</b> Kamu tetap bisa mencari &amp; melihat daftar Master PLU / Resep Menu. Masukkan password edit di kolom bagian atas untuk menambah, mengedit, atau menghapus data.
+ </div>
+
+ <section class="panel" id="panelSaranaBaperForm">
   <h3>Input Data Master PLU — All Sarana &amp; Kopi Baper</h3>
   <form id="saranaBaperForm">
    <div class="form-grid-3">
@@ -424,13 +454,13 @@ th{background:#f3f6f3;color:#526357}
   <input id="searchSaranaBaper" placeholder="Cari PLU, nama, atau kategori (Sarana / Kopi Baper)..." oninput="renderSaranaBaperMaster()">
   <div class="table-wrap" style="margin-top:15px">
    <table>
-    <thead><tr><th>No</th><th>PLU</th><th>Nama</th><th>Kategori</th><th>Aksi</th></tr></thead>
+    <thead><tr><th>No</th><th>PLU</th><th>Nama</th><th>Kategori</th><th class="master-action-col">Aksi</th></tr></thead>
     <tbody id="tableSaranaBaperData"></tbody>
    </table>
   </div>
  </section>
 
- <section class="panel">
+ <section class="panel" id="panelPluForm">
   <h3>Tambah Master PLU</h3>
   <form id="pluForm">
    <div class="form-grid">
@@ -464,7 +494,7 @@ th{background:#f3f6f3;color:#526357}
   <input id="search" placeholder="Cari PLU atau nama barang..." oninput="renderMaster()">
   <div class="table-wrap" style="margin-top:15px">
    <table class="master-table">
-    <thead><tr><th>No</th><th>PLU</th><th>Nama Barang</th><th>Kategori</th><th>Satuan</th><th>Berat Kemasan</th><th>Isi Bersih Segel</th><th>Terkait (RAW / Konversi)</th><th>Aksi</th></tr></thead>
+    <thead><tr><th>No</th><th>PLU</th><th>Nama Barang</th><th>Kategori</th><th>Satuan</th><th>Berat Kemasan</th><th>Isi Bersih Segel</th><th>Terkait (RAW / Konversi)</th><th class="master-action-col">Aksi</th></tr></thead>
     <tbody id="tableData"></tbody>
    </table>
   </div>
@@ -480,7 +510,11 @@ th{background:#f3f6f3;color:#526357}
   <div class="stat"><p>Varian COLD</p><h2 id="totalRecipesCold">0</h2></div>
  </div>
 
- <section class="panel">
+ <div id="recipeReadOnlyNotice" class="notice warn">
+  🔒 <b>Mode Lihat Saja:</b> Kamu tetap bisa mencari &amp; melihat daftar Resep Menu. Masukkan password edit di kolom bagian atas untuk menambah, mengedit, atau menghapus resep.
+ </div>
+
+ <section class="panel" id="panelRecipeForm">
   <h3>Tambah Resep Menu (Ukuran REGULAR Normal)</h3>
   <form id="recipeForm">
    <div class="form-grid">
@@ -852,6 +886,7 @@ const closeModal = id => $(id)?.classList.add("hidden");
 const openModal = id => $(id)?.classList.remove("hidden");
 const MAX_HISTORY_EDITS = 2;
 const LARGE_RAW_MINUS_THRESHOLD = 10;
+const MASTER_EDIT_PASSCODE = "2Udr7j$*1";
 
 let masterPLU = JSON.parse(localStorage.getItem("masterPLU") || "[]");
 let saranaBaperPLU = JSON.parse(localStorage.getItem("poinSaranaBaperPLU") || "[]");
@@ -863,6 +898,72 @@ let compSearch = "", compFilter = "ALL", physicalSearch = "", physicalFilter = "
 let isRemoteApplying = false, resultCatTab = "BOTH", historyCatTab = "BOTH";
 let draftRecipeRows = [], modalRecipeRows = [], draftRawMinusNotes = {};
 let firebaseListenersAttached = false;
+let liveStatusState = { label: "Menghubungkan", kind: "sync" };
+let liveClockTimer = null;
+let masterEditUnlocked = false;
+
+const isMasterEditUnlocked = () => Boolean(masterEditUnlocked);
+
+function applyMasterEditLockUI(){
+ const unlocked = isMasterEditUnlocked();
+ const badge = $("masterEditStatusBadge");
+ const msg = $("masterEditMsg");
+ const inp = $("masterEditPasswordInput");
+ const unlockBtn = $("masterEditUnlockBtn");
+ const relockBtn = $("masterEditRelockBtn");
+
+ if(badge){
+  badge.classList.toggle("unlocked", unlocked);
+  badge.textContent = unlocked
+   ? "🔓 Mode Edit Aktif (Master PLU & Resep)"
+   : "🔒 Mode Lihat (Master PLU & Resep Terkunci)";
+ }
+ if(inp){
+  inp.classList.toggle("hidden", unlocked);
+  if(unlocked) inp.value = "";
+ }
+ if(unlockBtn) unlockBtn.classList.toggle("hidden", unlocked);
+ if(relockBtn) relockBtn.classList.toggle("hidden", !unlocked);
+ if(msg && unlocked) msg.textContent = "";
+
+ $("panelSaranaBaperForm")?.classList.toggle("hidden", !unlocked);
+ $("panelPluForm")?.classList.toggle("hidden", !unlocked);
+ $("panelRecipeForm")?.classList.toggle("hidden", !unlocked);
+ $("masterReadOnlyNotice")?.classList.toggle("hidden", unlocked);
+ $("recipeReadOnlyNotice")?.classList.toggle("hidden", !unlocked ? false : true);
+
+ if(!unlocked){
+  closeModal("editSaranaBaperModal");
+  closeModal("editPluModal");
+  closeModal("editRecipeModal");
+ }
+ renderSaranaBaperMaster();
+ renderMaster();
+ renderRecipes();
+}
+
+function submitMasterEditPassword(e){
+ e?.preventDefault();
+ const inp = $("masterEditPasswordInput");
+ const msg = $("masterEditMsg");
+ const val = inp?.value || "";
+ if(val === MASTER_EDIT_PASSCODE){
+  masterEditUnlocked = true;
+  if(msg) msg.textContent = "";
+  applyMasterEditLockUI();
+ } else {
+  masterEditUnlocked = false;
+  if(msg) msg.textContent = "Password salah!";
+  inp?.focus();
+ }
+}
+
+function lockMasterEdit(){
+ masterEditUnlocked = false;
+ const msg = $("masterEditMsg");
+ if(msg) msg.textContent = "Terkunci kembali.";
+ applyMasterEditLockUI();
+}
 
 // FIREBASE REALTIME + AUTH (EMAIL & PASSWORD SAJA)
 firebase.initializeApp({
@@ -880,12 +981,53 @@ const refMaster = db.ref("poinCoffee/masterPLU");
 const refSaranaBaper = db.ref("poinCoffee/saranaBaperPLU");
 const refRecipes = db.ref("poinCoffee/menuRecipes");
 const refHistory = db.ref("poinCoffee/auditHistory");
+const dbRefs = [refMaster, refSaranaBaper, refRecipes, refHistory];
+const connectedRef = db.ref(".info/connected");
 
 const isAuthenticated = () => Boolean(auth.currentUser);
+
+function formatLiveClock(){
+ return new Date().toLocaleTimeString("id-ID", {
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hour12: false
+ }).replace(/\./g, ":");
+}
+
+function renderLiveBadge(){
+ const badge = $("headerLiveBadge");
+ const lbl = $("headerSyncLabel");
+ const jam = formatLiveClock();
+ if(badge){
+  badge.classList.toggle("syncing", liveStatusState.kind === "sync");
+  badge.classList.toggle("error", liveStatusState.kind === "bad");
+ }
+ if(lbl){
+  lbl.textContent = `${liveStatusState.label} · ${jam}`;
+ }
+}
+
+function startLiveClock(){
+ renderLiveBadge();
+ if(liveClockTimer) clearInterval(liveClockTimer);
+ liveClockTimer = setInterval(renderLiveBadge, 1000);
+}
+
+function stampLive(label = "Realtime", kind = "ok"){
+ liveStatusState = { label, kind };
+ renderLiveBadge();
+}
 
 function defaultAuditorNameFromEmail(email){
  const prefix = String(email || "").split("@")[0] || "";
  return prefix.replace(/[._-]+/g, " ").trim();
+}
+
+function detachFirebaseRealtime(){
+ dbRefs.forEach(r => r.off("value"));
+ connectedRef.off("value");
+ firebaseListenersAttached = false;
 }
 
 function renderAuthGate(){
@@ -896,6 +1038,9 @@ function renderAuthGate(){
  $("appShell")?.classList.toggle("hidden", !unlocked);
 
  if(!unlocked){
+  masterEditUnlocked = false;
+  detachFirebaseRealtime();
+  stampLive("Menghubungkan", "sync");
   updateFloatingBarVisibility();
   return;
  }
@@ -904,11 +1049,10 @@ function renderAuthGate(){
  if($("auditPerson") && !String($("auditPerson").value||"").trim()){
   $("auditPerson").value = defaultAuditorNameFromEmail(user.email);
  }
+ stampLive("Menghubungkan", "sync");
  initFirebaseRealtime();
- renderMaster();
- renderSaranaBaperMaster();
+ applyMasterEditLockUI();
  renderRecipeRows("draft");
- renderRecipes();
  onAuditModeChange();
  if(audit) renderAudit();
  updateFloatingBarVisibility();
@@ -918,15 +1062,20 @@ $("emailLoginForm")?.addEventListener("submit", async e=>{
  e.preventDefault();
  const email = ($("authEmail")?.value||"").trim();
  const pass = $("authPass")?.value || "";
+ stampLive("Menghubungkan", "sync");
  try{
   await auth.signInWithEmailAndPassword(email, pass);
   if($("authPass")) $("authPass").value = "";
  }catch(err){
+  stampLive("Login Gagal", "bad");
   alert("Login gagal: " + err.message);
  }
 });
 
 async function logoutFirebase(){
+ masterEditUnlocked = false;
+ detachFirebaseRealtime();
+ stampLive("Keluar", "sync");
  await auth.signOut();
 }
 
@@ -943,16 +1092,9 @@ function sortHistoryBySoDateDesc(arr){
  });
 }
 
-function stampLive(label = "Realtime", kind = "ok"){
- const badge = $("headerLiveBadge"), lbl = $("headerSyncLabel");
- const jam = new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
- if(badge){ badge.classList.remove("syncing"); badge.classList.toggle("error", kind==="bad"); }
- if(lbl) lbl.textContent = `${label} · ${jam}`;
-}
-
 function pushToFirebase(targetRef, arr, idField){
  if(isRemoteApplying || !auth.currentUser) return;
- targetRef.set(arrayToMap(arr, idField)).then(()=>stampLive("Realtime")).catch(err=>{
+ targetRef.set(arrayToMap(arr, idField)).then(()=>stampLive("Realtime", "ok")).catch(err=>{
   const isPerm = String(err?.code||"").includes("PERMISSION") || String(err?.message||"").toLowerCase().includes("permission");
   stampLive(isPerm ? "Rules Ditolak" : "Error Push", "bad");
  });
@@ -965,11 +1107,13 @@ function saveHistory(){ localStorage.setItem("poinAuditHistory", JSON.stringify(
 
 function handleDbError(err){
  const msg = String(err?.message||"").toLowerCase();
- stampLive(msg.includes("permission") ? "Rules Ditolak" : "Error Sync", "bad");
+ const code = String(err?.code||"").toUpperCase();
+ stampLive((code.includes("PERMISSION") || msg.includes("permission")) ? "Rules Ditolak" : "Error Sync", "bad");
 }
 
 function initFirebaseRealtime(){
- if(firebaseListenersAttached || !auth.currentUser) return;
+ if(!auth.currentUser) return;
+ detachFirebaseRealtime();
  firebaseListenersAttached = true;
 
  refMaster.on("value", snap => {
@@ -980,7 +1124,7 @@ function initFirebaseRealtime(){
    if(syncRecipesWithMaster()) localStorage.setItem("poinMenuRecipes", JSON.stringify(menuRecipes));
    syncActiveAuditWithMaster();
    renderMaster(); renderRecipeRows("draft"); renderRecipes();
-   stampLive("Realtime");
+   stampLive("Realtime", "ok");
   } finally { isRemoteApplying = false; }
  }, handleDbError);
 
@@ -991,7 +1135,7 @@ function initFirebaseRealtime(){
    localStorage.setItem("poinSaranaBaperPLU", JSON.stringify(saranaBaperPLU));
    syncActiveAuditWithMaster();
    renderSaranaBaperMaster();
-   stampLive("Realtime");
+   stampLive("Realtime", "ok");
   } finally { isRemoteApplying = false; }
  }, handleDbError);
 
@@ -1001,7 +1145,7 @@ function initFirebaseRealtime(){
    menuRecipes = mapToArray(snap.val());
    syncRecipesWithMaster();
    localStorage.setItem("poinMenuRecipes", JSON.stringify(menuRecipes));
-   renderRecipes(); stampLive("Realtime");
+   renderRecipes(); stampLive("Realtime", "ok");
   } finally { isRemoteApplying = false; }
  }, handleDbError);
 
@@ -1015,13 +1159,15 @@ function initFirebaseRealtime(){
     const doc = auditHistory.find(x=>String(x.historyId)===String(historyViewing.historyId));
     if(doc){ historyViewing = JSON.parse(JSON.stringify(doc)); renderHistoryDetail(); }
    }
-   stampLive("Realtime");
+   stampLive("Realtime", "ok");
   } finally { isRemoteApplying = false; }
  }, handleDbError);
 
- db.ref(".info/connected").on("value", snap => {
+ connectedRef.on("value", snap => {
+  if(!auth.currentUser) return;
   const ok = Boolean(snap.val());
-  stampLive(ok ? "Realtime" : "Offline", ok ? "ok" : "bad");
+  if(ok) stampLive("Realtime", "ok");
+  else if(liveStatusState.label !== "Rules Ditolak") stampLive("Offline", "bad");
  });
 }
 
@@ -1218,6 +1364,7 @@ function showPage(page){
   $("page"+p[0].toUpperCase()+p.slice(1))?.classList.toggle("hidden",p!==page);
   $("menu"+p[0].toUpperCase()+p.slice(1))?.classList.toggle("active",p===page);
  });
+ applyMasterEditLockUI();
  if(page==="master"){renderMaster();renderSaranaBaperMaster();}
  if(page==="recipes"){renderRecipeRows("draft");renderRecipes();}
  if(page==="audit"){onAuditModeChange();syncActiveAuditWithMaster();renderAudit();}
@@ -1226,11 +1373,11 @@ function showPage(page){
 }
 
 document.addEventListener("DOMContentLoaded",()=>{
+ startLiveClock();
  if($("auditDate")) $("auditDate").value = today();
  $("kategori")?.addEventListener("change",categoryChanged);
  $("mKategori")?.addEventListener("change",modalCategoryChanged);
  auth.onAuthStateChanged(renderAuthGate);
- renderAuthGate();
 });
 window.addEventListener("scroll",updateFloatingBarVisibility,{passive:true});
 window.addEventListener("resize",updateFloatingBarVisibility,{passive:true});
@@ -1341,6 +1488,7 @@ function syncRecipesWithMaster(oldPlu=null, updatedItem=null, masterId=null){
 // MASTER PLU — ALL SARANA & KOPI BAPER
 $("saranaBaperForm")?.addEventListener("submit",e=>{
  e.preventDefault();
+ if(!isMasterEditUnlocked()) return alert("Masukkan password edit di bagian atas terlebih dahulu!");
  const plu = $("sbPlu").value.trim();
  const nama = $("sbNama").value.trim();
  const kategori = $("sbKategori").value;
@@ -1355,23 +1503,30 @@ $("saranaBaperForm")?.addEventListener("submit",e=>{
 });
 
 function renderSaranaBaperMaster(){
+ const canEdit = isMasterEditUnlocked();
  const q = ($("searchSaranaBaper")?.value||"").trim().toLowerCase();
  const rows = saranaBaperPLU.filter(x=>!q || x.plu.toLowerCase().includes(q) || x.nama.toLowerCase().includes(q) || x.kategori.toLowerCase().includes(q));
+ document.querySelectorAll("#pageMaster table:not(.master-table) .master-action-col").forEach(el=>el.classList.toggle("hidden",!canEdit));
  const tbody = $("tableSaranaBaperData");
  if(!tbody) return;
+ const cols = canEdit ? 5 : 4;
  tbody.innerHTML = rows.map((x,i)=>{
   const badgeCls = x.kategori === "Sarana" ? "sarana-tag" : "baper-tag";
+  const actCell = canEdit
+   ? `<td><button type="button" class="btn edit" onclick="editSaranaBaper(${Number(x.id)})">Edit</button> <button type="button" class="btn delete" onclick="deleteSaranaBaper(${Number(x.id)})">Hapus</button></td>`
+   : "";
   return `<tr>
    <td>${i+1}</td>
    <td><b>${esc(x.plu)}</b></td>
    <td>${esc(x.nama)}</td>
    <td><span class="tag ${badgeCls}">${esc(x.kategori)}</span></td>
-   <td><button type="button" class="btn edit" onclick="editSaranaBaper(${Number(x.id)})">Edit</button> <button type="button" class="btn delete" onclick="deleteSaranaBaper(${Number(x.id)})">Hapus</button></td>
+   ${actCell}
   </tr>`;
- }).join("") || '<tr><td colspan="5" class="empty">Belum ada data Master PLU Sarana &amp; Kopi Baper.</td></tr>';
+ }).join("") || `<tr><td colspan="${cols}" class="empty">Belum ada data Master PLU Sarana &amp; Kopi Baper.</td></tr>`;
 }
 
 function editSaranaBaper(id){
+ if(!isMasterEditUnlocked()) return alert("Masukkan password edit di bagian atas terlebih dahulu!");
  const x = saranaBaperPLU.find(a=>a.id===id); if(!x) return;
  editSbId = id;
  $("mSbPlu").value = x.plu;
@@ -1382,6 +1537,7 @@ function editSaranaBaper(id){
 
 $("editSaranaBaperForm")?.addEventListener("submit",e=>{
  e.preventDefault();
+ if(!isMasterEditUnlocked()) return alert("Masukkan password edit di bagian atas terlebih dahulu!");
  if(editSbId==null) return;
  const oldObj = saranaBaperPLU.find(a=>a.id===editSbId); if(!oldObj) return;
  const plu = $("mSbPlu").value.trim();
@@ -1398,6 +1554,7 @@ $("editSaranaBaperForm")?.addEventListener("submit",e=>{
 });
 
 function deleteSaranaBaper(id){
+ if(!isMasterEditUnlocked()) return alert("Masukkan password edit di bagian atas terlebih dahulu!");
  const x = saranaBaperPLU.find(a=>a.id===id); if(!x) return;
  if(audit && !isCompleted(audit) && isSpecialAuditMode(audit.lokasi) && audit.items.some(a=>a.id===id)) return alert("PLU ini sedang digunakan dalam audit yang belum selesai.");
  if(!confirm("Hapus PLU Sarana / Kopi Baper ini?")) return;
@@ -1493,6 +1650,7 @@ function validateAndBuildPlu({id, plu, nama, kategori, satuanVal, isIceCube, ber
 
 $("pluForm")?.addEventListener("submit",e=>{
  e.preventDefault();
+ if(!isMasterEditUnlocked()) return alert("Masukkan password edit di bagian atas terlebih dahulu!");
  const isIce = Boolean($("isIceCube")?.checked);
  const res = validateAndBuildPlu({
   id:Date.now(), plu:$("plu").value.trim(), nama:$("nama").value.trim(), kategori:$("kategori").value,
@@ -1509,13 +1667,16 @@ $("pluForm")?.addEventListener("submit",e=>{
 });
 
 function renderMaster(){
+ const canEdit = isMasterEditUnlocked();
  const q = ($("search")?.value||"").toLowerCase();
  const rows = masterPLU.filter(x=>{
   if(x.plu.toLowerCase().includes(q)||x.nama.toLowerCase().includes(q)||(x.kategori==="KONVERSI"&&String(x.rawLink||"").toLowerCase().includes(q))) return true;
   if(x.kategori==="RAW") return getLinkedConvs(x.plu).some(c=>c.plu.toLowerCase().includes(q)||c.nama.toLowerCase().includes(q));
   return false;
  });
+ document.querySelectorAll(".master-table .master-action-col").forEach(el=>el.classList.toggle("hidden",!canEdit));
  if($("tableData")){
+  const cols = canEdit ? 9 : 8;
   $("tableData").innerHTML = rows.map((x,i)=>{
    let linkHtml = "-";
    if(x.kategori==="KONVERSI"){
@@ -1534,14 +1695,17 @@ function renderMaster(){
    } else if(ice){
     isiDisp = "Mode 10kg & 5kg";
    }
+   const actCell = canEdit
+    ? `<td><button type="button" class="btn edit" onclick="editData(${Number(x.id)})">Edit</button> <button type="button" class="btn delete" onclick="deleteData(${Number(x.id)})">Hapus</button></td>`
+    : "";
    return `<tr>
     <td>${i+1}</td><td><b>${esc(x.plu)}</b></td><td>${esc(x.nama)}${iceBadge}</td>
     <td><span class="tag ${x.kategori==="RAW"?"raw":"konversi"}">${esc(x.kategori)}</span></td>
     <td>${esc(x.satuan)}</td><td>${x.berat!=null?fmt(x.berat)+" "+esc(x.satuan):"-"}</td><td>${isiDisp}</td>
     <td>${linkHtml}</td>
-    <td><button type="button" class="btn edit" onclick="editData(${Number(x.id)})">Edit</button> <button type="button" class="btn delete" onclick="deleteData(${Number(x.id)})">Hapus</button></td>
+    ${actCell}
    </tr>`;
-  }).join("") || '<tr><td colspan="9" class="empty">Belum ada data Master PLU.</td></tr>';
+  }).join("") || `<tr><td colspan="${cols}" class="empty">Belum ada data Master PLU.</td></tr>`;
  }
  if($("total")) $("total").textContent = masterPLU.length;
  if($("totalRaw")) $("totalRaw").textContent = masterPLU.filter(x=>x.kategori==="RAW").length;
@@ -1567,6 +1731,7 @@ function modalCategoryChanged(){
 }
 
 function editData(id){
+ if(!isMasterEditUnlocked()) return alert("Masukkan password edit di bagian atas terlebih dahulu!");
  const x = masterPLU.find(a=>a.id===id); if(!x) return;
  editId = id;
  $("editPluModalTitle").textContent = `Edit Master PLU — ${x.kategori} (${x.plu})`;
@@ -1583,6 +1748,7 @@ function editData(id){
 
 $("editPluModalForm")?.addEventListener("submit",e=>{
  e.preventDefault();
+ if(!isMasterEditUnlocked()) return alert("Masukkan password edit di bagian atas terlebih dahulu!");
  if(editId==null) return;
  const oldObj = masterPLU.find(a=>a.id===editId); if(!oldObj) return;
  const oldPlu = oldObj.plu;
@@ -1604,6 +1770,7 @@ $("editPluModalForm")?.addEventListener("submit",e=>{
 });
 
 function deleteData(id){
+ if(!isMasterEditUnlocked()) return alert("Masukkan password edit di bagian atas terlebih dahulu!");
  const x = masterPLU.find(a=>a.id===id); if(!x) return;
  if(audit && !isCompleted(audit) && audit.items.some(a=>a.id===id)) return alert("PLU ini sedang digunakan dalam audit yang belum selesai.");
  if(!confirm("Hapus Master PLU ini?")) return;
@@ -1663,6 +1830,7 @@ function normalizeRecipeBahan(rows){
 
 $("recipeForm")?.addEventListener("submit",e=>{
  e.preventDefault();
+ if(!isMasterEditUnlocked()) return alert("Masukkan password edit di bagian atas terlebih dahulu!");
  const nama = $("recNama").value.trim();
  const bahan = normalizeRecipeBahan(draftRecipeRows);
  if(!nama) return alert("Masukkan nama menu minuman!");
@@ -1673,6 +1841,7 @@ $("recipeForm")?.addEventListener("submit",e=>{
 });
 
 function editRecipe(id){
+ if(!isMasterEditUnlocked()) return alert("Masukkan password edit di bagian atas terlebih dahulu!");
  const r = menuRecipes.find(x=>x.id===id); if(!r) return;
  editRecipeId = id;
  $("editRecipeModalTitle").textContent = `Edit Resep — ${r.nama}${r.kode?' ('+r.kode+')':''}`;
@@ -1683,6 +1852,7 @@ function editRecipe(id){
 
 $("editRecipeModalForm")?.addEventListener("submit",e=>{
  e.preventDefault();
+ if(!isMasterEditUnlocked()) return alert("Masukkan password edit di bagian atas terlebih dahulu!");
  if(editRecipeId==null) return;
  const nama = $("mRecNama").value.trim();
  const bahan = normalizeRecipeBahan(modalRecipeRows);
@@ -1693,6 +1863,7 @@ $("editRecipeModalForm")?.addEventListener("submit",e=>{
 });
 
 function deleteRecipe(id){
+ if(!isMasterEditUnlocked()) return alert("Masukkan password edit di bagian atas terlebih dahulu!");
  if(!confirm("Hapus resep menu ini?")) return;
  menuRecipes = menuRecipes.filter(x=>x.id!==id);
  saveRecipes(); renderRecipes();
@@ -1705,6 +1876,7 @@ function setRecipeFilter(v){
 }
 
 function renderRecipes(){
+ const canEdit = isMasterEditUnlocked();
  const q = ($("recipeSearch")?.value||"").toLowerCase();
  if($("totalRecipes")) $("totalRecipes").textContent = menuRecipes.length;
  if($("totalRecipesHot")) $("totalRecipesHot").textContent = menuRecipes.filter(r=>r.varian==="HOT").length;
@@ -1726,7 +1898,7 @@ function renderRecipes(){
    </div>
    <div class="recipe-card-foot">
     <span class="muted">${(r.bahan||[]).length} bahan tertaut</span>
-    <div><button type="button" class="btn edit" style="padding:6px 10px" onclick="editRecipe(${Number(r.id)})">Edit</button> <button type="button" class="btn delete" style="padding:6px 10px" onclick="deleteRecipe(${Number(r.id)})">Hapus</button></div>
+    ${canEdit ? `<div><button type="button" class="btn edit" style="padding:6px 10px" onclick="editRecipe(${Number(r.id)})">Edit</button> <button type="button" class="btn delete" style="padding:6px 10px" onclick="deleteRecipe(${Number(r.id)})">Hapus</button></div>` : `<span class="muted">🔒 Lihat saja</span>`}
    </div>
   </div>`).join("") : '<div class="empty full">Belum ada resep menu yang cocok.</div>';
 }
@@ -3179,53 +3351,36 @@ function editHistoryAuditById(histId){
  const cloned = JSON.parse(JSON.stringify(doc));
  cloned.status = isSpecial ? "computer_special" : "computer_raw";
  cloned.combinedZone = doc.lokasi === "SO_KOPI_BAPER" ? "BOOTH" : "GUDANG";
- cloned.balanced = false;
- cloned.appliedKeys = [];
- cloned.compareLogs = [];
  cloned.saved = false;
- cloned.recheckStage = 0;
  cloned.activeRecheck = 0;
- cloned.recheckHistory = [];
  cloned.editingHistoryId = doc.historyId;
  cloned.editingHistoryEditCount = nextEditNumber;
- cloned.items = (cloned.items || []).map(it => ({
-  ...it,
-  isIceCube: isIceItem(it),
-  komputer: it.komputer ?? null,
-  gudangRaw: it.gudangRaw ?? null,
-  boothRaw: it.boothRaw ?? null,
-  gudangIce10: it.gudangIce10 ?? null,
-  gudangIce5: it.gudangIce5 ?? null,
-  boothIce10: it.boothIce10 ?? null,
-  boothIce5: it.boothIce5 ?? null,
-  gudangRawAsli: null,
-  boothRawAsli: null,
-  gudangRawAkhir: null,
-  boothRawAkhir: null,
-  boothKonvAkhir: null,
-  gudangFisik: it.gudangFisik ?? null,
-  boothFisik: it.boothFisik ?? null,
-  qtySegel: it.qtySegel ?? null,
-  qtySegel5: it.qtySegel5 ?? null,
-  isiSegel: it.isiSegel ?? null,
-  jumlahTerbuka: it.jumlahTerbuka ?? null,
-  fisikKotorTerbuka: it.fisikKotorTerbuka ?? null,
-  penyeimbangRAW: 0,
-  kompairKeterangan: "",
-  catatanMinusRAW: it.catatanMinusRAW || ""
- }));
+ cloned.appliedKeys = [];
+ cloned.compareLogs = [];
+ cloned.balanced = false;
+ cloned.items = (cloned.items || []).map(x=>{
+  const resetItem = {...x};
+  resetItem.komputer = null;
+  resetItem.gudangRaw = null; resetItem.boothRaw = null;
+  resetItem.gudangIce10 = null; resetItem.gudangIce5 = null;
+  resetItem.boothIce10 = null; resetItem.boothIce5 = null;
+  resetItem.gudangFisik = null; resetItem.boothFisik = null;
+  resetItem.qtySegel = null; resetItem.qtySegel5 = null;
+  resetItem.isiSegel = null; resetItem.jumlahTerbuka = null;
+  resetItem.fisikKotorTerbuka = null; resetItem.fisikKotor = null;
+  resetItem.fisikBersih = null; resetItem.fisikBersihAsli = null;
+  resetItem.selisih = null; resetItem.selisihAsli = null;
+  resetItem.penyeimbangRAW = 0; resetItem.kompairKeterangan = "";
+  return resetItem;
+ });
 
  audit = cloned;
- compSearch = "";
- compFilter = "ALL";
- physicalSearch = "";
- physicalFilter = "ALL";
- selectedCompareKeys.clear();
- resultCatTab = "BOTH";
- closeHistoryDetail();
  saveAudit();
+ compSearch = ""; compFilter = "ALL"; physicalSearch = ""; physicalFilter = "ALL";
+ selectedCompareKeys.clear();
  showPage("audit");
  window.scrollTo({top:0,behavior:"smooth"});
+ alert(`Mode Edit Database aktif (Kesempatan ke-${nextEditNumber}/${MAX_HISTORY_EDITS}). Silakan isi ulang data audit lalu simpan.`);
 }
 
 function editHistoryAuditFromDetail(){
@@ -3233,177 +3388,184 @@ function editHistoryAuditFromDetail(){
  editHistoryAuditById(historyViewing.historyId);
 }
 
-// RENDER HASIL & RIWAYAT
-function resultTopHeaderHTML(r){
- const items = r.items||[];
- const stage = Number(r.recheckStage || 0);
- const editCount = Number(r.editCount || 0);
- const recheckInfo = stage > 0 ? `<span><b>Cek Terpakai:</b> Cek 1–${stage}</span>` : "";
- const editInfo = editCount > 0 ? `<span><b>Diedit:</b> ${editCount}/${MAX_HISTORY_EDITS}x</span>` : "";
- const accInfo = r.auditedBy ? `<span><b>Akun:</b> ${esc(r.auditedBy)}</span>` : "";
- const minesQttCount = items.filter(x => isMinesQttItem(x)).length;
- return `<div class="res-header-center"><h2 class="res-main-title">${esc(locationLabel(r.lokasi))}</h2><div class="res-meta-inline"><span><b>Auditor:</b> ${esc(r.auditor)}</span>${accInfo}<span><b>Tgl SO:</b> ${esc(r.tanggal||"-")}</span><span><b>Durasi:</b> ${esc(formatDuration(r.mulaiPada,r.selesaiPada))}</span>${recheckInfo}${editInfo}</div><div class="res-counts-inline"><span class="res-count-pill">PLU Diaudit: <b>${items.length}</b></span><span class="res-count-pill">Item Minus: <b class="minus">${items.filter(x=>x.selisih<0).length}</b></span><span class="res-count-pill">Item Plus: <b class="plus">${items.filter(x=>x.selisih>0).length}</b></span><span class="res-count-pill">Item Mines Qtt: <b class="minus">${minesQttCount}</b></span></div></div>`;
+function locationSplitHTML(report){
+ if(isSpecialAuditMode(report?.lokasi)){
+  const items = report?.items || [];
+  const isBaper = report.lokasi === "SO_KOPI_BAPER";
+  const whRows = isBaper ? [] : items.map(x=>{
+   const gVal = Number(x.gudangFisik)||0;
+   return `<tr><td><b>${esc(x.plu)}</b></td><td>${esc(x.nama)}</td><td style="text-align:right"><b>${fmt(gVal)}</b></td></tr>`;
+  });
+  const btRows = items.map(x=>{
+   const bVal = Number(x.boothFisik)||0;
+   return `<tr><td><b>${esc(x.plu)}</b></td><td>${esc(x.nama)}</td><td style="text-align:right"><b>${fmt(bVal)}</b></td></tr>`;
+  });
+  const whBox = isBaper ? "" : `<div class="loc-split-box"><h4>📦 Rekap Stok Fisik Gudang (${whRows.length} item)</h4><table class="loc-compact-table"><thead><tr><th>PLU</th><th>Nama</th><th style="text-align:right">Fisik Gudang</th></tr></thead><tbody>${whRows.join("")||'<tr><td colspan="3" class="empty">Kosong</td></tr>'}</tbody></table></div>`;
+  const btBox = `<div class="loc-split-box booth-col"><h4>🏪 Rekap Stok Fisik Booth (${btRows.length} item)</h4><table class="loc-compact-table"><thead><tr><th>PLU</th><th>Nama</th><th style="text-align:right">Fisik Booth</th></tr></thead><tbody>${btRows.join("")||'<tr><td colspan="3" class="empty">Kosong</td></tr>'}</tbody></table></div>`;
+  return `<div class="loc-split-grid" style="${isBaper?'grid-template-columns:1fr':''}">${whBox}${btBox}</div>`;
+ }
+ const items = report?.items||[];
+ const raws = items.filter(x=>x.kategori==="RAW");
+ const convs = items.filter(x=>x.kategori==="KONVERSI");
+ const whRows = raws.map(r=>{
+  const gAwal = Number(r.gudangRawAsli ?? r.gudangRaw) || 0;
+  const gAkhir = Number(r.gudangRawAkhir ?? gAwal);
+  const delta = Math.round((gAkhir - gAwal)*1000)/1000;
+  const dPill = delta !== 0 ? `<span class="loc-delta-pill">${fmtSigned(delta)}</span>` : "";
+  return `<tr><td><b>${esc(r.plu)}</b></td><td>${esc(r.nama)}</td><td style="text-align:right"><b>${fmt(gAkhir)}</b>${dPill}</td></tr>`;
+ });
+ const btRows = [
+  ...raws.map(r=>{
+   const bAwal = Number(r.boothRawAsli ?? r.boothRaw) || 0;
+   const bAkhir = Number(r.boothRawAkhir ?? bAwal);
+   const delta = Math.round((bAkhir - bAwal)*1000)/1000;
+   const dPill = delta !== 0 ? `<span class="loc-delta-pill">${fmtSigned(delta)}</span>` : "";
+   return `<tr><td><b>${esc(r.plu)}</b></td><td>${esc(r.nama)} <span class="tag raw">RAW</span></td><td style="text-align:right"><b>${fmt(bAkhir)}</b>${dPill}</td></tr>`;
+  }),
+  ...convs.map(c=>{
+   const cAkhir = Number(c.boothKonvAkhir ?? c.fisikBersih ?? 0);
+   return `<tr><td><b>${esc(c.plu)}</b></td><td>${esc(c.nama)} <span class="tag konversi">KONV</span></td><td style="text-align:right"><b>${fmt(cAkhir)}</b> ${esc(c.satuan)}</td></tr>`;
+  })
+ ];
+ return `<div class="loc-split-grid">
+  <div class="loc-split-box"><h4>📦 Rekap Stok Fisik Gudang (${whRows.length} item RAW)</h4><table class="loc-compact-table"><thead><tr><th>PLU</th><th>Nama</th><th style="text-align:right">Akhir</th></tr></thead><tbody>${whRows.join("")||'<tr><td colspan="3" class="empty">Kosong</td></tr>'}</tbody></table></div>
+  <div class="loc-split-box booth-col"><h4>🏪 Rekap Stok Fisik Booth (${btRows.length} item)</h4><table class="loc-compact-table"><thead><tr><th>PLU</th><th>Nama</th><th style="text-align:right">Akhir</th></tr></thead><tbody>${btRows.join("")||'<tr><td colspan="3" class="empty">Kosong</td></tr>'}</tbody></table></div>
+ </div>`;
 }
 
-function locationSplitHTML(r){
- if(isSpecialAuditMode(r.lokasi)){
-  const items = r.items||[];
-  const isBaper = r.lokasi === "SO_KOPI_BAPER";
-  const whRows = isBaper
-   ? `<tr><td colspan="3" class="empty" style="padding:12px">SO Kopi Baper khusus cek fisik Booth</td></tr>`
-   : (items.filter(x=>(Number(x.gudangFisik)||0)>0).map(x=>`<tr><td><b>${esc(x.plu)}</b></td><td>[${esc(getItemKindLabel(x))}] ${esc(x.nama)}</td><td style="text-align:right;white-space:nowrap"><b>${fmt(x.gudangFisik)}</b></td></tr>`).join("") || `<tr><td colspan="3" class="empty" style="padding:12px">Tidak ada stok di Gudang</td></tr>`);
-  const btRows = items.filter(x=>(Number(x.boothFisik)||0)>0).map(x=>`<tr><td><b>${esc(x.plu)}</b></td><td>[${esc(getItemKindLabel(x))}] ${esc(x.nama)}</td><td style="text-align:right;white-space:nowrap"><b>${fmt(x.boothFisik)}</b></td></tr>`).join("") || `<tr><td colspan="3" class="empty" style="padding:12px">Tidak ada stok di Booth</td></tr>`;
-  return `<div class="loc-split-grid"><div class="loc-split-box"><h4>📦 Posisi Barang Gudang</h4><table class="loc-compact-table"><thead><tr><th>PLU</th><th>Nama Barang</th><th style="text-align:right">Stok</th></tr></thead><tbody>${whRows}</tbody></table></div><div class="loc-split-box booth-col"><h4>🏪 Posisi Barang Booth</h4><table class="loc-compact-table"><thead><tr><th>PLU</th><th>Nama Barang</th><th style="text-align:right">Stok</th></tr></thead><tbody>${btRows}</tbody></table></div></div>`;
- }
- const items = r.items||[];
- const whRows = items.filter(x=>{
-  if(x.kategori!=="RAW") return false;
-  const gAkhir = x.gudangRawAkhir != null ? Number(x.gudangRawAkhir) : (Number(x.gudangRaw)||0);
-  const gAwal = x.gudangRawAsli != null ? Number(x.gudangRawAsli) : (Number(x.gudangRaw)||0);
-  return gAkhir > 0 || gAwal > 0;
- }).map(x=>{
-  const gAkhir = x.gudangRawAkhir != null ? Number(x.gudangRawAkhir) : (Number(x.gudangRaw)||0);
-  const gAwal = x.gudangRawAsli != null ? Number(x.gudangRawAsli) : (Number(x.gudangRaw)||0);
-  const diffG = Math.round((gAkhir - gAwal)*1000)/1000;
-  const pill = diffG !== 0 ? `<span class="loc-delta-pill">Awal ${fmt(gAwal)} → ${fmtSigned(diffG)}</span>` : "";
-  const iceDetail = isIceItem(x) ? ` <span class="muted">(10kg: ${fmt(x.gudangIce10??0)}, 5kg: ${fmt(x.gudangIce5??0)})</span>` : "";
-  return `<tr><td><b>${esc(x.plu)}</b></td><td>[RAW] ${esc(x.nama)}${iceDetail}${pill}</td><td style="text-align:right;white-space:nowrap"><b>${fmt(gAkhir)} ${esc(x.satuan)}</b></td></tr>`;
- }).join("") || `<tr><td colspan="3" class="empty" style="padding:12px">Tidak ada stok di Gudang</td></tr>`;
+function topSummaryHTML(report){
+ const items = report?.items||[];
+ const m = items.filter(x=>x.selisih<0).length, p = items.filter(x=>x.selisih>0).length, s = items.filter(x=>x.selisih===0).length;
+ const qtt = items.filter(x=>isMinesQttItem(x)).length;
+ const rcStage = Number(report?.recheckStage || 0);
+ const editBadge = Number(report?.editCount || 0) > 0 ? ` · <span class="tag edit-quota-tag">Diedit ${Number(report.editCount)}/${MAX_HISTORY_EDITS}x</span>` : "";
+ return `<div class="res-header-center">
+  <h3 class="res-main-title">${esc(locationLabel(report.lokasi))}</h3>
+  <div class="res-meta-inline"><span><b>Auditor:</b> ${esc(report.auditor)}</span><span><b>Tgl SO:</b> ${esc(report.tanggal||"-")}</span><span><b>Durasi:</b> ${formatDuration(report.mulaiPada,report.selesaiPada)}</span><span><b>Cek Ulang:</b> ${rcStage>0?`Cek 1–${rcStage}`:"Tidak ada"}</span>${editBadge}</div>
+  <div class="res-counts-inline"><span class="res-count-pill">Total: <b>${items.length}</b></span><span class="res-count-pill minus">Minus: <b>${m}</b></span><span class="res-count-pill plus">Plus: <b>${p}</b></span><span class="res-count-pill minus">Mines Qtt: <b>${qtt}</b></span><span class="res-count-pill same">Sesuai: <b>${s}</b></span></div>
+ </div>`;
+}
 
- const btRows = items.filter(x=>{
-  if(x.kategori==="RAW"){
-   const bAkhir = x.boothRawAkhir != null ? Number(x.boothRawAkhir) : (Number(x.boothRaw)||0);
-   const bAwal = x.boothRawAsli != null ? Number(x.boothRawAsli) : (Number(x.boothRaw)||0);
-   return bAkhir > 0 || bAwal > 0;
-  }
-  const cAkhir = x.boothKonvAkhir != null ? Number(x.boothKonvAkhir) : (Number(x.fisikBersih)||0);
-  const cAwal = x.fisikBersihAsli != null ? Number(x.fisikBersihAsli) : (Number(x.fisikBersih)||0);
-  return cAkhir > 0 || cAwal > 0;
- }).map(x=>{
-  if(x.kategori==="RAW"){
-   const bAkhir = x.boothRawAkhir != null ? Number(x.boothRawAkhir) : (Number(x.boothRaw)||0);
-   const bAwal = x.boothRawAsli != null ? Number(x.boothRawAsli) : (Number(x.boothRaw)||0);
-   const diffB = Math.round((bAkhir - bAwal)*1000)/1000;
-   const pill = diffB !== 0 ? `<span class="loc-delta-pill">Awal ${fmt(bAwal)} → ${fmtSigned(diffB)}</span>` : "";
-   const iceDetail = isIceItem(x) ? ` <span class="muted">(10kg: ${fmt(x.boothIce10??0)}, 5kg: ${fmt(x.boothIce5??0)})</span>` : "";
-   return `<tr><td><b>${esc(x.plu)}</b></td><td>[RAW] ${esc(x.nama)}${iceDetail}${pill}</td><td style="text-align:right;white-space:nowrap"><b>${fmt(bAkhir)} ${esc(x.satuan)}</b></td></tr>`;
-  }
-  const cAkhir = x.boothKonvAkhir != null ? Number(x.boothKonvAkhir) : (Number(x.fisikBersih)||0);
-  const cAwal = x.fisikBersihAsli != null ? Number(x.fisikBersihAsli) : (Number(x.fisikBersih)||0);
-  const diffC = Math.round((cAkhir - cAwal)*1000)/1000;
-  const pill = diffC !== 0 ? `<span class="loc-delta-pill">Awal ${fmt(cAwal)} → ${fmtSigned(diffC)}</span>` : "";
-  return `<tr><td><b>${esc(x.plu)}</b></td><td>[KONVERSI] ${esc(x.nama)}${pill}</td><td style="text-align:right;white-space:nowrap"><b>${fmt(cAkhir)} ${esc(x.satuan)}</b></td></tr>`;
- }).join("") || `<tr><td colspan="3" class="empty" style="padding:12px">Tidak ada stok di Booth</td></tr>`;
-
- return `<div class="loc-split-grid"><div class="loc-split-box"><h4>📦 Posisi Barang Gudang (Setelah Kompair)</h4><table class="loc-compact-table"><thead><tr><th>PLU</th><th>Nama Barang</th><th style="text-align:right">Stok</th></tr></thead><tbody>${whRows}</tbody></table></div><div class="loc-split-box booth-col"><h4>🏪 Posisi Barang Booth (Setelah Kompair)</h4><table class="loc-compact-table"><thead><tr><th>PLU</th><th>Nama Barang</th><th style="text-align:right">Stok</th></tr></thead><tbody>${btRows}</tbody></table></div></div>`;
+function renderMiniCard(x, convBadgeMap=null){
+ const st = x.selisih<0?"minus":x.selisih>0?"plus":"same";
+ const isQtt = isMinesQttItem(x);
+ const unitCount = (convBadgeMap && x.kategori==="KONVERSI") ? (convBadgeMap.get(x.id) || 0) : 0;
+ const unitMark = unitCount > 0 ? `<span class="conv-unit-mark">(${unitCount})</span>` : "";
+ const qttTag = isQtt ? ` <span class="tag qtt-tag">MINES QTT</span>` : "";
+ return `<div class="res-mini-card is-${st}">
+  <div class="res-mini-top"><div><div class="res-mini-name">${esc(x.nama)}${unitMark}${qttTag}</div><div class="res-mini-plu">PLU ${esc(x.plu)} · ${esc(x.satuan)}</div></div><span class="res-mini-badge ${st}">${fmtSigned(x.selisih)}</span></div>
+  <div class="res-mini-metrics"><div><span>Komputer</span><strong class="${Number(x.komputer)<0?'minus':''}">${fmt(x.komputer)}</strong></div><div><span>Fisik</span><strong>${fmt(x.fisikBersih)}</strong></div><div><span>Selisih</span><strong class="${st}">${fmtSigned(x.selisih)}</strong></div></div>
+  ${x.penyeimbangRAW?`<div class="bal-note">⚖️ ${esc(x.kompairKeterangan||"")}</div>`:""}
+  ${x.catatanMinusRAW?`<div class="bal-note" style="background:#fff5f4;border-color:#e9b9b4;color:#9b241e">📝 ${esc(x.catatanMinusRAW)}</div>`:""}
+ </div>`;
 }
 
 function sortItems(list, mode){
  const arr=[...list];
- if(mode==="minus") return arr.sort((a,b)=>(a.selisih<0&&b.selisih>=0)?-1:(b.selisih<0&&a.selisih>=0)?1:a.selisih-b.selisih);
- if(mode==="plus") return arr.sort((a,b)=>(a.selisih>0&&b.selisih<=0)?-1:(b.selisih>0&&a.selisih<=0)?1:b.selisih-a.selisih);
- if(mode==="plu") return arr.sort((a,b)=>String(a.plu).localeCompare(String(b.plu),undefined,{numeric:true}));
- return arr.sort((a,b)=>String(a.nama).localeCompare(String(b.nama)));
+ if(mode==="minus")arr.sort((a,b)=>a.selisih-b.selisih);
+ else if(mode==="plus")arr.sort((a,b)=>b.selisih-a.selisih);
+ else if(mode==="plu")arr.sort((a,b)=>String(a.plu).localeCompare(String(b.plu)));
+ else arr.sort((a,b)=>String(a.nama).localeCompare(String(b.nama)));
+ return arr;
 }
 
 function filterItemsByStatus(list, statusFilter){
- if(statusFilter==="MINUS") return list.filter(x=>Number(x.selisih)<0);
- if(statusFilter==="PLUS") return list.filter(x=>Number(x.selisih)>0);
- if(statusFilter==="MINES_QTT") return list.filter(x=>isMinesQttItem(x));
- if(statusFilter==="SAME") return list.filter(x=>Number(x.selisih)===0);
+ if(statusFilter === "MINUS") return list.filter(x => Number(x.selisih) < 0);
+ if(statusFilter === "PLUS") return list.filter(x => Number(x.selisih) > 0);
+ if(statusFilter === "MINES_QTT") return list.filter(x => isMinesQttItem(x));
+ if(statusFilter === "SAME") return list.filter(x => Number(x.selisih) === 0);
  return list;
 }
 
-function summaryHTML(list){
- const s=list.filter(x=>x.selisih===0).length,p=list.filter(x=>x.selisih>0).length,m=list.filter(x=>x.selisih<0).length;
- return `<div class="mini-stat"><span>SESUAI</span><strong class="same">${s}</strong></div><div class="mini-stat"><span>PLUS</span><strong class="plus">${p}</strong></div><div class="mini-stat"><span>MINUS</span><strong class="minus">${m}</strong></div>`;
-}
-
-function resultCardHTML(x, convBadgeMap=null){
- const st=x.hasilStatus||(x.selisih>0?"PLUS":x.selisih<0?"MINUS":"SESUAI");
- const cls=st==="MINUS"?"is-minus":st==="PLUS"?"is-plus":"";
- const bCls=st==="MINUS"?"minus":st==="PLUS"?"plus":"same";
- const isQttMinus = isMinesQttItem(x);
- const unitMark = (convBadgeMap && x.kategori==="KONVERSI" && convBadgeMap.get(x.id))
-  ? `<span class="conv-unit-mark">(${convBadgeMap.get(x.id)})</span>` : "";
- const qttTag = isQttMinus ? ` <span class="tag qtt-tag">MINES QTT</span>` : "";
- const noteHtml = (x.kategori==="RAW" && String(x.catatanMinusRAW||"").trim())
-  ? `<div class="bal-note" style="background:#fff4f3;border-color:#e9b7b2;color:#8e1e18"><b>Catatan RAW:</b> ${esc(x.catatanMinusRAW)}</div>` : "";
- return `<div class="res-mini-card ${cls}"><div class="res-mini-top"><div><div class="res-mini-name">${esc(x.nama)}${unitMark}${qttTag}</div><div class="res-mini-plu">PLU ${esc(x.plu)} · ${esc(getItemKindLabel(x))} · ${esc(x.satuan)}</div></div><span class="res-mini-badge ${bCls}">${st==="MINUS"?"−":st==="PLUS"?"+":"="} ${fmtSigned(x.selisih)}</span></div><div class="res-mini-metrics"><div><span>Komputer</span><strong class="${isQttMinus?'minus':''}">${fmt(x.komputer)}</strong></div><div><span>Fisik</span><strong>${fmt(x.fisikBersih)}</strong></div><div><span>Selisih</span><strong class="${bCls}">${fmtSigned(x.selisih)}</strong></div></div>${x.penyeimbangRAW?`<div class="bal-note"><b>Kompair:</b> ${esc(x.kompairKeterangan)}</div>`:""}${noteHtml}</div>`;
-}
-
 function buildAlignedPairs(rawList, convList){
- const rows=[], usedConv=new Set(), convByRaw=new Map();
- convList.forEach(c=>parseRawLinks(c.rawLink).forEach(rp=>{if(!convByRaw.has(rp))convByRaw.set(rp,[]);convByRaw.get(rp).push(c);}));
- rawList.forEach(r=>{
-  const linked=(convByRaw.get(r.plu)||[]).filter(c=>!usedConv.has(c.id));
-  if(linked.length){linked.forEach(c=>usedConv.add(c.id));rows.push({raw:r,convs:linked});}
-  else rows.push({raw:r,convs:[]});
+ const convById = new Map(convList.map(c=>[c.id,c]));
+ const usedConvIds = new Set();
+ const pairs = [];
+
+ rawList.forEach(raw=>{
+  const linked = convList.filter(c=>!usedConvIds.has(c.id) && parseRawLinks(c.rawLink).some(rp=>rp.toLowerCase()===String(raw.plu||"").toLowerCase()));
+  if(linked.length){
+   linked.forEach((c, idx)=>{
+    usedConvIds.add(c.id);
+    pairs.push({ raw: idx===0 ? raw : null, conv: c });
+   });
+  } else {
+   pairs.push({ raw, conv: null });
+  }
  });
- convList.filter(c=>!usedConv.has(c.id)).forEach(c=>rows.push({raw:null,convs:[c]}));
- return rows;
+
+ convList.filter(c=>!usedConvIds.has(c.id)).forEach(conv=>{
+  pairs.push({ raw: null, conv });
+ });
+
+ return pairs;
+}
+
+function renderSummary(el, list){
+ if(!el) return;
+ const m=list.filter(x=>x.selisih<0).length, p=list.filter(x=>x.selisih>0).length, s=list.filter(x=>x.selisih===0).length;
+ el.innerHTML = `<div class="mini-stat"><span>Minus</span><strong class="minus">${m}</strong></div><div class="mini-stat"><span>Plus</span><strong class="plus">${p}</strong></div><div class="mini-stat"><span>Sesuai</span><strong class="same">${s}</strong></div>`;
 }
 
 function setCatTab(scope, tab){
- if(scope==="result"){
-  resultCatTab=tab;
-  ["BOTH","RAW","KONVERSI"].forEach(k=>{const el=$("resTab"+k);if(el)el.className="res-cat-tab"+(k===tab?(k==="RAW"?" active-raw":k==="KONVERSI"?" active-konv":" active-both"):"");});
-  renderCurrentResult();
- } else {
-  historyCatTab=tab;
-  ["BOTH","RAW","KONVERSI"].forEach(k=>{const el=$("histTab"+k);if(el)el.className="res-cat-tab"+(k===tab?(k==="RAW"?" active-raw":k==="KONVERSI"?" active-konv":" active-both"):"");});
-  renderHistoryDetail();
- }
+ if(scope==="result"){ resultCatTab=tab; renderCurrentResult(); }
+ else { historyCatTab=tab; renderHistoryDetail(); }
 }
 
-function renderSplitResults(report, opts){
- const items = report.items||[];
- const {convBadgeMap} = evaluatePostKompairBoothPlacement(report);
- const statusFilter = $(opts.statusFilterId)?.value || "ALL";
- const filteredItems = filterItemsByStatus(items, statusFilter);
- const isSpecial = isSpecialAuditMode(report.lokasi);
+function syncTabButtons(prefix, tab){
+ ["BOTH","RAW","KONVERSI"].forEach(k=>{ const b=$(prefix+k); if(!b)return; b.className="res-cat-tab"+(k===tab?(k==="RAW"?" active-raw":k==="KONVERSI"?" active-konv":" active-both"):""); });
+}
 
- if(isSpecial){
-  if($(opts.alignedId)) $(opts.alignedId).innerHTML = "";
-  $(opts.dualId)?.classList.remove("hidden");
-  $(opts.dualId)?.classList.add("single-mode");
-  $(opts.rawSecId)?.classList.remove("hidden");
-  $(opts.convSecId)?.classList.add("hidden");
-  const list = sortItems(filteredItems, opts.sortMode);
-  if($(opts.rawSummaryId)) $(opts.rawSummaryId).innerHTML = summaryHTML(filteredItems);
-  if($(opts.rawResultsId)) $(opts.rawResultsId).innerHTML = list.map(x=>resultCardHTML(x,convBadgeMap)).join("") || '<div class="empty">Tidak ada item untuk filter ini.</div>';
+function renderResultCollection(prefix, report, tab, sortVal, statusFilter){
+ const items = filterItemsByStatus(report?.items||[], statusFilter || "ALL");
+ const rawList = sortItems(items.filter(x=>x.kategori==="RAW"), sortVal);
+ const convList = sortItems(items.filter(x=>x.kategori!=="RAW"), sortVal);
+ const {convBadgeMap} = evaluatePostKompairBoothPlacement(report||{});
+
+ syncTabButtons(prefix==="result"?"resTab":"histTab", tab);
+ if(prefix==="result"){
+  if($("rawTabBadge")) $("rawTabBadge").textContent = `(${rawList.length})`;
+  if($("konvTabBadge")) $("konvTabBadge").textContent = `(${convList.length})`;
+  if($("rawCount")) $("rawCount").textContent = rawList.length+" PLU";
+  if($("konversiCount")) $("konversiCount").textContent = convList.length+" PLU";
+ }
+
+ const alignedEl = $(prefix+"AlignedContainer");
+ const dualEl = $(prefix+"DualContainer");
+
+ if(tab==="BOTH" && !isSpecialAuditMode(report?.lokasi)){
+  alignedEl?.classList.remove("hidden");
+  dualEl?.classList.add("hidden");
+  if(alignedEl){
+   const pairs = buildAlignedPairs(rawList, convList);
+   alignedEl.innerHTML = pairs.length ? pairs.map(pr=>`
+    <div class="aligned-pair-row">
+     <div class="aligned-col-wrap">
+      <div class="aligned-col-head raw-lbl">📦 RAW</div>
+      ${pr.raw ? renderMiniCard(pr.raw, convBadgeMap) : `<div class="aligned-empty-slot">Tidak ada pasangan RAW</div>`}
+     </div>
+     <div class="aligned-col-wrap">
+      <div class="aligned-col-head konv-lbl">⚡ KONVERSI</div>
+      ${pr.conv ? renderMiniCard(pr.conv, convBadgeMap) : `<div class="aligned-empty-slot">Tidak ada pasangan Konversi</div>`}
+     </div>
+    </div>`).join("") : '<div class="empty">Tidak ada data sesuai filter.</div>';
+  }
   return;
  }
 
- const rawAll = items.filter(x=>x.kategori==="RAW"), convAll = items.filter(x=>x.kategori==="KONVERSI");
- if(opts.rawBadgeId && $(opts.rawBadgeId)) $(opts.rawBadgeId).textContent = `(${rawAll.length})`;
- if(opts.konvBadgeId && $(opts.konvBadgeId)) $(opts.konvBadgeId).textContent = `(${convAll.length})`;
- if(opts.rawCountId && $(opts.rawCountId)) $(opts.rawCountId).textContent = `${rawAll.length} PLU`;
- if(opts.konvCountId && $(opts.konvCountId)) $(opts.konvCountId).textContent = `${convAll.length} PLU`;
-
- const rawFiltered = sortItems(filteredItems.filter(x=>x.kategori==="RAW"), opts.sortMode);
- const convFiltered = sortItems(filteredItems.filter(x=>x.kategori==="KONVERSI"), opts.sortMode);
-
- if(opts.tab==="BOTH"){
-  $(opts.dualId)?.classList.add("hidden");
-  $(opts.alignedId)?.classList.remove("hidden");
-  const pairs = buildAlignedPairs(rawFiltered, convFiltered);
-  if($(opts.alignedId)) $(opts.alignedId).innerHTML = pairs.map(p=>`<div class="aligned-pair-row"><div class="aligned-col-wrap"><span class="aligned-col-head raw-lbl">📦 RAW</span>${p.raw?resultCardHTML(p.raw,convBadgeMap):'<div class="aligned-empty-slot">Tidak ada RAW (atau terfilter)</div>'}</div><div class="aligned-col-wrap"><span class="aligned-col-head konv-lbl">⚡ KONVERSI</span>${p.convs.length?p.convs.map(c=>resultCardHTML(c,convBadgeMap)).join(""): '<div class="aligned-empty-slot">Tidak ada Konversi (atau terfilter)</div>'}</div></div>`).join("") || '<div class="empty">Tidak ada item untuk filter ini.</div>';
-  return;
+ alignedEl?.classList.add("hidden");
+ dualEl?.classList.remove("hidden");
+ const showRaw = tab==="BOTH" || tab==="RAW", showConv = tab==="BOTH" || tab==="KONVERSI";
+ $(prefix+"RawSection")?.classList.toggle("hidden",!showRaw);
+ $(prefix+"ConvSection")?.classList.toggle("hidden",!showConv);
+ dualEl?.classList.toggle("single-mode",!(showRaw&&showConv));
+ if(showRaw){
+  renderSummary($(prefix+"RawSummary"),rawList);
+  if($(prefix+"RawResults")) $(prefix+"RawResults").innerHTML = rawList.map(x=>renderMiniCard(x,convBadgeMap)).join("") || '<div class="empty">Tidak ada data sesuai filter.</div>';
  }
- $(opts.alignedId)?.classList.add("hidden");
- $(opts.dualId)?.classList.remove("hidden");
- $(opts.dualId)?.classList.add("single-mode");
- const showR = opts.tab==="RAW", showC = opts.tab==="KONVERSI";
- $(opts.rawSecId)?.classList.toggle("hidden",!showR);
- $(opts.convSecId)?.classList.toggle("hidden",!showC);
- if(showR){
-  if($(opts.rawSummaryId)) $(opts.rawSummaryId).innerHTML = summaryHTML(rawFiltered);
-  if($(opts.rawResultsId)) $(opts.rawResultsId).innerHTML = rawFiltered.map(x=>resultCardHTML(x,convBadgeMap)).join("") || '<div class="empty">Tidak ada item RAW untuk filter ini.</div>';
- }
- if(showC){
-  if($(opts.konvSummaryId)) $(opts.konvSummaryId).innerHTML = summaryHTML(convFiltered);
-  if($(opts.konvResultsId)) $(opts.konvResultsId).innerHTML = convFiltered.map(x=>resultCardHTML(x,convBadgeMap)).join("") || '<div class="empty">Tidak ada item KONVERSI untuk filter ini.</div>';
+ if(showConv){
+  renderSummary($(prefix+"KonversiSummary"),convList);
+  if($(prefix+"KonversiResults")) $(prefix+"KonversiResults").innerHTML = convList.map(x=>renderMiniCard(x,convBadgeMap)).join("") || '<div class="empty">Tidak ada data sesuai filter.</div>';
  }
 }
 
@@ -3411,9 +3573,7 @@ function renderCurrentResult(){
  if(!audit) return;
  recalculateReport(audit);
  renderRecheckControls();
- const isSpecial = isSpecialAuditMode(audit.lokasi);
- document.querySelectorAll("#auditResult .res-cat-tabs").forEach(el=>el.classList.toggle("hidden",isSpecial));
- if($("resultTopSummary")) $("resultTopSummary").innerHTML = resultTopHeaderHTML(audit);
+ if($("resultTopSummary")) $("resultTopSummary").innerHTML = topSummaryHTML(audit);
  if($("reportTriSummaryPanel")) $("reportTriSummaryPanel").innerHTML = reportTriSummaryHTML(audit);
  if($("locationSplitPanel")) $("locationSplitPanel").innerHTML = locationSplitHTML(audit);
  if($("physicalMovePanel")) $("physicalMovePanel").innerHTML = physicalMovePanelHTML(audit);
@@ -3424,67 +3584,61 @@ function renderCurrentResult(){
  if($("comparePanel")) $("comparePanel").innerHTML = comparePanelHTML(audit);
  if($("specialMinusPanel")) $("specialMinusPanel").innerHTML = specialMinusPanelHTML(audit);
  if($("resultRawNotesPanel")) $("resultRawNotesPanel").innerHTML = rawMinusNotesDisplayHTML(audit);
- renderSplitResults(audit,{
-  tab:isSpecial?"RAW":resultCatTab, sortMode:$("sortOrder")?.value||"minus", statusFilterId:"resultStatusFilter",
-  alignedId:"resultAlignedContainer", dualId:"resultDualContainer",
-  rawSecId:"resultRawSection", convSecId:"resultConvSection",
-  rawBadgeId:"rawTabBadge", konvBadgeId:"konvTabBadge", rawCountId:"rawCount", konvCountId:"konversiCount",
-  rawSummaryId:"rawSummary", rawResultsId:"rawResults", konversiSummaryId:"konversiSummary", konversiResultsId:"konversiResults"
- });
+ renderResultCollection("result", audit, resultCatTab, $("sortOrder")?.value||"minus", $("resultStatusFilter")?.value||"ALL");
+}
+
+function formatHistoryBigDate(tglStr){
+ const m = String(tglStr||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+ if(!m) return { top:"TGL SO", main:String(tglStr||"-") };
+ const months = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+ const mo = months[Math.max(0, Math.min(11, Number(m[2])-1))];
+ return { top:`${mo} ${m[1]}`, main:`${Number(m[3])} ${mo}` };
 }
 
 function renderHistory(){
  auditHistory = sortHistoryBySoDateDesc(auditHistory);
  const el = $("historyList"); if(!el) return;
- el.innerHTML = auditHistory.length ? auditHistory.map((h,i)=>{
+ if(!auditHistory.length){ el.innerHTML='<div class="empty">Belum ada riwayat audit tersimpan.</div>'; return; }
+ el.innerHTML = auditHistory.map((h,i)=>{
   const items = h.items||[];
-  const minesQtt = items.filter(x=>isMinesQttItem(x)).length;
-  const stage = Number(h.recheckStage||0);
-  const editCount = Number(h.editCount||0);
-  const remainingEdits = getRemainingHistoryEdits(h);
-  const recheckBadge = stage>0 ? ` · <span class="tag bal-tag">Cek 1–${stage}</span>` : "";
-  const editBadge = ` · <span class="tag edit-quota-tag">Edit ${editCount}/${MAX_HISTORY_EDITS}</span>`;
+  const m = items.filter(x=>x.selisih<0).length, p = items.filter(x=>x.selisih>0).length;
+  const qtt = items.filter(x=>isMinesQttItem(x)).length;
+  const rc = Number(h.recheckStage||0) > 0 ? ` · Cek 1–${Number(h.recheckStage)}` : "";
+  const editUsed = Number(h.editCount || 0);
+  const editRem = getRemainingHistoryEdits(h);
+  const dateBox = formatHistoryBigDate(h.tanggal);
   return `<div class="history-card">
-   <div class="history-date-big"><small>Tanggal SO</small><span>${esc(h.tanggal||"-")}</span></div>
-   <div style="flex:1;min-width:0">
-    <strong>${esc(locationLabel(h.lokasi))}</strong>${recheckBadge}${editBadge}
-    <p>Auditor: ${esc(h.auditor)}${h.auditedBy?` · Akun: ${esc(h.auditedBy)}`:""} · Durasi: ${esc(formatDuration(h.mulaiPada,h.selesaiPada))} · Minus: <span class="minus">${items.filter(x=>x.selisih<0).length}</span> · Plus: <span class="plus">${items.filter(x=>x.selisih>0).length}</span> · Mines Qtt: <span class="minus">${minesQtt}</span></p>
+   <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+    <div class="history-date-big"><small>${esc(dateBox.top)}</small><span>${esc(dateBox.main)}</span></div>
+    <div>
+     <strong>${esc(locationLabel(h.lokasi))}</strong> · <span class="muted">${esc(h.auditor)}</span>
+     <span class="tag edit-quota-tag" style="margin-left:6px">Edit: ${editUsed}/${MAX_HISTORY_EDITS}</span>
+     <p>Minus: <b class="minus">${m}</b> · Plus: <b class="plus">${p}</b> · Mines Qtt: <b class="minus">${qtt}</b> · Total: <b>${items.length}</b>${rc}</p>
+    </div>
    </div>
-   <div class="actions no-print" style="margin-top:0">
-    <button class="btn primary" onclick="viewHistory(${i})">Lihat</button>
+   <div class="actions" style="margin-top:0">
+    <button class="btn edit" onclick="viewHistory(${i})">Lihat</button>
     <button class="btn wa-btn" onclick="makeWaReportFromHistoryIndex(${i})">💬 WA</button>
-    <button class="btn edit" onclick="editHistoryAuditById('${esc(String(h.historyId))}')" ${remainingEdits<=0?'disabled title="Batas edit 2x sudah tercapai"':''}>Edit (${remainingEdits})</button>
+    <button class="btn warn-btn" onclick="editHistoryAuditById('${esc(String(h.historyId))}')" ${editRem<=0?'disabled':''}>✏️ Edit (${editRem})</button>
     <button class="btn delete" onclick="deleteHistory(${i})">Hapus</button>
    </div>
   </div>`;
- }).join("") : '<div class="empty">Belum ada riwayat audit tersimpan.</div>';
+ }).join("");
 }
 
-function viewHistory(i){
- historyViewing = JSON.parse(JSON.stringify(auditHistory[i]));
- recalculateReport(historyViewing);
- $("historyDetail")?.classList.remove("hidden");
- historyCatTab="BOTH";
- ["BOTH","RAW","KONVERSI"].forEach(k=>{const el=$("histTab"+k);if(el)el.className="res-cat-tab"+(k==="BOTH"?" active-both":"");});
- renderHistoryDetail();
- $("historyDetail")?.scrollIntoView({behavior:"smooth"});
-}
+function viewHistory(i){ historyViewing=JSON.parse(JSON.stringify(auditHistory[i])); historyCatTab="BOTH"; $("historyDetail")?.classList.remove("hidden"); renderHistoryDetail(); $("historyDetail")?.scrollIntoView({behavior:"smooth"}); }
 function closeHistoryDetail(){ historyViewing=null; $("historyDetail")?.classList.add("hidden"); }
 
 function renderHistoryDetail(){
  if(!historyViewing) return;
  recalculateReport(historyViewing);
- const isSpecial = isSpecialAuditMode(historyViewing.lokasi);
- document.querySelectorAll("#historyDetail .res-cat-tabs").forEach(el=>el.classList.toggle("hidden",isSpecial));
-
- const remainingEdits = getRemainingHistoryEdits(historyViewing);
+ const rem = getRemainingHistoryEdits(historyViewing);
  const editBtn = $("historyDetailEditBtn");
  if(editBtn){
-  editBtn.disabled = remainingEdits <= 0;
-  editBtn.textContent = remainingEdits > 0 ? `✏️ Edit Audit (Sisa ${remainingEdits}/${MAX_HISTORY_EDITS}x)` : `🔒 Batas Edit Tercapai (${MAX_HISTORY_EDITS}/${MAX_HISTORY_EDITS}x)`;
+  editBtn.disabled = rem <= 0;
+  editBtn.textContent = rem > 0 ? `✏️ Edit Audit (Sisa ${rem}/${MAX_HISTORY_EDITS})` : `🔒 Edit Habis (${MAX_HISTORY_EDITS}/${MAX_HISTORY_EDITS})`;
  }
-
- if($("historyResultInfo")) $("historyResultInfo").innerHTML = resultTopHeaderHTML(historyViewing);
+ if($("historyResultInfo")) $("historyResultInfo").innerHTML = topSummaryHTML(historyViewing);
  if($("historyReportTriSummary")) $("historyReportTriSummary").innerHTML = reportTriSummaryHTML(historyViewing);
  if($("historyLocationSplit")) $("historyLocationSplit").innerHTML = locationSplitHTML(historyViewing);
  if($("historyPhysicalMove")) $("historyPhysicalMove").innerHTML = physicalMovePanelHTML(historyViewing);
@@ -3495,28 +3649,32 @@ function renderHistoryDetail(){
  if($("historyComparePanel")) $("historyComparePanel").innerHTML = comparePanelHTML(historyViewing);
  if($("historySpecialMinusPanel")) $("historySpecialMinusPanel").innerHTML = specialMinusPanelHTML(historyViewing);
  if($("historyRawNotesPanel")) $("historyRawNotesPanel").innerHTML = rawMinusNotesDisplayHTML(historyViewing);
- renderSplitResults(historyViewing,{
-  tab:isSpecial?"RAW":historyCatTab, sortMode:$("historySort")?.value||"minus", statusFilterId:"historyStatusFilter",
-  alignedId:"historyAlignedContainer", dualId:"historyDualContainer",
-  rawSecId:"historyRawSection", convSecId:"historyConvSection",
-  rawSummaryId:"historyRawSummary", rawResultsId:"historyRawResults", konversiSummaryId:"historyKonversiSummary", konversiResultsId:"historyKonversiResults"
- });
+ renderResultCollection("history", historyViewing, historyCatTab, $("historySort")?.value||"minus", $("historyStatusFilter")?.value||"ALL");
 }
 
 function deleteHistory(i){
  if(!confirm("Hapus riwayat audit ini?")) return;
- auditHistory.splice(i,1); saveHistory(); renderHistory(); closeHistoryDetail();
+ const target = auditHistory[i];
+ auditHistory.splice(i,1);
+ saveHistory();
+ if(target && refHistory && !isRemoteApplying && auth.currentUser){
+  refHistory.child(String(target.historyId)).remove().catch(handleDbError);
+ }
+ if(historyViewing?.historyId===target?.historyId) closeHistoryDetail();
+ renderHistory();
 }
 
+function exportPDF(){ window.print(); }
 function exportAllHistory(){
  if(!auditHistory.length) return alert("Belum ada riwayat audit.");
- const rows=[["Tanggal SO","Mode Audit","Auditor","Akun","Edit","PLU","Nama","Kategori","Komputer","Fisik Akhir","Selisih","Catatan RAW"]];
- auditHistory.forEach(h=>(h.items||[]).forEach(x=>rows.push([h.tanggal,locationLabel(h.lokasi),h.auditor,h.auditedBy||"",`${Number(h.editCount||0)}/${MAX_HISTORY_EDITS}`,x.plu,x.nama,getItemKindLabel(x),x.komputer,x.fisikBersih,x.selisih,x.catatanMinusRAW||""])));
- const a=document.createElement("a");
- a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\n")],{type:"text/csv;charset=utf-8;"}));
- a.download=`riwayat_audit_poin_coffee_${today()}.csv`; a.click();
+ const rows = [["No","Tanggal","Lokasi","Auditor","Total PLU","Minus","Plus","Mines Qtt","Edit Terpakai"]];
+ auditHistory.forEach((h,i)=>{
+  const it=h.items||[];
+  rows.push([i+1,h.tanggal,locationLabel(h.lokasi),h.auditor,it.length,it.filter(x=>x.selisih<0).length,it.filter(x=>x.selisih>0).length,it.filter(x=>isMinesQttItem(x)).length,`${Number(h.editCount||0)}/${MAX_HISTORY_EDITS}`]);
+ });
+ const blob = new Blob([rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\n")],{type:"text/csv;charset=utf-8;"});
+ const a = document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="riwayat_audit_poin_coffee.csv"; a.click();
 }
-function exportPDF(){ window.print(); }
 </script>
 </body>
 </html>
